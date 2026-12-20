@@ -1,0 +1,171 @@
+{
+  "site_url": "https://guyay24-commits.github.io",
+  "author": "גיא עייש",
+  "series": "ערך נקוב",
+  "title": "גיא עייש | כלכלה ושוקי הון",
+  "description": "ניתוחים של הכלכלה ושוקי ההון בישראל ובארה״ב, והכלים שבניתי כדי לעשות אותם.",
+  "og_image": "https://guyay24-commits.github.io/share.png",
+  "og_image_alt": "גיא עייש: כלכלה ושווקים, מה עומד מאחורי המספר",
+  "linkedin_url": "https://www.linkedin.com/in/guy-ayash-456869340",
+  "nav": {
+    "links": [
+      { "href": "#about", "label": "אודות" },
+      { "href": "#work", "label": "עבודות" },
+      { "href": "#contact", "label": "קשר" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "סטודנט לכלכלה וניהול, בדרך למחקר השקעות",
+    "headline_line_1": "כלכלה ושווקים.",
+    "headline_line_2_em": "מה עומד מאחורי המספר.",
+    "lead": "אני מנתח את הכלכלה ואת שוקי ההון בישראל ובארה״ב, ובונה את הכלים שעושים את זה.",
+    "primary_cta": { "label": "לעבודות", "href": "#work" },
+    "secondary_cta_label": "לניתוח האחרון",
+    "stats": [
+      { "value": "6", "ltr": false, "label": "מקורות נתונים רשמיים בכלי שבניתי" },
+      { "value": "0", "ltr": false, "label": "מספרים בלי מקור. זה הכלל" },
+      { "value": "15", "ltr": false, "label": "גרסאות מודל שהרצתי, ובסוף לא פרסמתי" },
+      { "value": "400+", "ltr": true, "label": "ימי מילואים לצד הלימודים" }
+    ],
+    "skill_note": {
+      "desktop_lead": "הפקודות ברקע הן מסקיל שבניתי ל־Claude.",
+      "mobile_lead": "בניתי סקיל ל־Claude לנתוני מאקרו.",
+      "body": "הוא מושך נתונים ישירות מהמקור הרשמי, ובלי מקור הוא לא נותן מספר.",
+      "link_label": "איך הוא עובד",
+      "link_href": "#skill"
+    },
+    "code_lines": [
+      {
+        "num": "014",
+        "left": "9%",
+        "top": "14%",
+        "commands": [
+          "boi.py get MNT_RIB_BOI_D --last 1",
+          "MNT_RIB_BOI_D  2026-12-17  3.25%",
+          "models.py rates"
+        ]
+      },
+      {
+        "num": "027",
+        "left": "26%",
+        "top": "27%",
+        "commands": [
+          "cbs.py index-get 120010 --start 2023-01",
+          "inflation.py --level secondary",
+          "cbs.py weights"
+        ]
+      },
+      {
+        "num": "041",
+        "left": "5%",
+        "top": "40%",
+        "commands": [
+          "boi.py get RER_USD_ILS --last 3",
+          "RER_USD_ILS  2026-12-16  3.379",
+          "models.py fx"
+        ]
+      },
+      {
+        "num": "058",
+        "left": "22%",
+        "top": "53%",
+        "commands": [
+          "fred.py get DGS10,CPIAUCSL",
+          "fred.py get GDPC1 --vintage 2020-06-30",
+          "extsrc.py bis WS_CREDIT_GAP Q.IL.P.A.C"
+        ]
+      },
+      {
+        "num": "073",
+        "left": "10%",
+        "top": "66%",
+        "commands": [
+          "# no source, no number",
+          "govil.py dataset goverment-domesticdebt",
+          "source: Bank of Israel, SDMX API"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "אודות",
+    "big_sentence": "כל מספר מגיע עם סיפור. אני מפרק אותו לחלקים, בודק אם הסיפור מחזיק, ואומר ביושר מה הנתונים לא מוכיחים.",
+    "paragraphs": [
+      "אני סטודנט שנה ג׳ לכלכלה וניהול במכללה האקדמית תל־חי. על הכלכלה ועל השווקים אני כותב בסדרה ״ערך נקוב״, בשפה פשוטה ועם מקור לכל נתון.",
+      "לצד הלימודים אני עובד כאחראי משמרת באבטחת בתי משפט. מאז אוקטובר 2023 שירתתי יותר מ־400 ימי מילואים כמפקד צוות חובשים בצנחנים."
+    ],
+    "facts": [
+      { "term": "מנתח", "detail": "מאקרו, שוקי הון, הערכות שווי" },
+      { "term": "כלים", "detail": "Excel · Python · Power BI · מחקר בעזרת AI" },
+      { "term": "לימודים", "detail": "כלכלה וניהול, תל־חי, שנה ג׳" }
+    ],
+    "photo": {
+      "src": "guy.jpg",
+      "alt": "גיא עייש, תמונת דיוקן",
+      "name": "גיא עייש",
+      "role": "כלכלה ושוקי הון"
+    },
+    "looking_for": {
+      "title": "מה אני מחפש",
+      "items": [
+        "תפקיד אנליסט או מחקר, משרה ראשונה",
+        "בית השקעות, בנק או גוף מוסדי",
+        "מרכז הארץ, החל מ־2027",
+        "לטווח הארוך: ניהול תיקים"
+      ]
+    }
+  },
+  "work": {
+    "heading_line_1": "מה בדקתי,",
+    "heading_line_2_em": "ומה בניתי כדי לבדוק.",
+    "macro_skill": {
+      "id": "skill",
+      "meta_html": "<bdi>סקיל ל־Claude</bdi> · 2026",
+      "title": "הסקיל של נתוני המאקרו",
+      "intro_html": "שואלים אותו בעברית פשוטה, למשל ״מה קרה לשכר הדירה <span style=\"white-space:nowrap\">השנה?״,</span> והוא מביא את המספר הרשמי עם המקור שלו.",
+      "details": [
+        { "term": "הבעיה", "detail_html": "כלי AI כותבים ניתוח כלכלי משכנע גם כשהמספרים ישנים או מומצאים." },
+        { "term": "איך הוא עובד", "detail_html": "מוצא את הסדרה המתאימה, מושך אותה מהמקור, ומציג קוד סדרה, תאריך וקישור. כשאין נתון, הוא אומר שאין." },
+        { "term": "מה הוא מכסה", "detail_html": "כ־11 אלף סדרות של בנק ישראל, כ־104 אלף סדרות של הלמ״ס, 1,233 מאגרים ממשלתיים, וגם <span style=\"white-space:nowrap\">FRED, IMF ו־BIS.</span>" },
+        { "term": "מעבר לנתונים", "detail_html": "מודלים לאינפלציה, לריבית, לדיור ולאג״ח. הם רצים רק אחרי אישור, והתוצאה מסומנת כאומדן." }
+      ],
+      "tags": ["Python", "בנק ישראל", "הלמ״ס", "data.gov.il", "FRED", "IMF", "BIS"],
+      "terminal_blocks": [
+        {
+          "cmd": "get MNT_RIB_BOI_D --last 1",
+          "rows": [["2026-12-17", "3.25%"]]
+        },
+        {
+          "cmd": "get RER_USD_ILS --last 3",
+          "rows": [
+            ["2026-12-14", "3.314"],
+            ["2026-12-15", "3.356"],
+            ["2026-12-16", "3.379"]
+          ]
+        }
+      ],
+      "terminal_source": "source: Bank of Israel, SDMX API"
+    },
+    "more_work": {
+      "title": "עוד עבודות",
+      "items": [
+        {
+          "title": "ניתוח הנפקה: מטאליקון",
+          "description": "ניתוח עצמאי של תשקיף, הערכת שווי לפי EV/EBITDA, ורשימת בדיקה באקסל להערכת הנפקות.",
+          "status": "הערכת שווי"
+        },
+        {
+          "title": "מודלים למחקר חברות",
+          "description": "מערכת באקסל למחקר ולהערכת שווי של מניות בישראל ובארה״ב, על בסיס הדוחות הכספיים.",
+          "status": "בפיתוח"
+        }
+      ]
+    }
+  },
+  "contact": {
+    "heading_line_1": "מחפשים אנליסט מתחיל?",
+    "heading_line_2_em": "בואו נדבר.",
+    "lead": "אשמח לדבר על תפקידי מחקר ואנליזה, וגם לשמוע איפה אתם חושבים שטעיתי."
+  },
+  "footer": "© 2026 גיא עייש · התוכן נועד ללימוד ולדיון, ואינו ייעוץ השקעות."
+}

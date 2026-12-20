@@ -1,0 +1,540 @@
+{
+  "version": "4.0",
+  "note": "מקור יחיד לעיצוב: אתר, דוח מלא וקרוסלה. סקילים קוראים מכאן ולא כותבים ערכים בקוד. ערכי web נלקחו מהאתר החי ב-20.12.2026. שינוי אחד מהאתר החי: muted במצב בהיר הוא 506A76# ולא 587380#, כדי שטקסט קטן יעבור ניגודיות 4.5:1",
+  "series": {
+    "name": "ערך נקוב",
+    "author": "גיא עייש",
+    "tagline": "מה עומד מאחורי המספר"
+  },
+  "roles": {
+    "background": "הרקע שהתוכן יושב עליו",
+    "surface": "תיבות ולוחות בתוך התוכן",
+    "text": "כותרות, סדרת ההשוואה בגרף, קו האפס",
+    "text_secondary": "טקסט רץ",
+    "muted": "כיתובים, צירים, סדרות רקע",
+    "line": "קווי עזר ומסגרות דקות. קישוט בלבד, לא נושא מידע",
+    "accent": "הסדרה או המספר שהמסר עוסק בהם. אחד בלבד בכל גרף",
+    "accent_text": "טקסט קטן בצבע ההדגשה וקישורים"
+  },
+  "data_marks": {
+    "earlier_or_forecast": "עיגול חלול",
+    "current_or_actual": "עיגול מלא",
+    "rule": "אותה משמעות בקרוסלה ובדוח. זה מה שמחבר ביניהם"
+  },
+  "web": {
+    "identity": "האתר: כהה כברירת מחדל, נקי ומדויק, הרבה אוויר, קווים דקים. הייחוד בא מהטבעות בסגנון שטר, מהפקודות שנכתבות ברקע ומהתנועה בגלילה, לא מקישוטים",
+    "default_theme": "dark",
+    "themes": {
+      "dark": {
+        "background": "#0E1B28",
+        "surface": "#08121C",
+        "sunken": "#0B1723",
+        "text": "#EDF2F6",
+        "text_secondary": "#B9C6D2",
+        "muted": "#8B9BAB",
+        "line": "#182838",
+        "line_strong": "#243749",
+        "accent": "#C87A62",
+        "accent_text": "#D1856D",
+        "accent_hover": "#D68B74",
+        "accent_tint": "#4A2A20",
+        "on_accent": "#08121C"
+      },
+      "light": {
+        "background": "#DCE7E5",
+        "surface": "#EAF1EF",
+        "sunken": "#DCE7E5",
+        "text": "#16323F",
+        "text_secondary": "#3D5965",
+        "muted": "#506A76",
+        "line": "#B9CCCE",
+        "line_strong": "#B9CCCE",
+        "accent": "#8F4632",
+        "accent_text": "#8F4632",
+        "accent_hover": "#7A3A28",
+        "accent_tint": "#EBD3C9",
+        "on_accent": "#FFFFFF"
+      }
+    },
+    "css_variables": {
+      "background": "--bg-elevated",
+      "surface": "--bg",
+      "sunken": "--bg-sunken",
+      "text": "--text",
+      "text_secondary": "--text-2",
+      "muted": "--text-muted",
+      "line": "--border",
+      "line_strong": "--border-strong",
+      "accent": "--accent",
+      "accent_text": "--accent-ink",
+      "accent_hover": "--accent-hover",
+      "accent_tint": "--accent-tint",
+      "on_accent": "--on-accent"
+    },
+    "theme_switch": "כפתור בתפריט, הבחירה נשמרת ב-localStorage במפתח theme, ודף הבית והדוח קוראים אותו",
+    "fonts": {
+      "display": {
+        "family": "Space Grotesk",
+        "hebrew": "IBM Plex Sans Hebrew",
+        "weight": 300,
+        "use": "כותרות, מספרים גדולים, המשפט הגדול באודות"
+      },
+      "text": {
+        "family": "IBM Plex Mono",
+        "hebrew": "IBM Plex Sans Hebrew",
+        "weight": 400,
+        "use": "כל השאר: טקסט, תפריט, כפתורים, תגיות"
+      },
+      "code": {
+        "family": "JetBrains Mono",
+        "weight": 400,
+        "size": "12px",
+        "use": "רק הפקודות שנכתבות ברקע"
+      },
+      "loading": "הגופנים מוטמעים בקובץ ונטענים בלי שירות חיצוני. לטינית וספרות מ-Space Grotesk/Plex Mono, עברית מ-Plex Hebrew",
+      "never": [
+        "Frank Ruhl Libre באתר או בדוח",
+        "משקל 600 ומעלה בכותרות"
+      ]
+    },
+    "type": {
+      "h1": {
+        "size": "clamp(42px, min(6.5vw, 12.2vh), 102px)",
+        "line_height": 1.02,
+        "letter_spacing": "-0.045em"
+      },
+      "h2": {
+        "size": "clamp(36px, 4.8vw, 70px)",
+        "line_height": 1.04,
+        "letter_spacing": "-0.04em"
+      },
+      "about_big": {
+        "size": "clamp(28px, 3.7vw, 52px)",
+        "line_height": 1.2,
+        "letter_spacing": "-0.03em",
+        "max_width": "24ch"
+      },
+      "card_title": {
+        "size": "clamp(29px, 3vw, 42px)",
+        "line_height": 1.04,
+        "letter_spacing": "-0.035em"
+      },
+      "small_title": {
+        "size": "clamp(22px, 1.9vw, 27px)",
+        "line_height": 1.1,
+        "letter_spacing": "-0.02em"
+      },
+      "stat_number": {
+        "size": "clamp(34px, min(3.4vw, 6.4vh), 52px)",
+        "line_height": 1,
+        "letter_spacing": "-0.045em",
+        "numbers": "tabular"
+      },
+      "lead": {
+        "size": "clamp(17px, 1.35vw, 19px)",
+        "line_height": 1.7,
+        "max_width": "46ch"
+      },
+      "body": {
+        "size": "16px",
+        "line_height": 1.7,
+        "max_width": "60ch"
+      },
+      "eyebrow": {
+        "size": "15px",
+        "color": "accent_text"
+      },
+      "small": {
+        "size": "14px",
+        "use": "תגיות, תוויות מספרים, מטא, כותרת תחתונה"
+      },
+      "emphasis": "מילה מודגשת בכותרת מקבלת צבע accent, לא משקל עבה"
+    },
+    "layout": {
+      "max_width": "1160px",
+      "padding_side": "max(4vw, 20px)",
+      "section_padding": "clamp(64px, 9vw, 120px)",
+      "breakpoints_px": [
+        430,
+        620,
+        720,
+        820,
+        900,
+        1060
+      ],
+      "hero": "מסך מלא, הכותרת מימין, הטבעות משמאל"
+    },
+    "shape": {
+      "radius_card": "16px",
+      "radius_button": "10px",
+      "radius_nav_link": "9px",
+      "radius_report_window": "20px",
+      "line_width": "1px",
+      "accent_bar": "2px בצבע accent בצד ימין, לתיבות 'מה זה לא מוכיח' ולסיכום פרויקט"
+    },
+    "components": {
+      "nav": "גלולה צפה בראש הדף, שקופה למחצה, עם סימון לחלק הנוכחי. לוגו GA ושם מימין, קישורים במרכז, מצב בהיר/כהה ולינקדאין משמאל",
+      "button_primary": {
+        "background": "accent",
+        "text": "on_accent",
+        "min_height": "48px",
+        "padding": "0 24px"
+      },
+      "button_secondary": {
+        "background": "background",
+        "border": "line_strong",
+        "min_height": "48px"
+      },
+      "stats": "ארבעה מספרים בשורה עם קו מפריד דק. במסך צר: שניים בשורה",
+      "project_card": "תמונה או הדגמה גדולה, ולידה: מטא, כותרת, 'השאלה' ו'מה מצאתי' עם פס accent, תגיות, כפתורים",
+      "photo": {
+        "size": "80px",
+        "radius": "16px",
+        "border": "line",
+        "beside": "שם ותפקיד"
+      },
+      "info_box": {
+        "background": "surface",
+        "border": "line",
+        "radius": "16px",
+        "padding": "24px",
+        "bullets": "נקודה של 6px בצבע accent"
+      },
+      "carousel_viewer": "שקף אחד במרכז, השכנים מציצים בצדדים, גלילה עם הצמדה, חיצים ומונה '1 / 8'",
+      "report_window": "נפתח מעל דף הבית, הרקע מתעמעם ומטושטש, נסגר ב-Esc, ב-× או בלחיצה בחוץ. בטלפון: מסך מלא"
+    },
+    "motion": {
+      "principle": "תנועה איטית ושקטה שמלווה גלילה. אף פעם לא מסתירה תוכן",
+      "reveal": {
+        "from": "שקוף ו-34px למטה",
+        "duration": "0.8s",
+        "step_delay": "90ms"
+      },
+      "headline_words": {
+        "effect": "כל מילה נכנסת מטשטוש",
+        "duration": "0.8s",
+        "step_delay": "0.11s"
+      },
+      "stats": {
+        "from": "46px למטה",
+        "duration": "0.55s",
+        "step_delay": "80ms"
+      },
+      "about_sentence": "המשפט הגדול נדלק מילה אחר מילה בגלילה למטה ונכבה בגלילה למעלה",
+      "rosettes": {
+        "opacity": 0.16,
+        "rotation": "מסתובבות כל הזמן, 260 ו-190 שניות לסיבוב, בכיוונים מנוגדים, ועוד קצת לפי הגלילה",
+        "pause": "כשהן לא על המסך"
+      },
+      "code_lines": {
+        "font": "code",
+        "color": "muted ב-66% אטימות",
+        "typing": "70ms לתו",
+        "lines": 5,
+        "hidden_below_px": 900,
+        "content": "רק פקודות אמיתיות מהסקיל, עם תאריך ליד כל נתון"
+      },
+      "grid": "רשת של 56px בקו line_strong, מוסתרת מסביב לטבעות ובקצוות",
+      "reduced_motion": "הכול מופיע מיד, בלי שום תנועה"
+    },
+    "signature": {
+      "rosettes": "טבעות גילוש כמו בשטר, בקו דק, ב-accent וב-muted",
+      "logo": "סמל GA מפוצל לפאות בגווני נחושת",
+      "never": [
+        "מסגרת כפולה של שטר באתר",
+        "תמונות סטוק",
+        "אייקונים צבעוניים",
+        "גרדיאנטים בולטים"
+      ]
+    }
+  },
+  "report": {
+    "identity": "חלק מהאתר: אותם צבעים, אותם גופנים, קווים דקים ופינות מעוגלות",
+    "never": [
+      "Frank Ruhl Libre",
+      "קו כפול",
+      "מסגרת שטר",
+      "עיטורי גילוש",
+      "כותרות במשקל 700"
+    ],
+    "fonts": {
+      "headline": {
+        "latin_and_numbers": "Space Grotesk",
+        "hebrew": "IBM Plex Sans Hebrew",
+        "weight": 300
+      },
+      "text": {
+        "latin_and_numbers": "IBM Plex Mono",
+        "hebrew": "IBM Plex Sans Hebrew",
+        "weight": 400
+      }
+    },
+    "type": {
+      "title": {
+        "size": "clamp(36px, 5.4vw, 66px)",
+        "weight": 300,
+        "line_height": 1.04,
+        "letter_spacing": "-0.045em"
+      },
+      "section": {
+        "size": "clamp(27px, 2.9vw, 36px)",
+        "weight": 300,
+        "line_height": 1.12,
+        "letter_spacing": "-0.035em"
+      },
+      "big_number": {
+        "size": "clamp(24px, 3.4vw, 38px)",
+        "weight": 300
+      },
+      "lead": {
+        "size": "17px",
+        "line_height": 1.75
+      },
+      "body": {
+        "size": "16px",
+        "line_height": 1.75,
+        "max_width": "66ch"
+      },
+      "table": {
+        "size": "15px",
+        "size_mobile": "13px"
+      },
+      "caption": {
+        "size": "13px"
+      }
+    },
+    "layout": {
+      "window": {
+        "width": "min(1120px, 94vw)",
+        "height": "90dvh",
+        "radius": "20px",
+        "border": "1px line",
+        "backdrop_dark": "rgb(3 8 13 / 0.74)",
+        "backdrop_light": "rgb(22 50 63 / 0.5)",
+        "backdrop_blur": "5px",
+        "mobile": "מסך מלא, בלי פינות מעוגלות"
+      },
+      "padding_side": "clamp(20px, 4.5vw, 56px)",
+      "section_columns": "במחשב: כותרת הפרק בימין ונשארת במקום, התוכן משמאלה, ביחס 1 ל-2.35. מתחת ל-900px: טור אחד",
+      "section_divider": "1px line",
+      "card_radius": "14px",
+      "caveat_box": "surface, ופס של 2px בצבע accent בצד ימין. מכיל את 'מה זה לא מוכיח'"
+    },
+    "chart": {
+      "widths_px": {
+        "hero": 1030,
+        "column": 690,
+        "mobile": 350
+      },
+      "height_px": {
+        "hero": 380,
+        "column": 340,
+        "mobile": 340
+      },
+      "label_min_px": 13,
+      "value_px": 16,
+      "highlight_value_px": 18,
+      "line_width": 2.6,
+      "marker_radius": {
+        "hollow": 6,
+        "filled": 6
+      },
+      "background": "שקוף"
+    },
+    "variation": "העיצוב זהה לכל הדוחות, כי הוא חלק מהאתר. משתנה רק הפתיחה: גרף ראשי, מספר גדול או טענה מול נתון, לפי ה-variant של הקרוסלה",
+    "themes_from": "web.themes",
+    "fonts_from": "web.fonts (display ו-text)",
+    "in_site": "נפתח מדף הבית בתוך report_window, וגם בכתובת משלו. בתוך החלון מוסתר פס הניווט העליון"
+  },
+  "carousel": {
+    "identity": "סדרת שטרות: משפחה אחת, ולכל סוג תוכן \"ערך\" משלו. המסגרת, הגופנים והכותרת העליונה קבועים. הצבע, השער והאורך משתנים",
+    "canvas": {
+      "width": 1080,
+      "height": 1350,
+      "format": "PDF"
+    },
+    "themes": {
+      "paper": {
+        "background": "#E3ECEA",
+        "surface": "#E3ECEA",
+        "text": "#1D3F52",
+        "text_secondary": "#1D3F52",
+        "muted": "#4F6B78",
+        "line": "#A9C0C3",
+        "accent": "#8F4632",
+        "accent_text": "#8F4632"
+      },
+      "night": {
+        "background": "#12303F",
+        "surface": "#12303F",
+        "text": "#E3ECEA",
+        "text_secondary": "#E3ECEA",
+        "muted": "#A9C0C9",
+        "line": "#31566A",
+        "accent": "#EBA78F",
+        "accent_text": "#EBA78F"
+      },
+      "terracotta": {
+        "background": "#8F4632",
+        "surface": "#8F4632",
+        "text": "#FBF3EF",
+        "text_secondary": "#FBF3EF",
+        "muted": "#F3D3C6",
+        "line": "#AD6A56",
+        "accent": "#FFD9A8",
+        "accent_text": "#FFD9A8"
+      },
+      "slate": {
+        "background": "#D9E0EC",
+        "surface": "#D9E0EC",
+        "text": "#1D3F52",
+        "text_secondary": "#1D3F52",
+        "muted": "#4B6373",
+        "line": "#A9B8CC",
+        "accent": "#8F4632",
+        "accent_text": "#8F4632"
+      }
+    },
+    "fonts": {
+      "headline": "Frank Ruhl Libre",
+      "text": "IBM Plex Sans Hebrew",
+      "numbers": "IBM Plex Sans Hebrew"
+    },
+    "type_px": {
+      "headline": {
+        "size": 86,
+        "weight": 700,
+        "line_height": 1.1
+      },
+      "subtitle": {
+        "size": 34,
+        "weight": 400
+      },
+      "takeaway": {
+        "size": 40,
+        "weight": 500,
+        "line_height": 1.36
+      },
+      "source": {
+        "size": 27,
+        "weight": 400
+      },
+      "header": {
+        "size": 32,
+        "weight": 500
+      }
+    },
+    "layout_px": {
+      "margin_side": 84,
+      "frame": [
+        {
+          "inset": 32,
+          "width": 5
+        },
+        {
+          "inset": 44,
+          "width": 1.5
+        }
+      ],
+      "header_top": 74,
+      "headline_top": 168,
+      "takeaway_bottom": 178,
+      "source_bottom": 74,
+      "takeaway_bar_width": 10
+    },
+    "chart": {
+      "area_px": {
+        "x": 84,
+        "y": 440,
+        "width": 912,
+        "height": 600
+      },
+      "label_min_px": 30,
+      "value_px": 42,
+      "highlight_value_px": 54,
+      "value_weight": 600,
+      "line_width": 7,
+      "marker_radius": {
+        "hollow": 12,
+        "filled": 15
+      }
+    },
+    "ornament": {
+      "guilloche": "בשער, ורקע גלים עדין מאחורי גרף קווי. אף פעם לא מעל טקסט או נתונים"
+    },
+    "fixed": [
+      "גופנים וגדלים",
+      "מסגרת כפולה ושוליים",
+      "כותרת עליונה: שם הסדרה, שם הכותב, סוג הפוסט ומספר השקף",
+      "שורת \"מה עומד מאחורי המספר\" בשער",
+      "עיגול חלול לקודם או לתחזית, מלא לנוכחי",
+      "צבע הדגשה אחד בכל שקף",
+      "מקור בתחתית כל שקף עם נתון"
+    ],
+    "variants": {
+      "summary": {
+        "label": "סיכום",
+        "use_when": "סיכום שבוע, חודש או שנה",
+        "theme": "paper",
+        "slides": [
+          6,
+          8
+        ],
+        "cover": "שתי רוזטות זו ליד זו, שני מספרים להשוואה"
+      },
+      "preview": {
+        "label": "לפני ההחלטה",
+        "use_when": "לפני החלטת ריבית, מדד או פרסום נתון",
+        "theme": "night",
+        "slides": [
+          5,
+          7
+        ],
+        "cover": "רוזטה מלאה למה שידוע, עיגול מקווקו למה שעוד לא"
+      },
+      "number": {
+        "label": "מספר אחד",
+        "use_when": "ממצא אחד חזק שלא צריך הרבה הסבר",
+        "theme": "terracotta",
+        "slides": [
+          3,
+          4
+        ],
+        "cover": "רוזטה גדולה אחת ומספר ענק בתוכה, בלי כותרת"
+      },
+      "check": {
+        "label": "בדיקה",
+        "use_when": "טענה או כותרת שהנתונים מסבכים או סותרים",
+        "theme": "slate",
+        "slides": [
+          4,
+          6
+        ],
+        "cover": "שקף חצוי: למעלה מה שרואים, למטה על רקע text מה שהנתונים אומרים",
+        "cover_lower_half": {
+          "background": "#1D3F52",
+          "text": "#D9E0EC",
+          "accent": "#EBA78F"
+        }
+      }
+    },
+    "variation_rules": {
+      "who_chooses": "סקיל 1 בוחר variant לפי התוכן ורושם אותו בבקשה. אם אף אחד לא מתאים, הוא שואל ולא ממציא גרסה חדשה",
+      "one_theme_per_post": true,
+      "free_to_change": [
+        "מספר השקפים בטווח",
+        "סוג הגרף לפי המסר",
+        "סדר השקפים אחרי השער",
+        "שקף בלי גרף: מספר גדול, שאלה או השוואה"
+      ],
+      "no_repeat": "שקפים סמוכים לא משתמשים באותה פריסה, חוץ משני גרפים שנועדו להשוואה",
+      "guilloche_per_post": {
+        "why": "לכל פוסט עיטור משלו, כמו מספר סידורי בשטר",
+        "input": "post_number, מספר רץ של הפוסט בסדרה",
+        "petals": "8 + (post_number * 5) % 13",
+        "strands": "7 + post_number % 5",
+        "amplitude": "0.12 + (post_number % 4) * 0.03"
+      }
+    }
+  }
+}

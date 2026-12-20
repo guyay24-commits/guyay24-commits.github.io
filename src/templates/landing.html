@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="{{AUTHOR}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>{let t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark"}</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+  <div class="nav">
+    <nav aria-label="ראשי">
+      <a class="n" href="#home">{{SVG_LOGO}}<span>{{AUTHOR}}</span></a>
+      <div class="ls">
+        <span class="pl" aria-hidden="true"></span>
+        {{NAV_LINKS}}
+      </div>
+      <div class="en">
+        <button id="th" type="button">{{SVG_SUN}}{{SVG_MOON}}</button>
+        <a class="ln" href="{{LINKEDIN_URL}}" aria-label="הפרופיל שלי בלינקדאין"><i aria-hidden="true">in</i><span dir="ltr">LinkedIn</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="ro hr" aria-hidden="true">{{SVG_ROSETTE_1}}{{SVG_ROSETTE_2}}</div>
+    <div class="cd" aria-hidden="true">{{HERO_CODE_DIVS}}</div>
+    <div class="w">
+      <p class="k">{{HERO_EYEBROW}}</p>
+      <h1><span>{{HERO_H1_LINE1}}</span><span><em>{{HERO_H1_LINE2_EM}}</em></span></h1>
+      <p class="lead">{{HERO_LEAD}}</p>
+      <div class="bs">
+        <a class="bt p" href="{{HERO_PRIMARY_HREF}}">{{HERO_PRIMARY_LABEL}}</a>
+        <a class="bt" href="{{LATEST_REPORT_URL}}">{{HERO_SECONDARY_LABEL}}</a>
+      </div>
+      <div class="bot">
+        <dl class="st">{{HERO_STATS}}</dl>
+        <div class="sk">
+          <p><b><span class="dk">{{SKILL_NOTE_DESKTOP}}</span><span class="mb">{{SKILL_NOTE_MOBILE}}</span></b> {{SKILL_NOTE_BODY}}</p>
+          <a href="{{SKILL_NOTE_HREF}}">{{SKILL_NOTE_LINK}}</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="w">
+        <p class="k">{{ABOUT_EYEBROW}}</p>
+        <p class="big">{{ABOUT_BIG}}</p>
+        <div class="ab">
+          <div>
+            {{ABOUT_PARAGRAPHS}}
+            <dl>{{ABOUT_FACTS}}</dl>
+          </div>
+          <aside class="sd">
+            <figure class="ph up">
+              <img src="{{ABOUT_PHOTO_SRC}}" width="80" height="80" alt="{{ABOUT_PHOTO_ALT}}" loading="lazy">
+              <figcaption><b>{{ABOUT_PHOTO_NAME}}</b><span>{{ABOUT_PHOTO_ROLE}}</span></figcaption>
+            </figure>
+            <div class="lk">
+              <h3>{{LOOKING_FOR_TITLE}}</h3>
+              <ul>{{LOOKING_FOR_ITEMS}}</ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="w">
+        <h2>{{WORK_H2_LINE1}}<br><em>{{WORK_H2_LINE2_EM}}</em></h2>
+        {{POST_CARDS}}
+        {{MACRO_SKILL_CARD}}
+        <div class="mo">
+          <h3>{{MORE_WORK_TITLE}}</h3>
+          <ul>{{MORE_WORK_ITEMS}}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="w">
+        <h2>{{CONTACT_H2_LINE1}}<br><em>{{CONTACT_H2_LINE2_EM}}</em></h2>
+        <p class="contact-lead">{{CONTACT_LEAD}}</p>
+        <p id="li"><a class="bt p" href="{{LINKEDIN_URL}}">לינקדאין</a></p>
+        <div class="gw">{{SVG_GEM}}</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w"><p>{{FOOTER_TEXT}}</p></div>
+  </footer>
+
+  <dialog id="rd" aria-label="{{DEFAULT_MODAL_TITLE}}">
+    <header>
+      <b>{{SERIES}}</b>
+      <span class="rd-title">{{DEFAULT_MODAL_TITLE}}</span>
+      <a class="rd-link" href="{{LATEST_REPORT_URL}}" target="_blank" rel="noopener">לפתוח בדף נפרד</a>
+      <button type="button" aria-label="סגירה" id="rx">×</button>
+    </header>
+    <iframe title="הדוח המלא"></iframe>
+  </dialog>
+
+  <script>window.__HERO_CODE_LINES__={{HERO_CODE_JSON}};</script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

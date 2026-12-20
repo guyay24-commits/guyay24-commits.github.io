@@ -1,0 +1,394 @@
+/* Report stylesheet — consumes variables from assets/css/tokens.css
+ * Single source of truth for values: design/design-tokens.json (v4.0 `report` section)
+ */
+
+::selection {
+  background: var(--accent-tint);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scrollbar-color: var(--border-strong) transparent;
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-elevated);
+  color: var(--text-2);
+  font: 400 16px/1.75 var(--tx);
+  overflow-x: clip;
+}
+
+main,
+.top,
+footer {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 56px);
+}
+
+/* Standalone top navigation bar (hidden when embedded in landing modal via html.em) */
+.bar {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 18px clamp(20px, 4.5vw, 56px) 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.bar a {
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--dis);
+  font-size: 17px;
+}
+
+.bar a:hover {
+  color: var(--accent-ink);
+}
+
+html.em .bar {
+  display: none;
+}
+
+#tm {
+  margin-inline-start: auto;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#tm:hover {
+  border-color: var(--accent);
+}
+
+/* Report Header */
+.top {
+  padding-top: clamp(26px, 4vw, 48px);
+}
+
+h1,
+h2,
+.eq strong,
+.big-num {
+  font-family: var(--dis);
+  font-weight: 300;
+  color: var(--text);
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(36px, 5.4vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin: 0 0 18px;
+}
+
+h2 {
+  font-size: clamp(27px, 2.9vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  color: var(--text);
+  font-weight: 400;
+  font-size: 17px;
+  margin: 30px 0 6px;
+}
+
+p {
+  margin: 12px 0;
+  max-width: 66ch;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 62ch;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+b,
+th {
+  font-weight: 400;
+  color: var(--text);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Chapter Jump Links */
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow: visible;
+  padding: 18px 0 30px;
+  font-size: 14px;
+}
+
+nav a {
+  flex: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Variant Opening Blocks (number / check) */
+.hero-number {
+  margin: 24px 0 12px;
+  padding: 24px 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 28px;
+}
+
+.hero-number .big-num {
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-check {
+  margin: 24px 0 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hero-check > div {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.hero-check > div.data-side {
+  border-inline-start: 2px solid var(--accent);
+}
+
+.hero-check .k {
+  display: block;
+  font-size: 13.5px;
+  color: var(--accent-ink);
+  margin-bottom: 6px;
+}
+
+/* Sections (1:2.35 sticky two-column layout on desktop) */
+section {
+  border-top: 1px solid var(--border-strong);
+  padding-block: clamp(36px, 5vw, 60px);
+}
+
+.sl {
+  color: var(--accent-ink);
+  font-size: 13.5px;
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+/* Inline Charts */
+svg {
+  display: block;
+  width: 100%;
+  direction: ltr;
+  margin: 22px 0 4px;
+}
+
+svg text {
+  font-family: inherit;
+  fill: var(--text-muted);
+  font-size: 13px;
+}
+
+.cap {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 4px 0 18px;
+}
+
+/* Caveat Box ("מה זה לא מוכיח") */
+.no {
+  border-inline-start: 2px solid var(--accent);
+  background: var(--bg);
+  padding: 14px 20px;
+  margin: 26px 0 0;
+  border-radius: 12px 2px 2px 12px;
+}
+
+/* Equation / Decomposition Cards */
+.eq {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.eq > div {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 8px 16px;
+  align-items: end;
+}
+
+.eq span {
+  font-size: 14px;
+  color: var(--text-muted);
+  display: block;
+}
+
+.eq strong {
+  font-size: clamp(24px, 3.4vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  direction: ltr;
+  display: block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.eq div div:last-child strong {
+  color: var(--accent);
+}
+
+/* Tables */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 18px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: start;
+  padding: 9px 12px 9px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+td {
+  font-size: 15px;
+}
+
+td bdi {
+  white-space: nowrap;
+}
+
+.hi td,
+.hi td b {
+  color: var(--accent-ink);
+  font-weight: 400;
+}
+
+/* Desktop Two-Column Sticky Chapters */
+@media (min-width: 900px) {
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+    column-gap: 48px;
+    align-content: start;
+  }
+  section > * {
+    grid-column: 2;
+  }
+  section > .sl {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    margin-top: 32px;
+    position: sticky;
+    top: 28px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  td {
+    font-size: 13px;
+  }
+  th {
+    font-size: 12px;
+  }
+  th,
+  td {
+    padding: 8px 4px;
+  }
+  .eq > div {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 14px;
+  }
+  .eq > div > b {
+    grid-column: 1 / -1;
+  }
+  .hero-check {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

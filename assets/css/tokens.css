@@ -1,0 +1,128 @@
+/* Auto-generated from design/design-tokens.json — DO NOT EDIT DIRECTLY.
+ * Run: python3 src/scripts/build.py
+ */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2027, U+2212;
+  src: url("../fonts/space-grotesk-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2027, U+2212;
+  src: url("../fonts/space-grotesk-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0021-00FF, U+2010-2027, U+2212;
+  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plex He";
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020;
+  src: url("../fonts/plex-he-space-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plex He";
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+20AA;
+  src: url("../fonts/plex-he-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plex He";
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+20AA;
+  src: url("../fonts/plex-he-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plex He";
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+20AA;
+  src: url("../fonts/plex-he-600.woff2") format("woff2");
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-elevated: #0E1B28;
+  --bg: #08121C;
+  --bg-sunken: #0B1723;
+  --text: #EDF2F6;
+  --text-2: #B9C6D2;
+  --text-muted: #8B9BAB;
+  --border: #182838;
+  --border-strong: #243749;
+  --accent: #C87A62;
+  --accent-ink: #D1856D;
+  --accent-hover: #D68B74;
+  --accent-tint: #4A2A20;
+  --on-accent: #08121C;
+  --text-faint: #7A8B9C;
+  --accent-solid: #C87A62;
+  --accent-deep: #D68B74;
+  --t0: #E8AD93;
+  --t1: #C87A62;
+  --t2: #A65D49;
+  --t3: #7C4032;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-elevated: #DCE7E5;
+  --bg: #EAF1EF;
+  --bg-sunken: #DCE7E5;
+  --text: #16323F;
+  --text-2: #3D5965;
+  --text-muted: #506A76;
+  --border: #B9CCCE;
+  --border-strong: #B9CCCE;
+  --accent: #8F4632;
+  --accent-ink: #8F4632;
+  --accent-hover: #7A3A28;
+  --accent-tint: #EBD3C9;
+  --on-accent: #FFFFFF;
+  --text-faint: #506A76;
+  --accent-solid: #8F4632;
+  --accent-deep: #7A3A28;
+  --t0: #CF8A72;
+  --t1: #B0634C;
+  --t2: #8F4632;
+  --t3: #672E20;
+}
+
+:root {
+  --dis: "Space Grotesk", "Plex He", "IBM Plex Sans Hebrew", Arial, sans-serif;
+  --tx: "IBM Plex Mono", "Plex He", "IBM Plex Sans Hebrew", Arial, monospace;
+  --code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --max-width: 1160px;
+  --padding-side: max(4vw, 20px);
+  --section-padding: clamp(64px, 9vw, 120px);
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-nav-link: 9px;
+  --radius-report-window: 20px;
+}
