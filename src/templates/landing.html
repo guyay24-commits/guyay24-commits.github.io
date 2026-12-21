@@ -62,7 +62,7 @@
       <p class="lead">{{HERO_LEAD}}</p>
       <div class="bs">
         <a class="bt p" href="{{HERO_PRIMARY_HREF}}">{{HERO_PRIMARY_LABEL}} <span aria-hidden="true">↓</span></a>
-        <a class="bt" href="{{LATEST_REPORT_URL}}">{{HERO_SECONDARY_LABEL}}</a>
+        <a class="bt js-open-report" href="{{LATEST_REPORT_URL}}" data-post-slug="{{LATEST_POST_SLUG}}" data-slide-index="0">{{HERO_SECONDARY_LABEL}}</a>
       </div>
       <div class="bot">
         <dl class="st">{{HERO_STATS}}</dl>
@@ -137,6 +137,9 @@
           {{OUTPUTS_FILTER_BAR}}
         </div>
         {{POST_CARDS}}
+        <div class="outputs-empty" id="outputs-empty" hidden>
+          <p>עדיין אין תוצרים מפורסמים מהפרויקט הזה — התוצרים הראשונים יתווספו לכאן בקרוב.</p>
+        </div>
       </div>
     </section>
 
@@ -180,15 +183,11 @@
     </div>
   </footer>
 
-  <!-- Unified Output Modal: Interactive Carousel on top + Seamless Full Analysis Report below -->
+  <!-- Unified Output Modal (768px translucent Gilad-style over visible landing page) -->
   <dialog id="rd" class="modal" aria-label="{{DEFAULT_MODAL_TITLE}}">
-    <header>
-      <b>{{SERIES}}</b>
-      <span class="rd-title">{{DEFAULT_MODAL_TITLE}}</span>
-      <a class="rd-link" href="{{LATEST_REPORT_URL}}" target="_blank" rel="noopener">לפתוח בדף נפרד ↗</a>
-      <button type="button" aria-label="סגירה" id="rx">×</button>
-    </header>
-    <div class="rd-scroll" id="rd-scroll">
+    <button type="button" class="modal-x" aria-label="סגירה" id="rx">×</button>
+    <div class="modal-scroll" id="rd-scroll">
+      <div class="modal-head" id="rd-head"></div>
       <div class="rd-carousel-stage" id="rd-carousel-stage"></div>
       <div class="rd-report-wrap">
         <iframe title="הדוח המלא" scrolling="no"></iframe>
@@ -196,14 +195,10 @@
     </div>
   </dialog>
 
-  <!-- Project Case Study Modal -->
+  <!-- Project Case Study Modal (768px translucent Gilad-style) -->
   <dialog id="cm" class="modal" aria-label="פירוט פרויקט">
-    <header>
-      <b>{{AUTHOR}}</b>
-      <span class="cm-header-title">פירוט פרויקט</span>
-      <button type="button" aria-label="סגירה" id="cx-modal">×</button>
-    </header>
-    <div class="cm-body" id="cm-body"></div>
+    <button type="button" class="modal-x" aria-label="סגירה" id="cx-modal">×</button>
+    <div class="modal-scroll" id="cm-body"></div>
   </dialog>
 
   <script>

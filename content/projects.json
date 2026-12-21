@@ -2,6 +2,7 @@
   {
     "id": "macro-system",
     "type": "featured",
+    "produces_outputs": true,
     "category": "מערכת מחקר ו־AI",
     "year": "2026",
     "title": "מערכת המחקר הכלכלי (״ערך נקוב״)",
@@ -38,6 +39,7 @@
   {
     "id": "portfolio-lab",
     "type": "featured",
+    "produces_outputs": true,
     "category": "מערכת אנליזה · בפיתוח",
     "year": "2026",
     "title": "מעבדת בחינת תמהילי תיקי השקעות",
