@@ -213,6 +213,18 @@
     <div class="modal-scroll" id="cm-body" tabindex="-1"></div>
   </dialog>
 
+  <!-- Expandable Video Lightbox Modal (#vm) -->
+  <dialog id="vm" class="modal modal-vid" aria-label="סרטון הדגמה">
+    <div class="modal-topbar">
+      <button type="button" class="modal-back-btn" id="vm-back"><span class="back-full">← חזרה לאתר · {{AUTHOR}}</span><span class="back-short">← לאתר</span></button>
+      <span class="modal-topbar-meta" id="vm-title"></span>
+      <button type="button" class="modal-x" aria-label="סגירה" id="vx-modal">×</button>
+    </div>
+    <div class="vm-stage" id="vm-stage" tabindex="-1">
+      <video id="vm-video" controls playsinline preload="metadata"></video>
+    </div>
+  </dialog>
+
   <script>
     window.__HERO_CODE_LINES__={{HERO_CODE_JSON}};
     window.__POSTS_DATA__={{POSTS_DATA_JSON}};
