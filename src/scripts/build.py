@@ -214,15 +214,20 @@ def render_project_media(proj: dict) -> str:
             f"{rows}</div></div>"
         )
 
-    # Default: live terminal showcase
-    term_parts = []
+    # Default: sleek terminal showcase with subtle window bar
+    term_parts = [
+        '<div class="te-bar" aria-hidden="true">'
+        '<span class="te-dots"><i></i><i></i><i></i></span>'
+        '<span class="te-title">israel-macro-data · SDMX</span>'
+        "</div>"
+    ]
     for blk in media.get("blocks", []):
         rows = "".join(
             f"<tr><td>{esc(r[0])}</td><td>{esc(r[1])}</td></tr>" for r in blk.get("rows", [])
         )
-        term_parts.append(f"$ <b>{esc(blk['cmd'])}</b><table>{rows}</table>")
+        term_parts.append(f'<div class="te-cmd">$ <b>{esc(blk["cmd"])}</b></div><table>{rows}</table>')
     if media.get("source"):
-        term_parts.append(f"<i>{esc(media['source'])}</i>")
+        term_parts.append(f'<div class="te-src">{esc(media["source"])}</div>')
     return f'<div class="vi"><div class="te">{"".join(term_parts)}</div></div>'
 
 
@@ -232,14 +237,14 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
     tags_html = "".join(f"<li>{esc(t)}</li>" for t in proj.get("tags", []))
 
     actions = [
-        f'<button type="button" class="case-link js-open-case" data-project-id="{esc(proj["id"])}">'
+        f'<button type="button" class="bt p bt-sm js-open-case" data-project-id="{esc(proj["id"])}">'
         f'לפתיחת הפרויקט <span aria-hidden="true">↗</span></button>'
     ]
     if outputs_count > 0:
-        label = f"לתוצרים מהמערכת ({outputs_count}) ↓"
+        label = f"לתוצרים מהמערכת ({outputs_count})"
         actions.append(
-            f'<a class="case-link muted-link js-jump-outputs" href="#outputs" '
-            f'data-filter-project="{esc(proj["id"])}">{esc(label)}</a>'
+            f'<a class="bt bt-sm js-jump-outputs" href="#outputs" '
+            f'data-filter-project="{esc(proj["id"])}">{esc(label)} <span aria-hidden="true">↓</span></a>'
         )
 
     return (
@@ -278,18 +283,17 @@ def render_post_card(post: dict, index: int, projects_by_id: dict[str, dict]) ->
             f'<img src="{esc(sl["src"])}" width="{sl.get("width", 864)}" '
             f'height="{sl.get("height", 1080)}" alt="{esc(sl.get("alt", f"שקף {i + 1} מתוך {total}"))}" '
             f'loading="lazy">'
-            f'<span class="cr-hint">לחיצה לפתיחת הקרוסלה והדוח המלא ↗</span>'
+            f'<span class="cr-hint">לחיצה לניתוח המלא ↗</span>'
             f"</button></li>"
             for i, sl in enumerate(slides)
         )
         visual_html = (
             f'<div class="vi cr">'
             f'<ul tabindex="0" aria-label="הקרוסלה, {total} שקפים">{slides_html}</ul>'
-            f'<div class="cb">'
-            f'<button type="button" class="cr-prev" aria-label="לשקף הקודם">‹</button>'
-            f'<span class="cr-count" aria-live="polite">1 / {total}</span>'
-            f'<button type="button" class="cr-next" aria-label="לשקף הבא">›</button>'
-            f"</div></div>"
+            f'<button type="button" class="cr-arrow cr-prev" aria-label="לשקף הקודם">‹</button>'
+            f'<button type="button" class="cr-arrow cr-next" aria-label="לשקף הבא">›</button>'
+            f'<span class="cr-pill cr-count" aria-live="polite">1 / {total}</span>'
+            f"</div>"
         )
     else:
         img = post.get("image") or (post["slides"][0] if post.get("slides") else {})
@@ -300,7 +304,7 @@ def render_post_card(post: dict, index: int, projects_by_id: dict[str, dict]) ->
             f'<img src="{esc(img.get("src", ""))}" width="{img.get("width", 1080)}" '
             f'height="{img.get("height", 1350)}" alt="{esc(img.get("alt", post["title"]))}" '
             f'loading="lazy">'
-            f'<span class="cr-hint">לחיצה לפתיחת הדוח המלא ↗</span>'
+            f'<span class="cr-hint">לחיצה לניתוח המלא ↗</span>'
             f"</button></div>"
         )
 
@@ -309,13 +313,13 @@ def render_post_card(post: dict, index: int, projects_by_id: dict[str, dict]) ->
     actions = []
     if post.get("report_url"):
         actions.append(
-            f'<button class="case-link js-open-report" type="button" '
+            f'<button class="bt p bt-sm js-open-report" type="button" '
             f'data-post-slug="{esc(slug)}" data-slide-index="0">'
-            f'לפתיחת הניתוח המלא <span aria-hidden="true">↗</span></button>'
+            f'לניתוח המלא <span aria-hidden="true">↗</span></button>'
         )
     if post.get("carousel_pdf"):
         actions.append(
-            f'<a class="case-link muted-link" href="{esc(post["carousel_pdf"])}">הורדת הקרוסלה (PDF)</a>'
+            f'<a class="bt bt-sm" href="{esc(post["carousel_pdf"])}">הורדת PDF</a>'
         )
 
     pid = post.get("project_id", "")
@@ -440,9 +444,10 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
     for pid in filter_project_ids:
         pname = projects_by_id[pid].get("short_name", projects_by_id[pid]["title"])
         cnt = outputs_count_by_proj.get(pid, 0)
+        badge = f'<span class="cnt">{cnt}</span>' if cnt > 0 else '<span class="cnt">בקרוב</span>'
         fbtns.append(
             f'<button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="{esc(pid)}">'
-            f'{esc(pname)} <span class="cnt">{cnt}</span></button>'
+            f'{esc(pname)} {badge}</button>'
         )
     outputs_filter_bar = (
         f'<div class="filter-bar" role="radiogroup" aria-label="סינון תוצרים לפי פרויקט">'

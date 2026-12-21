@@ -183,22 +183,34 @@
     </div>
   </footer>
 
-  <!-- Unified Output Modal (768px translucent Gilad-style over visible landing page) -->
+  <!-- Unified Output Modal (820px translucent floating sheet over visible landing page) -->
   <dialog id="rd" class="modal" aria-label="{{DEFAULT_MODAL_TITLE}}">
-    <button type="button" class="modal-x" aria-label="סגירה" id="rx">×</button>
-    <div class="modal-scroll" id="rd-scroll">
+    <div class="modal-topbar">
+      <button type="button" class="modal-back-btn" id="rd-back"><span class="back-full">← לאתר המלא · {{AUTHOR}}</span><span class="back-short">← לאתר</span></button>
+      <div class="modal-topbar-actions" id="rd-topbar-actions"></div>
+      <button type="button" class="modal-x" aria-label="סגירה" id="rx">×</button>
+    </div>
+    <div class="modal-scroll" id="rd-scroll" tabindex="-1">
       <div class="modal-head" id="rd-head"></div>
       <div class="rd-carousel-stage" id="rd-carousel-stage"></div>
+      <div class="rd-report-divider" id="rd-report-anchor">
+        <span class="rd-div-k">הניתוח המלא</span>
+        <span class="rd-div-sub">גרפים אינטראקטיביים, טבלאות ומקור לכל מספר</span>
+      </div>
       <div class="rd-report-wrap">
         <iframe title="הדוח המלא" scrolling="no"></iframe>
       </div>
     </div>
   </dialog>
 
-  <!-- Project Case Study Modal (768px translucent Gilad-style) -->
-  <dialog id="cm" class="modal" aria-label="פירוט פרויקט">
-    <button type="button" class="modal-x" aria-label="סגירה" id="cx-modal">×</button>
-    <div class="modal-scroll" id="cm-body"></div>
+  <!-- Project Case Study Modal (740px translucent floating sheet) -->
+  <dialog id="cm" class="modal modal-sm" aria-label="פירוט פרויקט">
+    <div class="modal-topbar">
+      <button type="button" class="modal-back-btn" id="cm-back"><span class="back-full">← חזרה לאתר · {{AUTHOR}}</span><span class="back-short">← לאתר</span></button>
+      <span class="modal-topbar-meta" id="cm-topbar-meta"></span>
+      <button type="button" class="modal-x" aria-label="סגירה" id="cx-modal">×</button>
+    </div>
+    <div class="modal-scroll" id="cm-body" tabindex="-1"></div>
   </dialog>
 
   <script>
