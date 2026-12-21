@@ -57,16 +57,14 @@
 
     const B = A('.big b');
 
-    // Progressive scroll reveals (.up & .reveal-clip)
+    // Progressive scroll reveals (fast & generous margin so cards never look blank on anchor jump)
     A(
-      '.ab>div>p,.ab dl div,.lk li,.ai-row,h2,.ca>div:not(.vi)>*,.mo li,.cert-item,#contact p,#contact .email-row'
+      '.ab>div>p,.ab dl div,.lk li,.ai-row,h2,.ca>div:not(.vi)>*,.ca .vi,.mo li,.cert-item,#contact p,#contact .email-row'
     ).forEach((e) => {
       e.classList.add('up');
       const idx = [...e.parentNode.children].indexOf(e);
-      e.style.setProperty('--d', Math.min(idx, 5));
+      e.style.setProperty('--d', Math.min(idx, 4));
     });
-
-    A('.ca .vi').forEach((v) => v.classList.add('reveal-clip'));
 
     const io = new IntersectionObserver(
       (es) =>
@@ -76,9 +74,9 @@
             io.unobserve(e.target);
           }
         }),
-      { rootMargin: '0px 0px -6% 0px' }
+      { rootMargin: '120px 0px 120px 0px' }
     );
-    A('.up, .reveal-clip').forEach((e) => io.observe(e));
+    A('.up').forEach((e) => io.observe(e));
 
     const cl = (v) => Math.max(0, Math.min(1, v));
     let queued = false;
@@ -449,13 +447,16 @@
     }
   };
 
-  // Unified Output Modal (#rd): Gilad-style 768px modal over visible landing page
+  // Unified Output Modal (#rd): 820px translucent floating sheet over visible landing page
   const rdDialog = document.getElementById('rd');
   let openOutputModal = () => {};
   if (rdDialog) {
     const iframe = rdDialog.querySelector('iframe');
     const rdHead = document.getElementById('rd-head');
+    const rdTopActions = document.getElementById('rd-topbar-actions');
+    const rdBack = document.getElementById('rd-back');
     const carouselStage = document.getElementById('rd-carousel-stage');
+    const reportAnchor = document.getElementById('rd-report-anchor');
     const scrollBox = document.getElementById('rd-scroll');
     const closeBtn = document.getElementById('rx');
     let currentUrl = '';
@@ -468,9 +469,9 @@
       const proj = projectsData.find((p) => p.id === post.project_id);
       const projName = proj ? proj.short_name || proj.title : 'ערך נקוב';
       const year = post.year || String(post.date || '').slice(0, 4);
-      const shareUrl = `${location.origin}${location.pathname}?post=${encodeURIComponent(
-        post.slug
-      )}#outputs`;
+      // Clean Hero-backed LinkedIn link (opens modal right over the full Hero landing page!)
+      const shareUrl = `${location.origin}${location.pathname}?post=${encodeURIComponent(post.slug)}`;
+      const slidesCount = Array.isArray(post.slides) ? post.slides.length : 0;
 
       try {
         localStorage.theme = R.dataset.theme === 'light' ? 'light' : 'dark';
@@ -478,35 +479,16 @@
 
       rdDialog.setAttribute('aria-label', title);
 
-      if (rdHead) {
-        const projHtml = proj
-          ? `<a href="#proj-${escHtml(proj.id)}" id="rd-jump-proj">${escHtml(projName)} ↑</a>`
-          : `<span>${escHtml(projName)}</span>`;
+      // Populate sticky topbar utility buttons (always accessible while scrolling the report)
+      if (rdTopActions) {
         const pdfHtml = post.carousel_pdf
-          ? `<a class="modal-util-btn" href="${escHtml(post.carousel_pdf)}">PDF</a>`
+          ? `<a class="modal-util-btn hide-xs" href="${escHtml(post.carousel_pdf)}">PDF</a>`
           : '';
-        rdHead.innerHTML = `
-          <div class="modal-eyebrow">
-            ${projHtml}
-            <span>·</span>
-            <span>${escHtml(year)}</span>
-            <span class="modal-utils">
-              <button type="button" class="modal-util-btn" id="rd-copy-link">העתקת קישור</button>
-              ${pdfHtml}
-              <a class="modal-util-btn" href="${escHtml(url)}" target="_blank" rel="noopener">דף נפרד ↗</a>
-            </span>
-          </div>
-          <h2>${escHtml(title)}</h2>
-          <p class="modal-lead">${escHtml(post.summary || post.finding || '')}</p>
+        rdTopActions.innerHTML = `
+          <button type="button" class="modal-util-btn" id="rd-copy-link">העתקת קישור</button>
+          ${pdfHtml}
+          <a class="modal-util-btn" href="${escHtml(url)}" target="_blank" rel="noopener">דף נפרד ↗</a>
         `;
-
-        const jumpProj = document.getElementById('rd-jump-proj');
-        if (jumpProj && proj) {
-          jumpProj.onclick = () => {
-            rdDialog.close();
-            setTimeout(() => triggerHighlight(`proj-${proj.id}`), 350);
-          };
-        }
         const copyShareBtn = document.getElementById('rd-copy-link');
         if (copyShareBtn) {
           copyShareBtn.onclick = async () => {
@@ -519,24 +501,74 @@
         }
       }
 
-      // Render Gilad-style carousel with floating side arrows + bottom pill counter
+      if (rdHead) {
+        const projHtml = proj
+          ? `<a href="#proj-${escHtml(proj.id)}" id="rd-jump-proj">${escHtml(projName)} ↑</a>`
+          : `<span>${escHtml(projName)}</span>`;
+        const jumpTabs = slidesCount
+          ? `<div class="modal-tabs">
+              <button type="button" class="modal-tab active" id="tab-carousel">קרוסלה (${slidesCount} שקפים)</button>
+              <button type="button" class="modal-tab" id="tab-report">הניתוח המלא ↓</button>
+            </div>`
+          : '';
+        rdHead.innerHTML = `
+          <div class="modal-eyebrow">
+            ${projHtml}
+            <span>/</span>
+            <span>${escHtml(year)}</span>
+          </div>
+          <h2>${escHtml(title)}</h2>
+          <p class="modal-lead">${escHtml(post.summary || post.finding || '')}</p>
+          ${jumpTabs}
+        `;
+
+        const jumpProj = document.getElementById('rd-jump-proj');
+        if (jumpProj && proj) {
+          jumpProj.onclick = () => {
+            rdDialog.close();
+            setTimeout(() => triggerHighlight(`proj-${proj.id}`), 350);
+          };
+        }
+
+        const tabCar = document.getElementById('tab-carousel');
+        const tabRep = document.getElementById('tab-report');
+        if (tabCar && tabRep && scrollBox && reportAnchor) {
+          tabCar.onclick = () => {
+            scrollBox.scrollTo({ top: 0, behavior: 'smooth' });
+            tabCar.classList.add('active');
+            tabRep.classList.remove('active');
+          };
+          tabRep.onclick = () => {
+            const top = reportAnchor.offsetTop - 12;
+            scrollBox.scrollTo({ top, behavior: 'smooth' });
+            tabRep.classList.add('active');
+            tabCar.classList.remove('active');
+          };
+          scrollBox.onscroll = () => {
+            const inReport = scrollBox.scrollTop >= reportAnchor.offsetTop - 90;
+            tabRep.classList.toggle('active', inReport);
+            tabCar.classList.toggle('active', !inReport);
+          };
+        }
+      }
+
+      // Render crisp centered single-slide gallery carousel inside modal
       if (carouselStage) {
-        if (post.format === 'carousel' && Array.isArray(post.slides) && post.slides.length) {
-          const total = post.slides.length;
+        if (post.format === 'carousel' && slidesCount) {
           const slidesHtml = post.slides
             .map(
               (sl, i) =>
                 `<li><img src="${escHtml(sl.src)}" width="${sl.width || 864}" height="${
                   sl.height || 1080
-                }" alt="${escHtml(sl.alt || `שקף ${i + 1} מתוך ${total}`)}"></li>`
+                }" alt="${escHtml(sl.alt || `שקף ${i + 1} מתוך ${slidesCount}`)}"></li>`
             )
             .join('');
           carouselStage.innerHTML = `
             <div class="modal-cr">
-              <ul tabindex="0" aria-label="הקרוסלה, ${total} שקפים">${slidesHtml}</ul>
-              <button type="button" class="modal-cr-arrow cr-prev" aria-label="לשקף הקודם">‹</button>
-              <button type="button" class="modal-cr-arrow cr-next" aria-label="לשקף הבא">›</button>
-              <span class="modal-cr-pill cr-count" aria-live="polite">1 / ${total}</span>
+              <ul tabindex="0" aria-label="הקרוסלה, ${slidesCount} שקפים">${slidesHtml}</ul>
+              <button type="button" class="cr-arrow cr-prev" aria-label="לשקף הקודם">‹</button>
+              <button type="button" class="cr-arrow cr-next" aria-label="לשקף הבא">›</button>
+              <span class="cr-pill cr-count" aria-live="polite">1 / ${slidesCount}</span>
             </div>`;
           carouselStage.style.display = '';
         } else if (post.image && post.image.src) {
@@ -561,10 +593,13 @@
         } catch (e) {}
       }
 
-      if (syncUrl) setModalQuery('post', post.slug, '#outputs');
+      if (syncUrl) setModalQuery('post', post.slug, location.hash || '');
       rdDialog.showModal();
       R.style.overflow = 'hidden';
-      if (scrollBox) scrollBox.scrollTop = 0;
+      if (scrollBox) {
+        scrollBox.scrollTop = 0;
+        scrollBox.focus({ preventScroll: true });
+      }
 
       const modalCr = carouselStage ? carouselStage.querySelector('.modal-cr') : null;
       if (modalCr) initCarousel(modalCr, startSlide);
@@ -579,9 +614,10 @@
 
     rdDialog.onclose = () => {
       R.style.overflow = '';
-      setModalQuery(null, null, '#outputs');
+      setModalQuery(null, null, location.hash || '');
     };
     if (closeBtn) closeBtn.onclick = () => rdDialog.close();
+    if (rdBack) rdBack.onclick = () => rdDialog.close();
     rdDialog.onclick = (e) => {
       if (e.target === rdDialog) rdDialog.close();
     };
@@ -593,11 +629,13 @@
     });
   }
 
-  // Project Case Study Modal (#cm): Gilad-style 768px modal
+  // Project Case Study Modal (#cm)
   const cmDialog = document.getElementById('cm');
   let openCaseModal = () => {};
   if (cmDialog) {
     const cmBody = document.getElementById('cm-body');
+    const cmTopMeta = document.getElementById('cm-topbar-meta');
+    const cmBack = document.getElementById('cm-back');
     const cmClose = document.getElementById('cx-modal');
 
     openCaseModal = (projectId, syncUrl = true) => {
@@ -623,15 +661,18 @@
         .join('');
 
       const relatedBtn = relatedPosts.length
-        ? `<div class="card-actions"><a class="case-link" href="#outputs" id="cm-go-outputs">לתוצרים מהמערכת (${relatedPosts.length}) ↓</a></div>`
+        ? `<div class="card-actions"><a class="bt p bt-sm" href="#outputs" id="cm-go-outputs">לתוצרים מהמערכת (${relatedPosts.length}) ↓</a></div>`
         : '';
 
+      if (cmTopMeta) {
+        cmTopMeta.innerHTML = `<bdi dir="rtl">${escHtml(proj.category)}</bdi><span>·</span><bdi dir="ltr">${escHtml(proj.year)}</bdi>`;
+      }
       cmDialog.setAttribute('aria-label', proj.title);
       cmBody.innerHTML = `
         <div class="modal-head">
           <div class="modal-eyebrow">
             <span>${escHtml(proj.category)}</span>
-            <span>·</span>
+            <span>/</span>
             <span>${escHtml(proj.year)}</span>
           </div>
           <h2>${escHtml(proj.title)}</h2>
@@ -652,10 +693,11 @@
         };
       }
 
-      if (syncUrl) setModalQuery('project', proj.id, '#projects');
+      if (syncUrl) setModalQuery('project', proj.id, location.hash || '#projects');
       cmDialog.showModal();
       R.style.overflow = 'hidden';
       cmBody.scrollTop = 0;
+      cmBody.focus({ preventScroll: true });
     };
 
     A('.js-open-case').forEach((btn) => {
@@ -664,27 +706,31 @@
 
     cmDialog.onclose = () => {
       R.style.overflow = '';
-      setModalQuery(null, null, '#projects');
+      setModalQuery(null, null, location.hash || '');
     };
     if (cmClose) cmClose.onclick = () => cmDialog.close();
+    if (cmBack) cmBack.onclick = () => cmDialog.close();
     cmDialog.onclick = (e) => {
       if (e.target === cmDialog) cmDialog.close();
     };
   }
 
-  // Deep-link auto-open (?post=2026#outputs or ?project=macro-system#projects)
-  // Lets LinkedIn visitors land directly on the open modal with the full landing page visible behind it!
+  // Deep-link auto-open (?post=2026 keeps Hero glowing behind the modal unless #outputs is explicitly in hash!)
   try {
     const params = new URLSearchParams(location.search);
     const deepPost = params.get('post');
     const deepProject = params.get('project');
     if (deepPost && postsData.some((p) => p.slug === deepPost)) {
-      const target = document.getElementById('outputs');
-      if (target) target.scrollIntoView({ behavior: 'auto' });
+      if (location.hash === '#outputs') {
+        const target = document.getElementById('outputs');
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      }
       requestAnimationFrame(() => openOutputModal(deepPost, 0, false));
     } else if (deepProject && projectsData.some((p) => p.id === deepProject)) {
-      const target = document.getElementById('projects');
-      if (target) target.scrollIntoView({ behavior: 'auto' });
+      if (location.hash === '#projects') {
+        const target = document.getElementById('projects');
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      }
       requestAnimationFrame(() => openCaseModal(deepProject, false));
     }
   } catch (e) {}
