@@ -22,7 +22,7 @@
 ## Visual Identity & Non-Negotiable "Never" Rules
 - **Identity:** Dark by default (`#0E1B28` / `#08121C`) with a crisp cool light toggle (`#F3F5F7` / `#FFFFFF`, `localStorage.theme`), generous whitespace, thin `1px` lines, copper accent (`#C87A62` dark / `#8F4632` light), guilloché banknote rosettes, subtle 56px masked hero grid, faceted copper `GA` logo, and quiet scroll-driven motion.
 - **Typography (Web & Report — v4.1):**
-  - Display / headings / big numbers: `Space Grotesk` (Latin & digits) + `Plex He` (`IBM Plex Sans Hebrew`) at **weight `500`** on the landing page (refined, never heavy `600`/`700`).
+  - Display / headings / big numbers: `Space Grotesk` (Latin & digits) + `Plex He` (`IBM Plex Sans Hebrew`) at **weight `400`** (refined, never heavy `600`/`700`).
   - Body / UI prose: `Plex He` (`IBM Plex Sans Hebrew`) + clean system sans (`system-ui`) at **weight `400`** — keep running prose clean sans, not monospace.
   - Metadata / eyebrows / `01`–`05` indices / tech tags / dates / hero CLI commands: `JetBrains Mono` + `Plex He` at **weight `400`**.
   - Emphasized words in headings use `accent` color (`<em>`), **never** bold weight.
