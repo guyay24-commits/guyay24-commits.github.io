@@ -603,7 +603,7 @@ button:focus-visible {
   align-items: center;
 }
 
-/* Hero: three levels — filled (main), outlined with an icon (secondary), quiet (email) */
+/* Hero: one filled main button, two matching outlined buttons with icons */
 .hero .bs .bt {
   min-height: 50px;
   padding: 0 24px;
@@ -615,21 +615,6 @@ button:focus-visible {
   height: 18px;
 }
 
-.bt-ghost {
-  background: transparent;
-  border-color: transparent;
-  color: var(--text-2);
-}
-
-.bt-ghost:hover {
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.hero .bs .bt-mail {
-  padding: 0 18px;
-}
 
 @media (max-width: 520px) {
   .hero .bs {
@@ -647,7 +632,6 @@ button:focus-visible {
     flex: none;
     width: 50px;
     padding: 0;
-    border-color: var(--border-strong);
   }
   .hero .bs .bt-mail span {
     display: none;
