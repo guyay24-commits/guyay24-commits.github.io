@@ -260,6 +260,7 @@
       current = navLinks.length - 1;
     }
     navLinks.forEach((a, i) => a.classList.toggle('on', i === current));
+    A('.mob-links a').forEach((a, i) => a.classList.toggle('on', i === current));
     const active = navLinks[current];
     if (active && active.offsetWidth > 0) {
       if (PL.style.opacity !== '1') PL.style.transition = 'opacity .3s';
@@ -282,17 +283,17 @@
   // Mobile Navigation Drawer
   const menuBtn = document.getElementById('menu-btn');
   const mobDrawer = document.getElementById('mob-drawer');
-  const mobClose = document.getElementById('mob-close');
   const setDrawer = (open) => {
     if (!mobDrawer || !menuBtn) return;
     mobDrawer.classList.toggle('open', open);
     mobDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     R.style.overflow = open ? 'hidden' : '';
+    R.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
   };
   if (menuBtn && mobDrawer) {
     menuBtn.onclick = () => setDrawer(!mobDrawer.classList.contains('open'));
-    if (mobClose) mobClose.onclick = () => setDrawer(false);
     mobDrawer.onclick = (e) => {
       if (e.target === mobDrawer) setDrawer(false);
     };
