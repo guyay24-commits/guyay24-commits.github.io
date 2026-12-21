@@ -381,87 +381,6 @@
     });
   }
 
-  // Expandable Video Lightbox Modal (#vm) — syncs seamlessly with inline preview playback
-  const vmDialog = document.getElementById('vm');
-  let openVideoModal = () => {};
-  if (vmDialog) {
-    const vmVideo = document.getElementById('vm-video');
-    const vmTitle = document.getElementById('vm-title');
-    const vmBack = document.getElementById('vm-back');
-    const vmClose = document.getElementById('vx-modal');
-    const vmStage = document.getElementById('vm-stage');
-    let sourcePreviewVideo = null;
-
-    openVideoModal = (src, poster, title, originEl) => {
-      if (!src || !vmVideo) return;
-      const card = originEl ? originEl.closest('article.ca') : null;
-      sourcePreviewVideo = card ? card.querySelector('.vid-stage video') : null;
-      const startTime =
-        sourcePreviewVideo && Number.isFinite(sourcePreviewVideo.currentTime)
-          ? sourcePreviewVideo.currentTime
-          : 0;
-      if (sourcePreviewVideo) sourcePreviewVideo.pause();
-
-      if (vmTitle) vmTitle.textContent = title || 'סרטון הדגמה';
-      vmDialog.setAttribute('aria-label', title || 'סרטון הדגמה');
-      if (poster) vmVideo.poster = poster;
-      if (vmVideo.getAttribute('data-src') !== src) {
-        vmVideo.setAttribute('data-src', src);
-        vmVideo.src = src;
-      }
-
-      vmDialog.showModal();
-      R.style.overflow = 'hidden';
-      if (vmStage) vmStage.focus({ preventScroll: true });
-
-      const playFromTime = () => {
-        try {
-          if (startTime > 0 && vmVideo.duration && startTime < vmVideo.duration - 0.5) {
-            vmVideo.currentTime = startTime;
-          }
-        } catch (e) {}
-        vmVideo.play().catch(() => {});
-      };
-      if (vmVideo.readyState >= 1) {
-        playFromTime();
-      } else {
-        vmVideo.addEventListener('loadedmetadata', playFromTime, { once: true });
-      }
-    };
-
-    A('.js-open-video').forEach((el) => {
-      const trigger = (e) => {
-        e.preventDefault();
-        openVideoModal(el.dataset.videoSrc, el.dataset.videoPoster, el.dataset.videoTitle, el);
-      };
-      el.addEventListener('click', trigger);
-      if (el.tagName !== 'BUTTON') {
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') trigger(e);
-        });
-      }
-    });
-
-    vmDialog.onclose = () => {
-      R.style.overflow = '';
-      if (vmVideo) vmVideo.pause();
-      if (sourcePreviewVideo && !calm) {
-        try {
-          if (vmVideo && Number.isFinite(vmVideo.currentTime)) {
-            sourcePreviewVideo.currentTime = vmVideo.currentTime;
-          }
-        } catch (e) {}
-        sourcePreviewVideo.play().catch(() => {});
-      }
-      sourcePreviewVideo = null;
-    };
-    if (vmClose) vmClose.onclick = () => vmDialog.close();
-    if (vmBack) vmBack.onclick = () => vmDialog.close();
-    vmDialog.onclick = (e) => {
-      if (e.target === vmDialog) vmDialog.close();
-    };
-  }
-
   // Bidirectional Highlight Pulse (Output -> Project)
   const triggerHighlight = (id) => {
     const el = document.getElementById(id);
@@ -718,14 +637,16 @@
     });
   }
 
-  // Project Case Study Modal (#cm)
+  // Unified Project Case Study Modal (#cm — Gilad-style Hero Video + Full Narrative)
   const cmDialog = document.getElementById('cm');
   let openCaseModal = () => {};
   if (cmDialog) {
     const cmBody = document.getElementById('cm-body');
-    const cmTopMeta = document.getElementById('cm-topbar-meta');
+    const cmTopActions = document.getElementById('cm-topbar-actions');
     const cmBack = document.getElementById('cm-back');
     const cmClose = document.getElementById('cx-modal');
+    let sourcePreviewVideo = null;
+    let activeModalVideo = null;
 
     openCaseModal = (projectId, syncUrl = true) => {
       const proj = projectsData.find((p) => p.id === projectId);
@@ -733,41 +654,81 @@
       const cs = proj.case_study || {};
       const tagsHtml = (proj.tags || []).map((t) => `<li>${escHtml(t)}</li>`).join('');
       const relatedPosts = postsData.filter((p) => p.project_id === proj.id);
+      const hasVideo = proj.media && proj.media.type === 'video' && proj.media.src;
+      const shareUrl = `${location.origin}${location.pathname}?project=${encodeURIComponent(proj.id)}`;
+
+      // Pause inline card preview and carry its timestamp seamlessly into the modal video
+      const cardEl = document.getElementById(`proj-${proj.id}`);
+      sourcePreviewVideo = hasVideo && cardEl ? cardEl.querySelector('.vid-stage video') : null;
+      const startTime =
+        sourcePreviewVideo && Number.isFinite(sourcePreviewVideo.currentTime)
+          ? sourcePreviewVideo.currentTime
+          : 0;
+      if (sourcePreviewVideo) sourcePreviewVideo.pause();
+
+      // Sticky topbar metadata + direct share link button
+      if (cmTopActions) {
+        cmTopActions.innerHTML = `
+          <span class="modal-topbar-meta"><bdi dir="rtl">${escHtml(proj.category)}</bdi><span>·</span><bdi dir="ltr">${escHtml(proj.year)}</bdi></span>
+          <button type="button" class="modal-util-btn" id="cm-copy-link">העתקת קישור</button>
+        `;
+        const copyProjBtn = document.getElementById('cm-copy-link');
+        if (copyProjBtn) {
+          copyProjBtn.onclick = async () => {
+            await copyText(shareUrl);
+            copyProjBtn.textContent = 'הקישור הועתק ✓';
+            setTimeout(() => {
+              copyProjBtn.textContent = 'העתקת קישור';
+            }, 2000);
+          };
+        }
+      }
+
+      const videoHtml = hasVideo
+        ? `<div class="cm-video-wrap">
+            <video id="cm-video" controls muted loop playsinline preload="metadata" ${
+              proj.media.poster ? `poster="${escHtml(proj.media.poster)}"` : ''
+            }>
+              <source src="${escHtml(proj.media.src)}" type="video/mp4">
+            </video>
+          </div>`
+        : '';
+
+      const highlightsHtml =
+        Array.isArray(cs.highlights) && cs.highlights.length
+          ? `<div class="cm-highlights">${cs.highlights
+              .map(
+                (hl) => `
+              <div class="cm-hl">
+                <div class="cm-hl-top">
+                  <span class="cm-hl-num">${escHtml(hl.num || '')}</span>
+                  <strong>${escHtml(hl.title || '')}</strong>
+                </div>
+                <p>${escHtml(hl.desc || '')}</p>
+              </div>`
+              )
+              .join('')}</div>`
+          : '';
 
       const blocks = [
-        { label: 'הבעיה', text: cs.problem || proj.problem, accent: false },
-        { label: 'מה בניתי', text: cs.built || proj.summary, accent: false },
-        { label: 'התוצאה', text: cs.result || proj.result, accent: true },
-        { label: 'הפרט המעניין', text: cs.detail, accent: false },
+        { label: 'הבעיה', text: cs.problem || proj.problem, accent: false, extra: '' },
+        { label: 'מה בניתי', text: cs.built || proj.summary, accent: false, extra: highlightsHtml },
+        { label: 'התוצאה', text: cs.result || proj.result, accent: true, extra: '' },
+        { label: 'הפרט המעניין', text: cs.detail, accent: false, extra: '' },
       ]
         .filter((b) => b.text)
         .map(
           (b) =>
             `<div class="cm-block${b.accent ? ' accent-side' : ''}"><h4>${b.label}</h4><p>${escHtml(
               b.text
-            )}</p></div>`
+            )}</p>${b.extra}</div>`
         )
         .join('');
 
-      const hasVideo = proj.media && proj.media.type === 'video' && proj.media.src;
-      const actionItems = [];
-      if (hasVideo) {
-        actionItems.push(
-          `<button type="button" class="bt p bt-sm" id="cm-open-video">צפייה בסרטון ההדגמה <span aria-hidden="true">↗</span></button>`
-        );
-      }
-      if (relatedPosts.length) {
-        actionItems.push(
-          `<a class="bt p bt-sm" href="#outputs" id="cm-go-outputs">לתוצרים מהמערכת (${relatedPosts.length}) ↓</a>`
-        );
-      }
-      const relatedBtn = actionItems.length
-        ? `<div class="card-actions">${actionItems.join('')}</div>`
+      const relatedBtn = relatedPosts.length
+        ? `<div class="card-actions"><a class="bt p bt-sm" href="#outputs" id="cm-go-outputs">לתוצרים מהמערכת (${relatedPosts.length}) ↓</a></div>`
         : '';
 
-      if (cmTopMeta) {
-        cmTopMeta.innerHTML = `<bdi dir="rtl">${escHtml(proj.category)}</bdi><span>·</span><bdi dir="ltr">${escHtml(proj.year)}</bdi>`;
-      }
       cmDialog.setAttribute('aria-label', proj.title);
       cmBody.innerHTML = `
         <div class="modal-head">
@@ -779,23 +740,11 @@
           <h2>${escHtml(proj.title)}</h2>
           <p class="modal-lead">${escHtml(proj.summary)}</p>
         </div>
+        ${videoHtml}
         <div class="cm-grid">${blocks}</div>
         ${tagsHtml ? `<ul class="tg">${tagsHtml}</ul>` : ''}
         ${relatedBtn}
       `;
-
-      const cmVidBtn = document.getElementById('cm-open-video');
-      if (cmVidBtn && hasVideo) {
-        cmVidBtn.onclick = () => {
-          cmDialog.close();
-          openVideoModal(
-            proj.media.src,
-            proj.media.poster || '',
-            proj.title,
-            document.getElementById(`proj-${proj.id}`)
-          );
-        };
-      }
 
       const goOut = document.getElementById('cm-go-outputs');
       if (goOut) {
@@ -807,19 +756,58 @@
         };
       }
 
-      if (syncUrl) setModalQuery('project', proj.id, location.hash || '#projects');
+      if (syncUrl) setModalQuery('project', proj.id, location.hash || '');
       cmDialog.showModal();
       R.style.overflow = 'hidden';
       cmBody.scrollTop = 0;
       cmBody.focus({ preventScroll: true });
+
+      activeModalVideo = document.getElementById('cm-video');
+      if (activeModalVideo) {
+        const playFromTime = () => {
+          try {
+            if (startTime > 0 && activeModalVideo.duration && startTime < activeModalVideo.duration - 0.5) {
+              activeModalVideo.currentTime = startTime;
+            }
+          } catch (e) {}
+          if (!calm) activeModalVideo.play().catch(() => {});
+        };
+        if (activeModalVideo.readyState >= 1) {
+          playFromTime();
+        } else {
+          activeModalVideo.addEventListener('loadedmetadata', playFromTime, { once: true });
+        }
+      }
     };
 
-    A('.js-open-case').forEach((btn) => {
-      btn.addEventListener('click', () => openCaseModal(btn.dataset.projectId, true));
+    A('.js-open-case').forEach((el) => {
+      const trigger = (e) => {
+        e.preventDefault();
+        openCaseModal(el.dataset.projectId, true);
+      };
+      el.addEventListener('click', trigger);
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') trigger(e);
+        });
+      }
     });
 
     cmDialog.onclose = () => {
       R.style.overflow = '';
+      if (activeModalVideo) {
+        activeModalVideo.pause();
+        if (sourcePreviewVideo && !calm) {
+          try {
+            if (Number.isFinite(activeModalVideo.currentTime)) {
+              sourcePreviewVideo.currentTime = activeModalVideo.currentTime;
+            }
+          } catch (e) {}
+          sourcePreviewVideo.play().catch(() => {});
+        }
+      }
+      activeModalVideo = null;
+      sourcePreviewVideo = null;
       setModalQuery(null, null, location.hash || '');
     };
     if (cmClose) cmClose.onclick = () => cmDialog.close();
