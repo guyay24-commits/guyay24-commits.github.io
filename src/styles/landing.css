@@ -600,6 +600,89 @@ button:focus-visible {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Hero actions: one segmented capsule — the copper segment is the main action */
+.hero .bs .bt {
+  min-height: 50px;
+  font-size: 16px;
+}
+
+.hero .bs .bt svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero .bs .bt.p {
+  padding: 0 28px;
+  border-radius: 999px;
+}
+
+.hero .bs.v2 {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero .bs.v2 .bt {
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 22px;
+  position: relative;
+}
+
+.hero .bs.v2 .bt.p {
+  background: var(--btn-primary-bg);
+}
+
+.hero .bs.v2 .bt:not(.p):hover {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--text);
+}
+
+.hero .bs.v2 .bt-mail::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+@media (max-width: 520px) {
+  .hero .bs {
+    flex-wrap: nowrap;
+  }
+  .hero .bs .bt {
+    font-size: 15.5px;
+  }
+  .hero .bs .bt.p {
+    padding: 0 20px;
+  }
+  .hero .bs.v2 {
+    display: flex;
+    width: auto;
+  }
+  .hero .bs.v2 .bt {
+    padding: 0 14px;
+  }
+  .hero .bs.v2 .bt.p {
+    flex: 1 1 auto;
+  }
+  .hero .bs .bt-mail span {
+    display: none;
+  }
 }
 
 /* Guilloché Rosettes */
