@@ -231,14 +231,14 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
     visual_html = render_project_media(proj)
     tags_html = "".join(f"<li>{esc(t)}</li>" for t in proj.get("tags", []))
 
-    buttons = [
-        f'<button type="button" class="bt p bt-sm js-open-case" data-project-id="{esc(proj["id"])}">'
-        f'פירוט הפרויקט <span aria-hidden="true">↗</span></button>'
+    actions = [
+        f'<button type="button" class="case-link js-open-case" data-project-id="{esc(proj["id"])}">'
+        f'לפתיחת הפרויקט <span aria-hidden="true">↗</span></button>'
     ]
     if outputs_count > 0:
         label = f"לתוצרים מהמערכת ({outputs_count}) ↓"
-        buttons.append(
-            f'<a class="bt bt-sm js-jump-outputs" href="#outputs" '
+        actions.append(
+            f'<a class="case-link muted-link js-jump-outputs" href="#outputs" '
             f'data-filter-project="{esc(proj["id"])}">{esc(label)}</a>'
         )
 
@@ -246,15 +246,19 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
         f'<article class="ca{flip_cls}" id="proj-{esc(proj["id"])}">'
         f"{visual_html}"
         f"<div>"
-        f'<div class="card-top-meta"><p class="me">{esc(proj["category"])} · {esc(proj["year"])}</p></div>'
+        f'<div class="card-eyebrow">'
+        f'<span class="ey-cat">{esc(proj["category"])}</span>'
+        f'<span class="ey-sep">/</span>'
+        f'<span class="ey-yr">{esc(proj["year"])}</span>'
+        f"</div>"
         f'<h3>{esc(proj["title"])}</h3>'
         f'<p class="ca-summary">{esc(proj["summary"])}</p>'
         f'<dl class="pr">'
         f'<dt>הבעיה</dt><dd>{esc(proj["problem"])}</dd>'
-        f'<dt>הפתרון והתוצאה</dt><dd>{esc(proj["result"])}</dd>'
+        f'<dt>התוצאה</dt><dd>{esc(proj["result"])}</dd>'
         f"</dl>"
         f'<ul class="tg">{tags_html}</ul>'
-        f'<div class="bs">{"".join(buttons)}</div>'
+        f'<div class="card-actions">{"".join(actions)}</div>'
         f"</div></article>"
     )
 
@@ -302,38 +306,45 @@ def render_post_card(post: dict, index: int, projects_by_id: dict[str, dict]) ->
 
     tags_html = "".join(f"<li>{esc(tag)}</li>" for tag in post.get("tags", []))
 
-    buttons = []
+    actions = []
     if post.get("report_url"):
-        buttons.append(
-            f'<button class="bt p bt-sm js-open-report" type="button" '
-            f'data-post-slug="{esc(slug)}" data-slide-index="0">לדוח המלא</button>'
+        actions.append(
+            f'<button class="case-link js-open-report" type="button" '
+            f'data-post-slug="{esc(slug)}" data-slide-index="0">'
+            f'לפתיחת הניתוח המלא <span aria-hidden="true">↗</span></button>'
         )
     if post.get("carousel_pdf"):
-        buttons.append(f'<a class="bt bt-sm" href="{esc(post["carousel_pdf"])}">הורדת הקרוסלה</a>')
+        actions.append(
+            f'<a class="case-link muted-link" href="{esc(post["carousel_pdf"])}">הורדת הקרוסלה (PDF)</a>'
+        )
 
-    meta_text = post.get("meta") or f'ניתוח · {post.get("date_label", "")} · ערך נקוב'
     pid = post.get("project_id", "")
-    proj_pill = ""
+    year_label = post.get("year") or str(post.get("date", ""))[:4] or post.get("date_label", "")
     if pid and pid in projects_by_id:
         pname = projects_by_id[pid].get("short_name", projects_by_id[pid]["title"])
-        proj_pill = (
-            f'<a class="proj-pill" href="#proj-{esc(pid)}" '
+        eyebrow_cat = (
+            f'<a class="ey-cat" href="#proj-{esc(pid)}" '
             f'data-highlight-target="proj-{esc(pid)}" '
             f'title="מעבר לפרויקט שיצר תוצר זה">{esc(pname)} ↑</a>'
         )
+    else:
+        eyebrow_cat = f'<span class="ey-cat">{esc(post.get("meta", "ערך נקוב"))}</span>'
+
+    summary_text = post.get("summary") or post.get("finding", "")
 
     return (
         f'<article class="ca{flip_cls}" data-post="{esc(slug)}" data-project="{esc(pid)}">'
         f"{visual_html}"
         f"<div>"
-        f'<div class="card-top-meta"><p class="me">{esc(meta_text)}</p>{proj_pill}</div>'
+        f'<div class="card-eyebrow">{eyebrow_cat}<span class="ey-sep">/</span><span class="ey-yr">{esc(year_label)}</span></div>'
         f'<h3>{esc(post["title"])}</h3>'
+        f'<p class="ca-summary">{esc(summary_text)}</p>'
         f'<dl class="pr">'
-        f'<dt>השאלה</dt><dd>{esc(post["question"])}</dd>'
-        f'<dt>מה מצאתי</dt><dd>{esc(post["finding"])}</dd>'
+        f'<dt>הבעיה</dt><dd>{esc(post["question"])}</dd>'
+        f'<dt>התוצאה</dt><dd>{esc(post["finding"])}</dd>'
         f"</dl>"
         f'<ul class="tg">{tags_html}</ul>'
-        f'<div class="bs">{"".join(buttons)}</div>'
+        f'<div class="card-actions">{"".join(actions)}</div>'
         f"</div></article>"
     )
 
@@ -415,25 +426,28 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         for p in secondary_projects
     )
 
-    # Outputs filter bar (rendered automatically once >1 project produces outputs)
+    # Always-visible Gilad-style Outputs Filter Bar (All + each output-producing project)
     featured_posts = [p for p in posts if p.get("featured", True)]
-    distinct_output_projects = [
-        pid for pid in outputs_count_by_proj if pid in projects_by_id
+    filter_project_ids = [
+        p["id"]
+        for p in projects
+        if p.get("produces_outputs") or outputs_count_by_proj.get(p["id"], 0) > 0
     ]
-    if len(distinct_output_projects) > 1:
-        fbtns = [
-            f'<button type="button" class="filter-btn active" role="radio" aria-checked="true" data-filter="all">'
-            f'הכל <span class="cnt">{len(featured_posts)}</span></button>'
-        ]
-        for pid in distinct_output_projects:
-            pname = projects_by_id[pid].get("short_name", projects_by_id[pid]["title"])
-            fbtns.append(
-                f'<button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="{esc(pid)}">'
-                f'{esc(pname)} <span class="cnt">{outputs_count_by_proj[pid]}</span></button>'
-            )
-        outputs_filter_bar = f'<div class="filter-bar" role="radiogroup" aria-label="סינון תוצרים">{"".join(fbtns)}</div>'
-    else:
-        outputs_filter_bar = ""
+    fbtns = [
+        f'<button type="button" class="filter-btn active" role="radio" aria-checked="true" data-filter="all">'
+        f'הכל <span class="cnt">{len(featured_posts)}</span></button>'
+    ]
+    for pid in filter_project_ids:
+        pname = projects_by_id[pid].get("short_name", projects_by_id[pid]["title"])
+        cnt = outputs_count_by_proj.get(pid, 0)
+        fbtns.append(
+            f'<button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="{esc(pid)}">'
+            f'{esc(pname)} <span class="cnt">{cnt}</span></button>'
+        )
+    outputs_filter_bar = (
+        f'<div class="filter-bar" role="radiogroup" aria-label="סינון תוצרים לפי פרויקט">'
+        f'{"".join(fbtns)}</div>'
+    )
 
     post_cards = "\n".join(
         render_post_card(post, idx, projects_by_id) for idx, post in enumerate(featured_posts)
@@ -512,6 +526,7 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         "{{HERO_PRIMARY_HREF}}": esc(site["hero"]["primary_cta"]["href"]),
         "{{HERO_PRIMARY_LABEL}}": esc(site["hero"]["primary_cta"]["label"]),
         "{{LATEST_REPORT_URL}}": esc(latest_url),
+        "{{LATEST_POST_SLUG}}": esc(latest["slug"] if latest else "2026"),
         "{{HERO_SECONDARY_LABEL}}": esc(site["hero"]["secondary_cta_label"]),
         "{{HERO_STATS}}": hero_stats,
         "{{SKILL_NOTE_DESKTOP}}": esc(site["hero"]["skill_note"]["desktop_lead"]),

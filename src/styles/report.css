@@ -30,6 +30,23 @@ body {
 html.em,
 html.em body {
   overflow: hidden;
+  background: transparent;
+}
+
+html.em main,
+html.em .top,
+html.em footer {
+  max-width: none;
+  padding-inline: 0;
+}
+
+html.em .top {
+  padding-top: 8px;
+}
+
+html.em .top h1,
+html.em .top .lead {
+  display: none;
 }
 
 main,
