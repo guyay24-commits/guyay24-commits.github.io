@@ -600,6 +600,58 @@ button:focus-visible {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Hero: three levels — filled (main), outlined with an icon (secondary), quiet (email) */
+.hero .bs .bt {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.hero .bs .bt svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bt-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.bt-ghost:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.hero .bs .bt-mail {
+  padding: 0 18px;
+}
+
+@media (max-width: 520px) {
+  .hero .bs {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .hero .bs .bt {
+    padding: 0 16px;
+    font-size: 15.5px;
+  }
+  .hero .bs .bt.p {
+    flex: 1 1 auto;
+  }
+  .hero .bs .bt-mail {
+    flex: none;
+    width: 50px;
+    padding: 0;
+    border-color: var(--border-strong);
+  }
+  .hero .bs .bt-mail span {
+    display: none;
+  }
 }
 
 /* Guilloché Rosettes */
