@@ -232,14 +232,14 @@ button:focus-visible {
 }
 
 .lg {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 31px;
   flex: none;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.4s var(--ease-out);
 }
 
 .nav .n:hover .lg {
-  transform: rotate(-24deg);
+  transform: translateY(-1px) scale(1.04);
 }
 
 .nav .n .dot {
@@ -1919,8 +1919,8 @@ footer {
 }
 
 .ft-brand .lg {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 22px;
 }
 
 .ft-copy {
@@ -2629,4 +2629,13 @@ dialog.modal::backdrop {
 :root[data-theme="light"] .vi:hover,
 :root[data-theme="light"] .vi.vid-bare:hover {
   box-shadow: 0 14px 36px rgb(11 22 34 / 0.14);
+}
+
+/* Seal (GA in a lettered ring) in the contact section */
+.gem.seal {
+  opacity: var(--so, 0.5);
+}
+
+:root[data-theme="light"] .gem.seal {
+  --so: 0.4;
 }
