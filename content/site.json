@@ -28,7 +28,7 @@
     "stats": [
       { "value": "0", "suffix": "", "ltr": false, "label": "מספרים בלי מקור. זה הכלל" },
       { "value": "16", "suffix": "", "ltr": false, "label": "טבלאות נתונים רשמיים במחקר האחרון שלי" },
-      { "value": "4.1", "suffix": "", "ltr": true, "label": "התחזית הבאה שלי נבדקת מול בנק ישראל" },
+      { "value": "04/01/27", "suffix": "", "ltr": true, "label": "התחזית הבאה שלי נבדקת מול בנק ישראל" },
       { "value": "6", "suffix": "", "ltr": false, "label": "מקורות נתונים רשמיים במערכת שבניתי" }
     ],
     "skill_note": {

@@ -603,7 +603,7 @@ button:focus-visible {
 
 .st {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(min-content, 1fr));
   gap: 0;
   margin: 0;
   border-top: 1px solid var(--border);
@@ -623,6 +623,7 @@ button:focus-visible {
 
 .st dt {
   color: var(--text);
+  white-space: nowrap;
   font-size: clamp(32px, min(3.4vw, 6.2vh), 50px);
   letter-spacing: -0.04em;
   line-height: 1;
