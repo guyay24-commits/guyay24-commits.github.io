@@ -567,7 +567,7 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         "{{SVG_MOON}}": read_text(svg_dir / "icon-moon.svg"),
         "{{SVG_ROSETTE_1}}": read_text(svg_dir / "rosette-1.svg"),
         "{{SVG_ROSETTE_2}}": read_text(svg_dir / "rosette-2.svg"),
-        "{{SVG_GEM}}": read_text(svg_dir / "gem-ga.svg"),
+        "{{SVG_GEM}}": read_text(svg_dir / "seal-ga.svg"),
         "{{NAV_LINKS}}": nav_links,
         "{{MOB_NAV_LINKS}}": mob_nav_links,
         "{{HERO_CODE_DIVS}}": hero_code_divs,

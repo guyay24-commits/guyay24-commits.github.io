@@ -228,6 +228,7 @@
       );
       const last = [...gw.querySelectorAll('.fc')].pop();
       if (last) last.addEventListener('transitionend', turn, { once: true });
+      else turn(); // the seal has no draw-in facets: it turns with the scroll from the start
       const o = new IntersectionObserver(
         (e) => {
           if (e[0].isIntersecting) {
