@@ -191,10 +191,27 @@ def render_project_media(proj: dict) -> str:
     mtype = media.get("type", "terminal")
 
     if mtype == "video" and media.get("src"):
-        poster = f' poster="{esc(media["poster"])}"' if media.get("poster") else ""
+        src = esc(media["src"])
+        poster_raw = media.get("poster", "")
+        poster_attr = f' poster="{esc(poster_raw)}"' if poster_raw else ""
+        label = esc(media.get("label", "DEMO"))
+        title = esc(proj["title"])
         return (
-            f'<div class="vi"><video controls playsinline preload="metadata"{poster}>'
-            f'<source src="{esc(media["src"])}" type="video/mp4"></video></div>'
+            f'<div class="vi"><div class="vid-win">'
+            f'<div class="vid-bar">'
+            f'<span class="te-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<span class="te-title"><bdi dir="ltr">{label}</bdi></span>'
+            f'<button type="button" class="vid-exp-btn js-open-video" '
+            f'data-video-src="{src}" data-video-poster="{esc(poster_raw)}" data-video-title="{title}" '
+            f'aria-label="פתיחת סרטון ההדגמה בגדול">להגדלה <span aria-hidden="true">↗</span></button>'
+            f"</div>"
+            f'<div class="vid-stage js-open-video" role="button" tabindex="0" '
+            f'data-video-src="{src}" data-video-poster="{esc(poster_raw)}" data-video-title="{title}" '
+            f'aria-label="לחיצה להגדלת סרטון ההדגמה">'
+            f'<video autoplay loop muted playsinline preload="metadata"{poster_attr}>'
+            f'<source src="{src}" type="video/mp4"></video>'
+            f'<span class="vid-pill">לחיצה להגדלה ↗</span>'
+            f"</div></div></div>"
         )
 
     if mtype == "image" and media.get("src"):
@@ -240,6 +257,15 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
         f'<button type="button" class="bt p bt-sm js-open-case" data-project-id="{esc(proj["id"])}">'
         f'לפתיחת הפרויקט <span aria-hidden="true">↗</span></button>'
     ]
+    media = proj.get("media", {})
+    if media.get("type") == "video" and media.get("src"):
+        actions.append(
+            f'<button type="button" class="bt bt-sm js-open-video" '
+            f'data-video-src="{esc(media["src"])}" '
+            f'data-video-poster="{esc(media.get("poster", ""))}" '
+            f'data-video-title="{esc(proj["title"])}">'
+            f'צפייה בסרטון בגדול <span aria-hidden="true">↗</span></button>'
+        )
     if outputs_count > 0:
         label = f"לתוצרים מהמערכת ({outputs_count})"
         actions.append(

@@ -373,6 +373,95 @@
 
   A('#outputs .cr').forEach((cr) => initCarousel(cr));
 
+  // Respect prefers-reduced-motion on autoplay preview videos
+  if (calm) {
+    A('.vid-stage video').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+
+  // Expandable Video Lightbox Modal (#vm) — syncs seamlessly with inline preview playback
+  const vmDialog = document.getElementById('vm');
+  let openVideoModal = () => {};
+  if (vmDialog) {
+    const vmVideo = document.getElementById('vm-video');
+    const vmTitle = document.getElementById('vm-title');
+    const vmBack = document.getElementById('vm-back');
+    const vmClose = document.getElementById('vx-modal');
+    const vmStage = document.getElementById('vm-stage');
+    let sourcePreviewVideo = null;
+
+    openVideoModal = (src, poster, title, originEl) => {
+      if (!src || !vmVideo) return;
+      const card = originEl ? originEl.closest('article.ca') : null;
+      sourcePreviewVideo = card ? card.querySelector('.vid-stage video') : null;
+      const startTime =
+        sourcePreviewVideo && Number.isFinite(sourcePreviewVideo.currentTime)
+          ? sourcePreviewVideo.currentTime
+          : 0;
+      if (sourcePreviewVideo) sourcePreviewVideo.pause();
+
+      if (vmTitle) vmTitle.textContent = title || 'סרטון הדגמה';
+      vmDialog.setAttribute('aria-label', title || 'סרטון הדגמה');
+      if (poster) vmVideo.poster = poster;
+      if (vmVideo.getAttribute('data-src') !== src) {
+        vmVideo.setAttribute('data-src', src);
+        vmVideo.src = src;
+      }
+
+      vmDialog.showModal();
+      R.style.overflow = 'hidden';
+      if (vmStage) vmStage.focus({ preventScroll: true });
+
+      const playFromTime = () => {
+        try {
+          if (startTime > 0 && vmVideo.duration && startTime < vmVideo.duration - 0.5) {
+            vmVideo.currentTime = startTime;
+          }
+        } catch (e) {}
+        vmVideo.play().catch(() => {});
+      };
+      if (vmVideo.readyState >= 1) {
+        playFromTime();
+      } else {
+        vmVideo.addEventListener('loadedmetadata', playFromTime, { once: true });
+      }
+    };
+
+    A('.js-open-video').forEach((el) => {
+      const trigger = (e) => {
+        e.preventDefault();
+        openVideoModal(el.dataset.videoSrc, el.dataset.videoPoster, el.dataset.videoTitle, el);
+      };
+      el.addEventListener('click', trigger);
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') trigger(e);
+        });
+      }
+    });
+
+    vmDialog.onclose = () => {
+      R.style.overflow = '';
+      if (vmVideo) vmVideo.pause();
+      if (sourcePreviewVideo && !calm) {
+        try {
+          if (vmVideo && Number.isFinite(vmVideo.currentTime)) {
+            sourcePreviewVideo.currentTime = vmVideo.currentTime;
+          }
+        } catch (e) {}
+        sourcePreviewVideo.play().catch(() => {});
+      }
+      sourcePreviewVideo = null;
+    };
+    if (vmClose) vmClose.onclick = () => vmDialog.close();
+    if (vmBack) vmBack.onclick = () => vmDialog.close();
+    vmDialog.onclick = (e) => {
+      if (e.target === vmDialog) vmDialog.close();
+    };
+  }
+
   // Bidirectional Highlight Pulse (Output -> Project)
   const triggerHighlight = (id) => {
     const el = document.getElementById(id);
@@ -660,8 +749,20 @@
         )
         .join('');
 
-      const relatedBtn = relatedPosts.length
-        ? `<div class="card-actions"><a class="bt p bt-sm" href="#outputs" id="cm-go-outputs">לתוצרים מהמערכת (${relatedPosts.length}) ↓</a></div>`
+      const hasVideo = proj.media && proj.media.type === 'video' && proj.media.src;
+      const actionItems = [];
+      if (hasVideo) {
+        actionItems.push(
+          `<button type="button" class="bt p bt-sm" id="cm-open-video">צפייה בסרטון ההדגמה <span aria-hidden="true">↗</span></button>`
+        );
+      }
+      if (relatedPosts.length) {
+        actionItems.push(
+          `<a class="bt p bt-sm" href="#outputs" id="cm-go-outputs">לתוצרים מהמערכת (${relatedPosts.length}) ↓</a>`
+        );
+      }
+      const relatedBtn = actionItems.length
+        ? `<div class="card-actions">${actionItems.join('')}</div>`
         : '';
 
       if (cmTopMeta) {
@@ -682,6 +783,19 @@
         ${tagsHtml ? `<ul class="tg">${tagsHtml}</ul>` : ''}
         ${relatedBtn}
       `;
+
+      const cmVidBtn = document.getElementById('cm-open-video');
+      if (cmVidBtn && hasVideo) {
+        cmVidBtn.onclick = () => {
+          cmDialog.close();
+          openVideoModal(
+            proj.media.src,
+            proj.media.poster || '',
+            proj.title,
+            document.getElementById(`proj-${proj.id}`)
+          );
+        };
+      }
 
       const goOut = document.getElementById('cm-go-outputs');
       if (goOut) {
