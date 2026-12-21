@@ -373,6 +373,35 @@
 
   A('#outputs .cr').forEach((cr) => initCarousel(cr));
 
+  // Interactive Project App Mockup Tabs (.app-win)
+  A('.app-win').forEach((win) => {
+    const tabs = A('[data-app-tab]', win);
+    const panels = A('[data-app-panel]', win);
+    const activate = (key) => {
+      tabs.forEach((btn) => {
+        const on = btn.dataset.appTab === key;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach((panel) => {
+        const on = panel.dataset.appPanel === key;
+        panel.classList.toggle('active', on);
+        panel.hidden = !on;
+      });
+    };
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(btn.dataset.appTab));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          activate(next.dataset.appTab);
+          next.focus();
+        }
+      });
+    });
+  });
+
   // Bidirectional Highlight Pulse (Output -> Project)
   const triggerHighlight = (id) => {
     const el = document.getElementById(id);

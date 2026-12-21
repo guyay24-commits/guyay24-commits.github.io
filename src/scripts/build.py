@@ -203,6 +203,67 @@ def render_project_media(proj: dict) -> str:
             f'alt="{esc(media.get("alt", proj["title"]))}" loading="lazy"></div>'
         )
 
+    if mtype == "ops_mockup":
+        br = media.get("briefing", {})
+        sc = media.get("scoring", {})
+        win_label = media.get("window_label", "shift-ops · DEMO")
+
+        points_html = "".join(
+            f'<div class="app-note{" accent" if pt.get("tone") == "accent" else ""}">'
+            f'<div class="app-note-k">{esc(pt["area"])}</div>'
+            f'<div class="app-note-h">{esc(pt["headline"])}</div>'
+            f'<div class="app-note-d">{esc(pt["detail"])}</div>'
+            f"</div>"
+            for pt in br.get("points", [])
+        )
+
+        domains_html = "".join(
+            f'<div class="app-dom-row{" is-focus" if d.get("accent") else ""}">'
+            f'<div class="app-dom-top"><span>{esc(d["name"])}</span><span class="app-dom-val"><bdi dir="ltr">{esc(d["score"])}</bdi></span></div>'
+            f'<div class="app-bar-track"><span class="app-bar-fill" style="width:{int(d["score"])}%"></span></div>'
+            f"</div>"
+            for d in sc.get("domains", [])
+        )
+
+        formulas_html = "".join(
+            f'<span class="app-formula-pill">{esc(item)}</span>'
+            for item in sc.get("formulas", [])
+        )
+
+        return (
+            f'<div class="vi"><div class="app-win">'
+            f'<div class="app-bar">'
+            f'<div class="app-tabs" role="tablist" aria-label="תצוגת הדגמה של המערכת">'
+            f'<button type="button" class="app-tab active" role="tab" aria-selected="true" data-app-tab="briefing">תדריך משמרת</button>'
+            f'<button type="button" class="app-tab" role="tab" aria-selected="false" data-app-tab="scoring">מנוע הציון</button>'
+            f"</div>"
+            f'<span class="app-win-meta" aria-hidden="true"><bdi dir="ltr">{esc(win_label)}</bdi></span>'
+            f"</div>"
+            f'<div class="app-panel active" role="tabpanel" data-app-panel="briefing">'
+            f'<div class="app-guard-head">'
+            f"<div>"
+            f'<div class="app-guard-name">{esc(br.get("guard_name", "מאבטח א׳"))}</div>'
+            f'<div class="app-guard-sub">{esc(br.get("shift_meta", ""))} · {esc(br.get("shifts_note", ""))}</div>'
+            f"</div>"
+            f'<div class="app-score-box">'
+            f'<span class="app-score-num"><bdi dir="ltr">{esc(br.get("score", "84"))}</bdi></span>'
+            f'<span class="app-score-meta">↗ {esc(br.get("trend", "משתפר"))}</span>'
+            f"</div>"
+            f"</div>"
+            f'<div class="app-notes">{points_html}</div>'
+            f'<div class="app-hint">'
+            f'<span class="app-hint-k">{esc(br.get("hint_label", ""))}</span>'
+            f'<span class="app-hint-v">{esc(br.get("hint_text", ""))}</span>'
+            f"</div>"
+            f"</div>"
+            f'<div class="app-panel" role="tabpanel" data-app-panel="scoring" hidden>'
+            f'<div class="app-sc-sub">{esc(sc.get("subtitle", ""))}</div>'
+            f'<div class="app-domains">{domains_html}</div>'
+            f'<div class="app-foot">{formulas_html}</div>'
+            f"</div>"
+            f"</div></div>"
+        )
+
     if mtype == "blueprint":
         rows = "".join(
             f'<div class="bp-row"><span>{esc(r["k"])}</span><strong>{esc(r["v"])}</strong></div>'
