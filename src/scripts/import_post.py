@@ -287,6 +287,8 @@ def import_package(pkg_dir: Path, source_repo: str | None = None, run_build: boo
         "tags": m.get("tags", []),
         "featured": m.get("featured", True),
     }
+    if m.get("project_id"):
+        entry["project_id"] = m["project_id"]
     if slides_entries:
         entry["slides"] = slides_entries
     if image_entry:

@@ -84,6 +84,10 @@
   --text-faint: #7A8B9C;
   --accent-solid: #C87A62;
   --accent-deep: #D68B74;
+  --btn-primary-bg: #C87A62;
+  --btn-primary-fg: #08121C;
+  --btn-primary-hover: #D68B74;
+  --btn-primary-hover-fg: #08121C;
   --t0: #E8AD93;
   --t1: #C87A62;
   --t2: #A65D49;
@@ -92,22 +96,26 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-elevated: #DCE7E5;
-  --bg: #EAF1EF;
-  --bg-sunken: #DCE7E5;
-  --text: #16323F;
-  --text-2: #3D5965;
-  --text-muted: #506A76;
-  --border: #B9CCCE;
-  --border-strong: #B9CCCE;
+  --bg-elevated: #FFFFFF;
+  --bg: #F3F5F7;
+  --bg-sunken: #E9EDF1;
+  --text: #0B1622;
+  --text-2: #2E3C4B;
+  --text-muted: #4F5E6E;
+  --border: #DBE1E7;
+  --border-strong: #C3CCD5;
   --accent: #8F4632;
   --accent-ink: #8F4632;
   --accent-hover: #7A3A28;
-  --accent-tint: #EBD3C9;
+  --accent-tint: #F4E4DD;
   --on-accent: #FFFFFF;
-  --text-faint: #506A76;
+  --text-faint: #4F5E6E;
   --accent-solid: #8F4632;
   --accent-deep: #7A3A28;
+  --btn-primary-bg: #0B1622;
+  --btn-primary-fg: #F3F5F7;
+  --btn-primary-hover: #8F4632;
+  --btn-primary-hover-fg: #FFFFFF;
   --t0: #CF8A72;
   --t1: #B0634C;
   --t2: #8F4632;
@@ -115,9 +123,11 @@
 }
 
 :root {
-  --dis: "Space Grotesk", "Plex He", "IBM Plex Sans Hebrew", Arial, sans-serif;
-  --tx: "IBM Plex Mono", "Plex He", "IBM Plex Sans Hebrew", Arial, monospace;
-  --code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dis: "Space Grotesk", "Plex He", system-ui, -apple-system, sans-serif;
+  --tx: "Plex He", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --code: "JetBrains Mono", "Plex He", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-clip: cubic-bezier(0.77, 0, 0.175, 1);
   --max-width: 1160px;
   --padding-side: max(4vw, 20px);
   --section-padding: clamp(64px, 9vw, 120px);
