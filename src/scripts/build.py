@@ -204,15 +204,14 @@ def render_project_media(proj: dict) -> str:
         raw_poster = media.get("poster", "")
         poster_v = esc(f'{raw_poster}?v={asset_ver(raw_poster)}') if raw_poster else ""
         poster_attr = f' poster="{poster_v}"' if poster_v else ""
-        title = esc(proj["title"])
         return (
             f'<div class="vi vid-bare">'
-            f'<div class="vid-stage js-open-video" role="button" tabindex="0" '
-            f'data-video-src="{src_v}" data-video-poster="{poster_v}" data-video-title="{title}" '
-            f'aria-label="לחיצה להגדלת סרטון ההדגמה">'
+            f'<div class="vid-stage js-open-case" role="button" tabindex="0" '
+            f'data-project-id="{esc(proj["id"])}" '
+            f'aria-label="לחיצה לפתיחת הפרויקט והסרטון בגדול">'
             f'<video autoplay loop muted playsinline preload="metadata"{poster_attr}>'
             f'<source src="{src_v}" type="video/mp4"></video>'
-            f'<span class="vid-pill">להגדלה ↗</span>'
+            f'<span class="vid-pill">לפתיחת הפרויקט ↗</span>'
             f"</div></div>"
         )
 
@@ -261,18 +260,6 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
         f'<button type="button" class="bt p bt-sm js-open-case" data-project-id="{esc(proj["id"])}">'
         f'לפתיחת הפרויקט <span aria-hidden="true">↗</span></button>'
     ]
-    if vid_cls:
-        raw_src = media["src"]
-        raw_poster = media.get("poster", "")
-        src_v = esc(f'{raw_src}?v={asset_ver(raw_src)}')
-        poster_v = esc(f'{raw_poster}?v={asset_ver(raw_poster)}') if raw_poster else ""
-        actions.append(
-            f'<button type="button" class="bt bt-sm js-open-video" '
-            f'data-video-src="{src_v}" '
-            f'data-video-poster="{poster_v}" '
-            f'data-video-title="{esc(proj["title"])}">'
-            f'צפייה בסרטון בגדול <span aria-hidden="true">↗</span></button>'
-        )
     if outputs_count > 0:
         label = f"לתוצרים מהמערכת ({outputs_count})"
         actions.append(
@@ -538,6 +525,18 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         "linkedin": site["linkedin_url"],
     }
 
+    projects_payload = []
+    for p in projects:
+        pc = dict(p)
+        m = p.get("media")
+        if isinstance(m, dict) and m.get("type") == "video" and m.get("src"):
+            mc = dict(m)
+            mc["src"] = f'{m["src"]}?v={asset_ver(m["src"])}'
+            if m.get("poster"):
+                mc["poster"] = f'{m["poster"]}?v={asset_ver(m["poster"])}'
+            pc["media"] = mc
+        projects_payload.append(pc)
+
     replacements = {
         "{{TITLE}}": esc(site["title"]),
         "{{CANONICAL}}": esc(site["site_url"].rstrip("/") + "/"),
@@ -612,7 +611,7 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         "{{FOOTER_COPYRIGHT}}": esc(site["footer"]["copyright"]),
         "{{DEFAULT_MODAL_TITLE}}": esc(default_modal_title),
         "{{POSTS_DATA_JSON}}": json.dumps(posts, ensure_ascii=False),
-        "{{PROJECTS_DATA_JSON}}": json.dumps(projects, ensure_ascii=False),
+        "{{PROJECTS_DATA_JSON}}": json.dumps(projects_payload, ensure_ascii=False),
         "{{VCARD_DATA_JSON}}": json.dumps(vcard_payload, ensure_ascii=False),
         "{{ASSET_V_TOKENS}}": asset_ver("assets/css/tokens.css"),
         "{{ASSET_V_CSS}}": asset_ver("assets/css/landing.css"),

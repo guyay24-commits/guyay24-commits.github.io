@@ -203,26 +203,14 @@
     </div>
   </dialog>
 
-  <!-- Project Case Study Modal (740px translucent floating sheet) -->
-  <dialog id="cm" class="modal modal-sm" aria-label="פירוט פרויקט">
+  <!-- Project Case Study Modal (820px translucent floating sheet — unified video + full narrative) -->
+  <dialog id="cm" class="modal" aria-label="פירוט פרויקט">
     <div class="modal-topbar">
-      <button type="button" class="modal-back-btn" id="cm-back"><span class="back-full">← חזרה לאתר · {{AUTHOR}}</span><span class="back-short">← לאתר</span></button>
-      <span class="modal-topbar-meta" id="cm-topbar-meta"></span>
+      <button type="button" class="modal-back-btn" id="cm-back"><span class="back-full">← לאתר המלא · {{AUTHOR}}</span><span class="back-short">← לאתר</span></button>
+      <div class="modal-topbar-actions" id="cm-topbar-actions"></div>
       <button type="button" class="modal-x" aria-label="סגירה" id="cx-modal">×</button>
     </div>
     <div class="modal-scroll" id="cm-body" tabindex="-1"></div>
-  </dialog>
-
-  <!-- Expandable Video Lightbox Modal (#vm) -->
-  <dialog id="vm" class="modal modal-vid" aria-label="סרטון הדגמה">
-    <div class="modal-topbar">
-      <button type="button" class="modal-back-btn" id="vm-back"><span class="back-full">← חזרה לאתר · {{AUTHOR}}</span><span class="back-short">← לאתר</span></button>
-      <span class="modal-topbar-meta" id="vm-title"></span>
-      <button type="button" class="modal-x" aria-label="סגירה" id="vx-modal">×</button>
-    </div>
-    <div class="vm-stage" id="vm-stage" tabindex="-1">
-      <video id="vm-video" controls playsinline preload="metadata"></video>
-    </div>
   </dialog>
 
   <script>
