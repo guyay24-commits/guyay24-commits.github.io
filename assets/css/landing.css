@@ -2590,9 +2590,26 @@ dialog.modal::backdrop {
 }
 
 @media (max-width: 900px) {
-  .cd,
   .dk {
     display: none;
+  }
+  /* code lines on phones: 3 small, faint lines, placed by script in the empty gaps between blocks */
+  .cd {
+    width: 100%;
+    font-size: 10.5px;
+    color: color-mix(in srgb, var(--text-faint) 52%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+  }
+  .cd div:nth-child(n + 4) {
+    display: none;
+  }
+  .cd i {
+    margin-right: 10px;
+  }
+  .cd .ty::after {
+    width: 6px;
+    height: 11px;
   }
   .mb {
     display: inline;
