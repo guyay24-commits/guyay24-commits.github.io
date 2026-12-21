@@ -150,6 +150,22 @@
       [...st.children].forEach((e, i) => e.style.setProperty('--n', i));
       const cnt = (dt, i) => {
         const numEl = dt.querySelector('.num') || dt;
+        const raw = numEl.textContent.trim();
+        const dm = raw.match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+        if (dm) {
+          // A date counts up part by part (dd/mm/yy), each part zero-padded
+          const parts = dm.slice(1).map(Number);
+          const t0d = performance.now() + i * 80;
+          const fd = (n) => {
+            const p = Math.max(0, Math.min(1, (n - t0d) / 1100));
+            const k = 1 - (1 - p) ** 3;
+            numEl.textContent = parts.map((v) => String(Math.round(v * k)).padStart(2, '0')).join('/');
+            if (p < 1) requestAnimationFrame(fd);
+          };
+          requestAnimationFrame(fd);
+          return;
+        }
+        if (!/^\d+$/.test(raw)) return;
         const m = numEl.textContent.match(/(\d+)/);
         if (!m) return;
         const to = +m[1];
