@@ -150,6 +150,7 @@
       [...st.children].forEach((e, i) => e.style.setProperty('--n', i));
       const cnt = (dt, i) => {
         const numEl = dt.querySelector('.num') || dt;
+        if (!/^\d+$/.test(numEl.textContent.trim())) return; // dates like 4.1 stay as written
         const m = numEl.textContent.match(/(\d+)/);
         if (!m) return;
         const to = +m[1];
