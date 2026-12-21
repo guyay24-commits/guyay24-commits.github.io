@@ -603,7 +603,7 @@ button:focus-visible {
   align-items: center;
 }
 
-/* Hero actions — v1: one copper pill + two quiet text links (mono, copper, a thin line drawn on hover) */
+/* Hero actions: one segmented capsule — the copper segment is the main action */
 .hero .bs .bt {
   min-height: 50px;
   font-size: 16px;
@@ -619,34 +619,6 @@ button:focus-visible {
   border-radius: 999px;
 }
 
-.hero .bs.v1 {
-  gap: 10px 30px;
-}
-
-.hero .bs.v1 .bt:not(.p) {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
-  color: var(--accent-ink);
-  font-family: var(--code);
-  font-size: 15px;
-  gap: 9px;
-  transition: color 0.22s var(--ease-out), background-size 0.32s var(--ease-out);
-}
-
-.hero .bs.v1 .bt:not(.p):hover {
-  color: var(--accent-hover);
-  background-size: 100% 1px;
-}
-
-.hero .bs.v1 .bt:not(.p) svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* Hero actions — v2: one segmented capsule, copper segment first */
 .hero .bs.v2 {
   display: inline-flex;
   width: fit-content;
@@ -697,12 +669,6 @@ button:focus-visible {
   }
   .hero .bs .bt.p {
     padding: 0 20px;
-  }
-  .hero .bs.v1 {
-    gap: 22px;
-  }
-  .hero .bs.v1 .bt:not(.p) {
-    font-size: 14px;
   }
   .hero .bs.v2 {
     display: flex;
