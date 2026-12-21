@@ -74,7 +74,7 @@ def check_html_rules(html_path: Path, errors: list[str]) -> None:
         ("Frank Ruhl Libre", "Frank Ruhl Libre is forbidden on web & report pages (carousel only)"),
         ("fonts.googleapis.com", "External Google Fonts CDN is forbidden; use local assets/fonts/"),
         ("4px double", "Double borders are forbidden on web & report pages"),
-        ("#587380", "Old light-mode muted #587380 fails WCAG 4.5:1; must be #506A76"),
+        ("#587380", "Old light-mode muted #587380 fails WCAG 4.5:1; must match design-tokens.json (#4F5E6E)"),
     ]
     for needle, reason in forbidden:
         if needle.lower() in text.lower():
@@ -89,7 +89,7 @@ def check_css_rules(errors: list[str]) -> None:
         for needle, reason in [
             ("Frank Ruhl Libre", "Frank Ruhl Libre is forbidden in web/report CSS"),
             ("4px double", "Double borders are forbidden in web/report CSS"),
-            ("#587380", "Old #587380 fails WCAG 4.5:1; must use #506A76"),
+            ("#587380", "Old #587380 fails WCAG 4.5:1; must match design-tokens.json (#4F5E6E)"),
         ]:
             if needle.lower() in text.lower():
                 fail(errors, f"[{rel_name}] Forbidden pattern '{needle}': {reason}")

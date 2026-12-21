@@ -20,18 +20,18 @@
 - Keep the repo root clean: never commit duplicate upload artifacts (`index (1).html`, `share (2).png`, 0-byte files).
 
 ## Visual Identity & Non-Negotiable "Never" Rules
-- **Identity:** Dark by default (`#0E1B28` / `#08121C`) with a light toggle (`localStorage.theme`), generous whitespace, thin `1px` lines, copper accent (`#C87A62` dark / `#8F4632` light), guilloché banknote rosettes, subtle 56px masked hero grid, faceted copper `GA` logo, and quiet scroll-driven motion.
-- **Typography (Web & Report):**
-  - Display / headings / big numbers: `Space Grotesk` (Latin & digits) + `Plex He` (`IBM Plex Sans Hebrew`) at **weight `300`**.
-  - Body / UI / metadata: `IBM Plex Mono` (Latin & digits) + `Plex He` at **weight `400`**.
-  - Hero background CLI commands only: `JetBrains Mono` at `12px`.
+- **Identity:** Dark by default (`#0E1B28` / `#08121C`) with a crisp cool light toggle (`#F3F5F7` / `#FFFFFF`, `localStorage.theme`), generous whitespace, thin `1px` lines, copper accent (`#C87A62` dark / `#8F4632` light), guilloché banknote rosettes, subtle 56px masked hero grid, faceted copper `GA` logo, and quiet scroll-driven motion.
+- **Typography (Web & Report — v4.1):**
+  - Display / headings / big numbers: `Space Grotesk` (Latin & digits) + `Plex He` (`IBM Plex Sans Hebrew`) at **weight `400`** (refined, never heavy `600`/`700`).
+  - Body / UI prose: `Plex He` (`IBM Plex Sans Hebrew`) + clean system sans (`system-ui`) at **weight `400`** — keep running prose clean sans, not monospace.
+  - Metadata / eyebrows / `01`–`05` indices / tech tags / dates / hero CLI commands: `JetBrains Mono` + `Plex He` at **weight `400`**.
   - Emphasized words in headings use `accent` color (`<em>`), **never** bold weight.
 - **Strictly Forbidden on Web & Report Pages:**
   - Never use `Frank Ruhl Libre` on the website or in analysis reports (it is reserved strictly for LinkedIn carousel PDFs).
   - Never use font-weight `600` or `700` on headings (`h1`, `h2`, `h3`, `.big`, `.st dt`).
   - Never use double banknote borders (`4px double`), banknote frames, or guilloché ornaments inside reports.
   - Never use stock photography, colorful icons, or loud gradients.
-  - Never use `#587380` for light-mode muted text; always keep `#506A76` to meet WCAG 4.5:1 contrast.
+  - Never use `#587380` for light-mode muted text; always keep `#4F5E6E` (from `design-tokens.json` v4.1, >6:1 WCAG contrast).
 - **Motion & Accessibility:**
   - Motion is slow, quiet, and scroll-linked — never hides content permanently.
   - Respect `prefers-reduced-motion: reduce`: everything renders immediately with zero animation.

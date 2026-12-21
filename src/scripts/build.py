@@ -3,8 +3,9 @@
 
 Reads:
   - design/design-tokens.json  (single source of truth for colors, fonts, layout)
-  - content/site.json          (landing page content & hero CLI commands)
-  - content/posts.json         (published posts manifest)
+  - content/site.json          (landing page content, AI section, certifications, contact)
+  - content/projects.json      (featured & secondary projects with Case Study details)
+  - content/posts.json         (published outputs manifest linked to project_id)
   - content/reports/<slug>/    (report metadata, body HTML, optional charts JS)
   - src/                       (templates, styles, scripts, SVG partials)
 
@@ -62,10 +63,20 @@ def generate_tokens_css(tokens: dict) -> str:
         for token_key, css_var in css_map.items():
             if token_key in theme:
                 lines.append(f"  {css_var}: {theme[token_key]};")
-        # Semantic aliases used across landing and report styles
         lines.append(f"  --text-faint: {'#7A8B9C' if scheme == 'dark' else theme['muted']};")
         lines.append(f"  --accent-solid: {theme['accent']};")
         lines.append(f"  --accent-deep: {theme['accent_hover']};")
+        if scheme == "dark":
+            lines.append(f"  --btn-primary-bg: {theme['accent']};")
+            lines.append(f"  --btn-primary-fg: {theme['on_accent']};")
+            lines.append(f"  --btn-primary-hover: {theme['accent_hover']};")
+            lines.append(f"  --btn-primary-hover-fg: {theme['on_accent']};")
+        else:
+            # High-contrast dark ink primary CTA in light mode, transitioning to copper on hover
+            lines.append(f"  --btn-primary-bg: {theme['text']};")
+            lines.append(f"  --btn-primary-fg: {theme['surface']};")
+            lines.append(f"  --btn-primary-hover: {theme['accent']};")
+            lines.append("  --btn-primary-hover-fg: #FFFFFF;")
         return lines
 
     font_faces = """/* Auto-generated from design/design-tokens.json — DO NOT EDIT DIRECTLY.
@@ -158,9 +169,11 @@ def generate_tokens_css(tokens: dict) -> str:
 }}
 
 :root {{
-  --dis: "Space Grotesk", "Plex He", "IBM Plex Sans Hebrew", Arial, sans-serif;
-  --tx: "IBM Plex Mono", "Plex He", "IBM Plex Sans Hebrew", Arial, monospace;
-  --code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dis: "Space Grotesk", "Plex He", system-ui, -apple-system, sans-serif;
+  --tx: "Plex He", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --code: "JetBrains Mono", "Plex He", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-clip: cubic-bezier(0.77, 0, 0.175, 1);
   --max-width: {layout["max_width"]};
   --padding-side: {layout["padding_side"]};
   --section-padding: {layout["section_padding"]};
@@ -173,17 +186,96 @@ def generate_tokens_css(tokens: dict) -> str:
     return font_faces + shared_vars
 
 
-def render_post_card(post: dict, index: int) -> str:
+def render_project_media(proj: dict) -> str:
+    media = proj.get("media", {})
+    mtype = media.get("type", "terminal")
+
+    if mtype == "video" and media.get("src"):
+        poster = f' poster="{esc(media["poster"])}"' if media.get("poster") else ""
+        return (
+            f'<div class="vi"><video controls playsinline preload="metadata"{poster}>'
+            f'<source src="{esc(media["src"])}" type="video/mp4"></video></div>'
+        )
+
+    if mtype == "image" and media.get("src"):
+        return (
+            f'<div class="vi zoomable"><img src="{esc(media["src"])}" '
+            f'alt="{esc(media.get("alt", proj["title"]))}" loading="lazy"></div>'
+        )
+
+    if mtype == "blueprint":
+        rows = "".join(
+            f'<div class="bp-row"><span>{esc(r["k"])}</span><strong>{esc(r["v"])}</strong></div>'
+            for r in media.get("lines", [])
+        )
+        return (
+            f'<div class="vi"><div class="bp">'
+            f'<div class="bp-eyebrow">{esc(media.get("eyebrow", "בפיתוח"))}</div>'
+            f"{rows}</div></div>"
+        )
+
+    # Default: live terminal showcase
+    term_parts = []
+    for blk in media.get("blocks", []):
+        rows = "".join(
+            f"<tr><td>{esc(r[0])}</td><td>{esc(r[1])}</td></tr>" for r in blk.get("rows", [])
+        )
+        term_parts.append(f"$ <b>{esc(blk['cmd'])}</b><table>{rows}</table>")
+    if media.get("source"):
+        term_parts.append(f"<i>{esc(media['source'])}</i>")
+    return f'<div class="vi"><div class="te">{"".join(term_parts)}</div></div>'
+
+
+def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
+    flip_cls = " f" if index % 2 == 1 else ""
+    visual_html = render_project_media(proj)
+    tags_html = "".join(f"<li>{esc(t)}</li>" for t in proj.get("tags", []))
+
+    buttons = [
+        f'<button type="button" class="bt p bt-sm js-open-case" data-project-id="{esc(proj["id"])}">'
+        f'פירוט הפרויקט <span aria-hidden="true">↗</span></button>'
+    ]
+    if outputs_count > 0:
+        label = f"לתוצרים מהמערכת ({outputs_count}) ↓"
+        buttons.append(
+            f'<a class="bt bt-sm js-jump-outputs" href="#outputs" '
+            f'data-filter-project="{esc(proj["id"])}">{esc(label)}</a>'
+        )
+
+    return (
+        f'<article class="ca{flip_cls}" id="proj-{esc(proj["id"])}">'
+        f"{visual_html}"
+        f"<div>"
+        f'<div class="card-top-meta"><p class="me">{esc(proj["category"])} · {esc(proj["year"])}</p></div>'
+        f'<h3>{esc(proj["title"])}</h3>'
+        f'<p class="ca-summary">{esc(proj["summary"])}</p>'
+        f'<dl class="pr">'
+        f'<dt>הבעיה</dt><dd>{esc(proj["problem"])}</dd>'
+        f'<dt>הפתרון והתוצאה</dt><dd>{esc(proj["result"])}</dd>'
+        f"</dl>"
+        f'<ul class="tg">{tags_html}</ul>'
+        f'<div class="bs">{"".join(buttons)}</div>'
+        f"</div></article>"
+    )
+
+
+def render_post_card(post: dict, index: int, projects_by_id: dict[str, dict]) -> str:
     flip_cls = " f" if index % 2 == 1 else ""
     fmt = post.get("format", "carousel")
+    slug = post["slug"]
 
     if fmt == "carousel" and post.get("slides"):
         slides = post["slides"]
         total = len(slides)
         slides_html = "".join(
-            f'<li><img src="{esc(sl["src"])}" width="{sl.get("width", 864)}" '
+            f'<li><button type="button" class="cr-slide-btn js-open-report" '
+            f'data-post-slug="{esc(slug)}" data-slide-index="{i}" '
+            f'aria-label="פתיחת הקרוסלה והדוח המלא משקף {i + 1}">'
+            f'<img src="{esc(sl["src"])}" width="{sl.get("width", 864)}" '
             f'height="{sl.get("height", 1080)}" alt="{esc(sl.get("alt", f"שקף {i + 1} מתוך {total}"))}" '
-            f'loading="lazy"></li>'
+            f'loading="lazy">'
+            f'<span class="cr-hint">לחיצה לפתיחת הקרוסלה והדוח המלא ↗</span>'
+            f"</button></li>"
             for i, sl in enumerate(slides)
         )
         visual_html = (
@@ -193,36 +285,48 @@ def render_post_card(post: dict, index: int) -> str:
             f'<button type="button" class="cr-prev" aria-label="לשקף הקודם">‹</button>'
             f'<span class="cr-count" aria-live="polite">1 / {total}</span>'
             f'<button type="button" class="cr-next" aria-label="לשקף הבא">›</button>'
-            f'</div></div>'
+            f"</div></div>"
         )
     else:
         img = post.get("image") or (post["slides"][0] if post.get("slides") else {})
         visual_html = (
             f'<div class="vi single-img">'
+            f'<button type="button" class="cr-slide-btn js-open-report" '
+            f'data-post-slug="{esc(slug)}" data-slide-index="0">'
             f'<img src="{esc(img.get("src", ""))}" width="{img.get("width", 1080)}" '
             f'height="{img.get("height", 1350)}" alt="{esc(img.get("alt", post["title"]))}" '
-            f'loading="lazy"></div>'
+            f'loading="lazy">'
+            f'<span class="cr-hint">לחיצה לפתיחת הדוח המלא ↗</span>'
+            f"</button></div>"
         )
 
     tags_html = "".join(f"<li>{esc(tag)}</li>" for tag in post.get("tags", []))
 
     buttons = []
     if post.get("report_url"):
-        modal_title = post.get("report_modal_title") or f'הדוח המלא · {post.get("short_title", post["title"])}'
         buttons.append(
-            f'<button class="bt p js-open-report" type="button" '
-            f'data-report-url="{esc(post["report_url"])}" '
-            f'data-report-title="{esc(modal_title)}">לדוח המלא</button>'
+            f'<button class="bt p bt-sm js-open-report" type="button" '
+            f'data-post-slug="{esc(slug)}" data-slide-index="0">לדוח המלא</button>'
         )
     if post.get("carousel_pdf"):
-        buttons.append(f'<a class="bt" href="{esc(post["carousel_pdf"])}">הורדת הקרוסלה</a>')
+        buttons.append(f'<a class="bt bt-sm" href="{esc(post["carousel_pdf"])}">הורדת הקרוסלה</a>')
 
     meta_text = post.get("meta") or f'ניתוח · {post.get("date_label", "")} · ערך נקוב'
+    pid = post.get("project_id", "")
+    proj_pill = ""
+    if pid and pid in projects_by_id:
+        pname = projects_by_id[pid].get("short_name", projects_by_id[pid]["title"])
+        proj_pill = (
+            f'<a class="proj-pill" href="#proj-{esc(pid)}" '
+            f'data-highlight-target="proj-{esc(pid)}" '
+            f'title="מעבר לפרויקט שיצר תוצר זה">{esc(pname)} ↑</a>'
+        )
+
     return (
-        f'<article class="ca{flip_cls}" data-post="{esc(post["slug"])}">'
+        f'<article class="ca{flip_cls}" data-post="{esc(slug)}" data-project="{esc(pid)}">'
         f"{visual_html}"
         f"<div>"
-        f'<p class="me">{esc(meta_text)}</p>'
+        f'<div class="card-top-meta"><p class="me">{esc(meta_text)}</p>{proj_pill}</div>'
         f'<h3>{esc(post["title"])}</h3>'
         f'<dl class="pr">'
         f'<dt>השאלה</dt><dd>{esc(post["question"])}</dd>'
@@ -234,41 +338,17 @@ def render_post_card(post: dict, index: int) -> str:
     )
 
 
-def render_macro_skill_card(skill: dict, flip: bool) -> str:
-    flip_cls = " f" if flip else ""
-    term_parts = []
-    for blk in skill["terminal_blocks"]:
-        rows = "".join(
-            f"<tr><td>{esc(r[0])}</td><td>{esc(r[1])}</td></tr>" for r in blk["rows"]
-        )
-        term_parts.append(f"$ <b>{esc(blk['cmd'])}</b><table>{rows}</table>")
-    term_parts.append(f"<i>{esc(skill['terminal_source'])}</i>")
-
-    details_html = "".join(
-        f"<dt>{esc(d['term'])}</dt><dd>{d['detail_html']}</dd>" for d in skill["details"]
-    )
-    tags_html = "".join(f"<li>{esc(t)}</li>" for t in skill["tags"])
-
-    return (
-        f'<article class="ca{flip_cls}" id="{esc(skill["id"])}">'
-        f'<div class="vi"><div class="te">{"".join(term_parts)}</div></div>'
-        f"<div>"
-        f'<p class="me">{skill["meta_html"]}</p>'
-        f'<h3>{esc(skill["title"])}</h3>'
-        f'<p>{skill["intro_html"]}</p>'
-        f'<dl class="pr">{details_html}</dl>'
-        f'<ul class="tg">{tags_html}</ul>'
-        f"</div></article>"
-    )
-
-
-def build_landing(site: dict, posts: list[dict]) -> None:
+def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
     tpl = read_text(SRC_DIR / "templates" / "landing.html")
     svg_dir = SRC_DIR / "partials" / "svg"
 
     nav_links = "".join(
         f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in site["nav"]["links"]
     )
+    mob_nav_links = "".join(
+        f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in site["nav"]["links"]
+    )
+
     hero_code_divs = "".join(
         f'<div style="left:{esc(line["left"])};top:{esc(line["top"])}">'
         f'<i>{esc(line["num"])}</i><span></span></div>'
@@ -277,15 +357,16 @@ def build_landing(site: dict, posts: list[dict]) -> None:
     hero_code_json = json.dumps(
         [line["commands"] for line in site["hero"]["code_lines"]], ensure_ascii=False
     )
+
     hero_stats_parts = []
     for s in site["hero"]["stats"]:
-        val = f'<bdi dir="ltr">{esc(s["value"])}</bdi>' if s.get("ltr") else esc(s["value"])
+        num_html = f'<span class="num">{esc(s["value"])}</span>'
+        suf_html = f'<span class="unit">{esc(s["suffix"])}</span>' if s.get("suffix") else ""
+        val = f'<bdi dir="ltr">{num_html}{suf_html}</bdi>' if s.get("ltr") else f"{num_html}{suf_html}"
         hero_stats_parts.append(f'<div><dt>{val}</dt><dd>{esc(s["label"])}</dd></div>')
     hero_stats = "".join(hero_stats_parts)
 
-    about_paragraphs = "\n".join(
-        f"<p>{esc(p)}</p>" for p in site["about"]["paragraphs"]
-    )
+    about_paragraphs = "\n".join(f"<p>{esc(p)}</p>" for p in site["about"]["paragraphs"])
     about_facts = "".join(
         f"<div><dt>{esc(f['term'])}</dt><dd>{esc(f['detail'])}</dd></div>"
         for f in site["about"]["facts"]
@@ -294,19 +375,93 @@ def build_landing(site: dict, posts: list[dict]) -> None:
         f"<li>{esc(item)}</li>" for item in site["about"]["looking_for"]["items"]
     )
 
-    featured_posts = [p for p in posts if p.get("featured", True)]
-    post_cards = "\n".join(
-        render_post_card(post, idx) for idx, post in enumerate(featured_posts)
-    )
-    macro_skill_card = render_macro_skill_card(
-        site["work"]["macro_skill"], flip=(len(featured_posts) % 2 == 1)
+    # AI in Practice section
+    ai_items = "".join(
+        f'<li class="ai-row">'
+        f'<span class="ai-num">{esc(item["num"])}</span>'
+        f"<div>"
+        f'<h3>{esc(item["title"])}</h3>'
+        f'<p>{esc(item["description"])}</p>'
+        f'<p class="ai-rule">{esc(item["rule"])}</p>'
+        f"</div>"
+        f'<a class="ai-link" href="{esc(item["link_href"])}">{esc(item["link_label"])} ↗</a>'
+        f"</li>"
+        for item in site["ai"]["items"]
     )
 
-    more_work_items = "".join(
-        f'<li><h3>{esc(item["title"])}</h3><p>{esc(item["description"])}</p>'
-        f'<span>{esc(item["status"])}</span></li>'
-        for item in site["work"]["more_work"]["items"]
+    # Projects & Outputs linkage
+    projects_by_id = {p["id"]: p for p in projects}
+    outputs_count_by_proj: dict[str, int] = {}
+    for post in posts:
+        pid = post.get("project_id")
+        if pid:
+            outputs_count_by_proj[pid] = outputs_count_by_proj.get(pid, 0) + 1
+
+    featured_projects = [p for p in projects if p.get("type") == "featured"]
+    secondary_projects = [p for p in projects if p.get("type") != "featured"]
+
+    project_cards = "\n".join(
+        render_project_card(proj, idx, outputs_count_by_proj.get(proj["id"], 0))
+        for idx, proj in enumerate(featured_projects)
     )
+
+    secondary_items = "".join(
+        f'<li><button type="button" class="mo-row-btn js-open-case" data-project-id="{esc(p["id"])}">'
+        f'<span class="mo-year">{esc(p["year"])}</span>'
+        f'<span class="mo-main"><h4>{esc(p["title"])}</h4><p>{esc(p["summary"])}</p></span>'
+        f'<span class="mo-cat">{esc(p["category"])}</span>'
+        f'<span class="mo-arrow" aria-hidden="true">↗</span>'
+        f"</button></li>"
+        for p in secondary_projects
+    )
+
+    # Outputs filter bar (rendered automatically once >1 project produces outputs)
+    featured_posts = [p for p in posts if p.get("featured", True)]
+    distinct_output_projects = [
+        pid for pid in outputs_count_by_proj if pid in projects_by_id
+    ]
+    if len(distinct_output_projects) > 1:
+        fbtns = [
+            f'<button type="button" class="filter-btn active" role="radio" aria-checked="true" data-filter="all">'
+            f'הכל <span class="cnt">{len(featured_posts)}</span></button>'
+        ]
+        for pid in distinct_output_projects:
+            pname = projects_by_id[pid].get("short_name", projects_by_id[pid]["title"])
+            fbtns.append(
+                f'<button type="button" class="filter-btn" role="radio" aria-checked="false" data-filter="{esc(pid)}">'
+                f'{esc(pname)} <span class="cnt">{outputs_count_by_proj[pid]}</span></button>'
+            )
+        outputs_filter_bar = f'<div class="filter-bar" role="radiogroup" aria-label="סינון תוצרים">{"".join(fbtns)}</div>'
+    else:
+        outputs_filter_bar = ""
+
+    post_cards = "\n".join(
+        render_post_card(post, idx, projects_by_id) for idx, post in enumerate(featured_posts)
+    )
+
+    # Certifications & Education section
+    cert_groups_parts = []
+    for grp in site["certifications"]["groups"]:
+        rows = []
+        for item in grp["items"]:
+            url = item.get("url", "").strip()
+            inner = (
+                f'<span class="cert-badge" aria-hidden="true">{esc(item["badge"])}</span>'
+                f'<span><span class="cert-title">{esc(item["title"])}</span>'
+                f'<span class="cert-issuer">{esc(item["issuer"])}</span></span>'
+                f'<span class="cert-meta">{esc(item["period"])}'
+                f'{" <span aria-hidden=\"true\">↗</span>" if url else ""}</span>'
+            )
+            if url:
+                rows.append(
+                    f'<li class="cert-item"><a class="cert-row" href="{esc(url)}" target="_blank" rel="noopener">{inner}</a></li>'
+                )
+            else:
+                rows.append(f'<li class="cert-item"><div class="cert-row">{inner}</div></li>')
+        cert_groups_parts.append(
+            f'<div class="cert-group"><h3>{esc(grp["title"])}</h3><ul class="cert-list">{"".join(rows)}</ul></div>'
+        )
+    cert_groups_html = "\n".join(cert_groups_parts)
 
     latest = featured_posts[0] if featured_posts else (posts[0] if posts else None)
     latest_url = latest["report_url"] if latest else "2026/"
@@ -315,6 +470,21 @@ def build_landing(site: dict, posts: list[dict]) -> None:
         if latest
         else "הדוח המלא"
     )
+
+    contact = site["contact"]
+    contact_draft_note = (
+        '<p class="contact-draft-note">* מייל ומספר טלפון זמניים לתצוגה — יש להחליף ב־content/site.json</p>'
+        if contact.get("email_is_draft")
+        else ""
+    )
+
+    vcard_payload = {
+        **contact.get("vcard", {}),
+        "email": contact.get("email", ""),
+        "phone": contact.get("phone", ""),
+        "url": site["site_url"].rstrip("/") + "/",
+        "linkedin": site["linkedin_url"],
+    }
 
     replacements = {
         "{{TITLE}}": esc(site["title"]),
@@ -332,6 +502,7 @@ def build_landing(site: dict, posts: list[dict]) -> None:
         "{{SVG_ROSETTE_2}}": read_text(svg_dir / "rosette-2.svg"),
         "{{SVG_GEM}}": read_text(svg_dir / "gem-ga.svg"),
         "{{NAV_LINKS}}": nav_links,
+        "{{MOB_NAV_LINKS}}": mob_nav_links,
         "{{HERO_CODE_DIVS}}": hero_code_divs,
         "{{HERO_CODE_JSON}}": hero_code_json,
         "{{HERO_EYEBROW}}": esc(site["hero"]["eyebrow"]),
@@ -358,17 +529,38 @@ def build_landing(site: dict, posts: list[dict]) -> None:
         "{{ABOUT_PHOTO_ROLE}}": esc(site["about"]["photo"]["role"]),
         "{{LOOKING_FOR_TITLE}}": esc(site["about"]["looking_for"]["title"]),
         "{{LOOKING_FOR_ITEMS}}": looking_for_items,
-        "{{WORK_H2_LINE1}}": esc(site["work"]["heading_line_1"]),
-        "{{WORK_H2_LINE2_EM}}": esc(site["work"]["heading_line_2_em"]),
+        "{{AI_EYEBROW}}": esc(site["ai"]["eyebrow"]),
+        "{{AI_HEADING}}": esc(site["ai"]["heading"]),
+        "{{AI_LEAD}}": esc(site["ai"]["lead"]),
+        "{{AI_ITEMS}}": ai_items,
+        "{{PROJECTS_EYEBROW}}": esc(site["projects_section"]["eyebrow"]),
+        "{{PROJECTS_H2_LINE1}}": esc(site["projects_section"]["heading_line_1"]),
+        "{{PROJECTS_H2_LINE2_EM}}": esc(site["projects_section"]["heading_line_2_em"]),
+        "{{PROJECTS_LEAD}}": esc(site["projects_section"]["lead"]),
+        "{{PROJECT_CARDS}}": project_cards,
+        "{{MORE_PROJECTS_TITLE}}": esc(site["projects_section"]["more_title"]),
+        "{{SECONDARY_PROJECT_ITEMS}}": secondary_items,
+        "{{OUTPUTS_EYEBROW}}": esc(site["outputs_section"]["eyebrow"]),
+        "{{OUTPUTS_H2_LINE1}}": esc(site["outputs_section"]["heading_line_1"]),
+        "{{OUTPUTS_H2_LINE2_EM}}": esc(site["outputs_section"]["heading_line_2_em"]),
+        "{{OUTPUTS_LEAD}}": esc(site["outputs_section"]["lead"]),
+        "{{OUTPUTS_FILTER_BAR}}": outputs_filter_bar,
         "{{POST_CARDS}}": post_cards,
-        "{{MACRO_SKILL_CARD}}": macro_skill_card,
-        "{{MORE_WORK_TITLE}}": esc(site["work"]["more_work"]["title"]),
-        "{{MORE_WORK_ITEMS}}": more_work_items,
-        "{{CONTACT_H2_LINE1}}": esc(site["contact"]["heading_line_1"]),
-        "{{CONTACT_H2_LINE2_EM}}": esc(site["contact"]["heading_line_2_em"]),
-        "{{CONTACT_LEAD}}": esc(site["contact"]["lead"]),
-        "{{FOOTER_TEXT}}": esc(site["footer"]),
+        "{{CERT_EYEBROW}}": esc(site["certifications"]["eyebrow"]),
+        "{{CERT_HEADING}}": esc(site["certifications"]["heading"]),
+        "{{CERT_LEAD}}": esc(site["certifications"]["lead"]),
+        "{{CERT_GROUPS}}": cert_groups_html,
+        "{{CONTACT_H2_LINE1}}": esc(contact["heading_line_1"]),
+        "{{CONTACT_H2_LINE2_EM}}": esc(contact["heading_line_2_em"]),
+        "{{CONTACT_LEAD}}": esc(contact["lead"]),
+        "{{CONTACT_EMAIL}}": esc(contact["email"]),
+        "{{CONTACT_DRAFT_NOTE}}": contact_draft_note,
+        "{{FOOTER_DISCLAIMER}}": esc(site["footer"]["disclaimer"]),
+        "{{FOOTER_COPYRIGHT}}": esc(site["footer"]["copyright"]),
         "{{DEFAULT_MODAL_TITLE}}": esc(default_modal_title),
+        "{{POSTS_DATA_JSON}}": json.dumps(posts, ensure_ascii=False),
+        "{{PROJECTS_DATA_JSON}}": json.dumps(projects, ensure_ascii=False),
+        "{{VCARD_DATA_JSON}}": json.dumps(vcard_payload, ensure_ascii=False),
     }
 
     output = tpl
@@ -441,6 +633,7 @@ def copy_static_assets() -> None:
 def main() -> None:
     tokens = read_json(DESIGN_TOKENS)
     site = read_json(CONTENT_DIR / "site.json")
+    projects = read_json(CONTENT_DIR / "projects.json")
     posts = read_json(CONTENT_DIR / "posts.json")
 
     tokens_css = generate_tokens_css(tokens)
@@ -448,7 +641,7 @@ def main() -> None:
     print(f"Generated assets/css/tokens.css from design/design-tokens.json (v{tokens.get('version')})")
 
     copy_static_assets()
-    build_landing(site, posts)
+    build_landing(site, projects, posts)
     build_reports(site)
     print("Build complete.")
 

@@ -18,7 +18,7 @@ python3 src/scripts/build.py
 python3 src/scripts/check_site.py
 ```
 Verify exit code `0`. The script checks:
-- Exact sync between `design/design-tokens.json` and `assets/css/tokens.css` (including light-mode `--text-muted: #506A76`).
+- Exact sync between `design/design-tokens.json` and `assets/css/tokens.css` (including light-mode `--text-muted: #4F5E6E`).
 - Zero broken local `href`/`src` links, images, slides, PDFs, CSS, JS, or fonts.
 - Zero forbidden patterns (`Frank Ruhl Libre`, `fonts.googleapis.com`, `4px double`, `#587380`).
 - Required RTL (`lang="he" dir="rtl"`), viewport, canonical, and Open Graph metadata.

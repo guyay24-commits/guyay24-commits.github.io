@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
-  <div class="nav">
+  <div class="nav top">
     <nav aria-label="ראשי">
       <a class="n" href="#home">{{SVG_LOGO}}<span>{{AUTHOR}}</span></a>
       <div class="ls">
@@ -35,8 +35,22 @@
       <div class="en">
         <button id="th" type="button">{{SVG_SUN}}{{SVG_MOON}}</button>
         <a class="ln" href="{{LINKEDIN_URL}}" aria-label="הפרופיל שלי בלינקדאין"><i aria-hidden="true">in</i><span dir="ltr">LinkedIn</span></a>
+        <button id="menu-btn" class="menu-btn" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mob-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </nav>
+  </div>
+
+  <div class="mob-drawer" id="mob-drawer" aria-hidden="true">
+    <div class="mob-panel" role="dialog" aria-label="ניווט">
+      <div class="mob-panel-head">
+        <span class="me">{{AUTHOR}} · {{SERIES}}</span>
+        <button type="button" class="mob-close" id="mob-close" aria-label="סגירת תפריט">×</button>
+      </div>
+      {{MOB_NAV_LINKS}}
+      <a href="{{LINKEDIN_URL}}" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+    </div>
   </div>
 
   <header class="hero" id="home">
@@ -47,14 +61,14 @@
       <h1><span>{{HERO_H1_LINE1}}</span><span><em>{{HERO_H1_LINE2_EM}}</em></span></h1>
       <p class="lead">{{HERO_LEAD}}</p>
       <div class="bs">
-        <a class="bt p" href="{{HERO_PRIMARY_HREF}}">{{HERO_PRIMARY_LABEL}}</a>
+        <a class="bt p" href="{{HERO_PRIMARY_HREF}}">{{HERO_PRIMARY_LABEL}} <span aria-hidden="true">↓</span></a>
         <a class="bt" href="{{LATEST_REPORT_URL}}">{{HERO_SECONDARY_LABEL}}</a>
       </div>
       <div class="bot">
         <dl class="st">{{HERO_STATS}}</dl>
         <div class="sk">
           <p><b><span class="dk">{{SKILL_NOTE_DESKTOP}}</span><span class="mb">{{SKILL_NOTE_MOBILE}}</span></b> {{SKILL_NOTE_BODY}}</p>
-          <a href="{{SKILL_NOTE_HREF}}">{{SKILL_NOTE_LINK}}</a>
+          <a href="{{SKILL_NOTE_HREF}}">{{SKILL_NOTE_LINK}} ↓</a>
         </div>
       </div>
     </div>
@@ -84,15 +98,56 @@
       </div>
     </section>
 
-    <section id="work">
-      <div class="w">
-        <h2>{{WORK_H2_LINE1}}<br><em>{{WORK_H2_LINE2_EM}}</em></h2>
-        {{POST_CARDS}}
-        {{MACRO_SKILL_CARD}}
-        <div class="mo">
-          <h3>{{MORE_WORK_TITLE}}</h3>
-          <ul>{{MORE_WORK_ITEMS}}</ul>
+    <section id="ai">
+      <div class="w split-12">
+        <div class="split-head ai-head">
+          <p class="k">{{AI_EYEBROW}}</p>
+          <h2>{{AI_HEADING}}</h2>
+          <p>{{AI_LEAD}}</p>
         </div>
+        <ol class="ai-list">{{AI_ITEMS}}</ol>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="w">
+        <div class="sec-head">
+          <div>
+            <p class="k">{{PROJECTS_EYEBROW}}</p>
+            <h2>{{PROJECTS_H2_LINE1}}<br><em>{{PROJECTS_H2_LINE2_EM}}</em></h2>
+            <p class="sec-lead">{{PROJECTS_LEAD}}</p>
+          </div>
+        </div>
+        {{PROJECT_CARDS}}
+        <div class="mo">
+          <h3>{{MORE_PROJECTS_TITLE}}</h3>
+          <ul>{{SECONDARY_PROJECT_ITEMS}}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs">
+      <div class="w">
+        <div class="sec-head">
+          <div>
+            <p class="k">{{OUTPUTS_EYEBROW}}</p>
+            <h2>{{OUTPUTS_H2_LINE1}}<br><em>{{OUTPUTS_H2_LINE2_EM}}</em></h2>
+            <p class="sec-lead">{{OUTPUTS_LEAD}}</p>
+          </div>
+          {{OUTPUTS_FILTER_BAR}}
+        </div>
+        {{POST_CARDS}}
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="w split-12">
+        <div class="split-head cert-head">
+          <p class="k">{{CERT_EYEBROW}}</p>
+          <h2>{{CERT_HEADING}}</h2>
+          <p>{{CERT_LEAD}}</p>
+        </div>
+        <div class="cert-groups">{{CERT_GROUPS}}</div>
       </div>
     </section>
 
@@ -100,27 +155,63 @@
       <div class="w">
         <h2>{{CONTACT_H2_LINE1}}<br><em>{{CONTACT_H2_LINE2_EM}}</em></h2>
         <p class="contact-lead">{{CONTACT_LEAD}}</p>
-        <p id="li"><a class="bt p" href="{{LINKEDIN_URL}}">לינקדאין</a></p>
+        <div class="email-row">
+          <a class="email-big" href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
+          <button type="button" class="copy-btn" id="copy-email" data-email="{{CONTACT_EMAIL}}" aria-label="העתקת כתובת המייל">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>העתקה</span>
+          </button>
+        </div>
+        {{CONTACT_DRAFT_NOTE}}
+        <div class="bs">
+          <a class="bt p" href="mailto:{{CONTACT_EMAIL}}">שליחת מייל</a>
+          <a class="bt" href="{{LINKEDIN_URL}}" target="_blank" rel="noopener">לינקדאין</a>
+          <button type="button" class="bt" id="save-vcard">שמירת איש קשר</button>
+        </div>
         <div class="gw">{{SVG_GEM}}</div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="w"><p>{{FOOTER_TEXT}}</p></div>
+    <div class="w ft-inner">
+      <div class="ft-brand">{{SVG_LOGO}}<span>{{FOOTER_DISCLAIMER}}</span></div>
+      <p class="ft-copy">{{FOOTER_COPYRIGHT}}</p>
+    </div>
   </footer>
 
-  <dialog id="rd" aria-label="{{DEFAULT_MODAL_TITLE}}">
+  <!-- Unified Output Modal: Interactive Carousel on top + Seamless Full Analysis Report below -->
+  <dialog id="rd" class="modal" aria-label="{{DEFAULT_MODAL_TITLE}}">
     <header>
       <b>{{SERIES}}</b>
       <span class="rd-title">{{DEFAULT_MODAL_TITLE}}</span>
-      <a class="rd-link" href="{{LATEST_REPORT_URL}}" target="_blank" rel="noopener">לפתוח בדף נפרד</a>
+      <a class="rd-link" href="{{LATEST_REPORT_URL}}" target="_blank" rel="noopener">לפתוח בדף נפרד ↗</a>
       <button type="button" aria-label="סגירה" id="rx">×</button>
     </header>
-    <iframe title="הדוח המלא"></iframe>
+    <div class="rd-scroll" id="rd-scroll">
+      <div class="rd-carousel-stage" id="rd-carousel-stage"></div>
+      <div class="rd-report-wrap">
+        <iframe title="הדוח המלא" scrolling="no"></iframe>
+      </div>
+    </div>
   </dialog>
 
-  <script>window.__HERO_CODE_LINES__={{HERO_CODE_JSON}};</script>
+  <!-- Project Case Study Modal -->
+  <dialog id="cm" class="modal" aria-label="פירוט פרויקט">
+    <header>
+      <b>{{AUTHOR}}</b>
+      <span class="cm-header-title">פירוט פרויקט</span>
+      <button type="button" aria-label="סגירה" id="cx-modal">×</button>
+    </header>
+    <div class="cm-body" id="cm-body"></div>
+  </dialog>
+
+  <script>
+    window.__HERO_CODE_LINES__={{HERO_CODE_JSON}};
+    window.__POSTS_DATA__={{POSTS_DATA_JSON}};
+    window.__PROJECTS_DATA__={{PROJECTS_DATA_JSON}};
+    window.__VCARD_DATA__={{VCARD_DATA_JSON}};
+  </script>
   <script src="assets/js/landing.js"></script>
 </body>
 </html>
