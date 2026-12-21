@@ -2851,3 +2851,38 @@ dialog.modal::backdrop {
 :root[data-theme="light"] .gem.seal {
   --so: 0.4;
 }
+
+/* ---- Phones: the first screen holds everything down to the numbers, and the grid stays quiet ---- */
+@media (max-width: 520px) {
+  .hero .w {
+    padding-block: 84px 24px;
+  }
+  .hero h1 {
+    font-size: 38px;
+  }
+  .hero .lead {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-block: 12px 18px;
+  }
+  .st {
+    row-gap: 16px;
+    padding-top: 14px;
+  }
+  .st dt {
+    font-size: 28px;
+  }
+  .st dd {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  /* one simple fade instead of the desktop mask, so the grid doesn't cross the rosette and the number dividers */
+  .hero::before {
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 40%, transparent 62%);
+    mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 40%, transparent 62%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+}
