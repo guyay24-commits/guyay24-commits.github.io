@@ -397,7 +397,8 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in site["nav"]["links"]
     )
     mob_nav_links = "".join(
-        f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in site["nav"]["links"]
+        f'<a href="{esc(l["href"])}" style="--n:{i}"><span class="mi" aria-hidden="true">{i + 1:02d}</span>{esc(l["label"])}</a>'
+        for i, l in enumerate(site["nav"]["links"])
     )
 
     hero_code_divs = "".join(
