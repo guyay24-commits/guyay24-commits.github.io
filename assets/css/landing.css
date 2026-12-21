@@ -1192,19 +1192,42 @@ a.ey-cat:hover {
   padding: 3px 9px;
 }
 
-/* Crisp matched-height action buttons */
+/* Quiet inline text links under projects and outputs (no button frames) */
 .card-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 10px 32px;
+  margin-top: 4px;
 }
 
-.card-actions .bt {
-  min-height: 42px;
-  padding: 0 18px;
-  font-size: 14.5px;
-  font-weight: 500;
+.card-actions .bt,
+.card-actions .bt.p {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-family: var(--code);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  gap: 10px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+  transition: color 0.22s var(--ease-out), text-decoration-color 0.22s var(--ease-out);
+}
+
+.card-actions .bt:hover,
+.card-actions .bt.p:hover {
+  background: none;
+  border: 0;
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
 }
 
 /* Blueprint visual frame for upcoming systems */
