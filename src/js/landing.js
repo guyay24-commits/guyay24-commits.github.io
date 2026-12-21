@@ -142,6 +142,51 @@
     });
   }
 
+  // Code lines on phones: put the first three in the empty gaps (above the eyebrow, under the buttons,
+  // between the stats and the note). Desktop keeps the positions written in the page.
+  {
+    const cdLines = A('.cd div');
+    const heroEl = document.querySelector('.hero');
+    const mqMob = matchMedia('(max-width: 900px)');
+    cdLines.forEach((d) => (d.dataset.pos = d.getAttribute('style') || ''));
+    const placeCode = () => {
+      if (!heroEl || !cdLines.length) return;
+      if (!mqMob.matches) {
+        cdLines.forEach((d) => {
+          d.style.left = '';
+          d.style.top = '';
+          const m = d.dataset.pos;
+          const L = /left:\s*([^;]+)/.exec(m);
+          const T = /top:\s*([^;]+)/.exec(m);
+          if (L) d.style.left = L[1];
+          if (T) d.style.top = T[1];
+        });
+        return;
+      }
+      const h = heroEl.getBoundingClientRect();
+      const y = (q, side) => {
+        const e = heroEl.querySelector(q);
+        if (!e) return null;
+        const r = e.getBoundingClientRect();
+        return (side === 'top' ? r.top : r.bottom) - h.top;
+      };
+      const gap = (a, b) => (a == null || b == null ? null : (a + b) / 2 - 6);
+      const slots = [
+        gap(y('.bs', 'bottom'), y('.bot', 'top')),
+        gap(y('.st', 'bottom'), y('.sk', 'top')),
+        y('.k', 'top') == null ? null : y('.k', 'top') - 22,
+      ];
+      cdLines.slice(0, 3).forEach((d, i) => {
+        if (slots[i] == null) return;
+        d.style.left = '20px';
+        d.style.top = Math.round(slots[i]) + 'px';
+      });
+    };
+    placeCode();
+    addEventListener('resize', placeCode);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCode);
+  }
+
   // Stats counter + GA Gem reveal
   const gw = document.querySelector('.gw');
   if (!calm) {
