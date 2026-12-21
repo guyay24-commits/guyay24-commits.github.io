@@ -21,8 +21,8 @@
   <meta name="description" content="{{DESCRIPTION}}">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>{let t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark"}</script>
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/landing.css">
+  <link rel="stylesheet" href="assets/css/tokens.css?v={{ASSET_V_TOKENS}}">
+  <link rel="stylesheet" href="assets/css/landing.css?v={{ASSET_V_CSS}}">
 </head>
 <body>
   <div class="nav top">
@@ -231,6 +231,6 @@
     window.__PROJECTS_DATA__={{PROJECTS_DATA_JSON}};
     window.__VCARD_DATA__={{VCARD_DATA_JSON}};
   </script>
-  <script src="assets/js/landing.js"></script>
+  <script src="assets/js/landing.js?v={{ASSET_V_JS}}"></script>
 </body>
 </html>

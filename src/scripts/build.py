@@ -21,6 +21,7 @@ Outputs:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import shutil
@@ -31,6 +32,13 @@ DESIGN_TOKENS = ROOT / "design" / "design-tokens.json"
 CONTENT_DIR = ROOT / "content"
 SRC_DIR = ROOT / "src"
 ASSETS_DIR = ROOT / "assets"
+
+
+def asset_ver(rel_path: str) -> str:
+    p = ROOT / rel_path
+    if not p.exists():
+        return "1"
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:8]
 
 
 def read_text(path: Path) -> str:
@@ -191,27 +199,21 @@ def render_project_media(proj: dict) -> str:
     mtype = media.get("type", "terminal")
 
     if mtype == "video" and media.get("src"):
-        src = esc(media["src"])
-        poster_raw = media.get("poster", "")
-        poster_attr = f' poster="{esc(poster_raw)}"' if poster_raw else ""
-        label = esc(media.get("label", "DEMO"))
+        raw_src = media["src"]
+        src_v = esc(f'{raw_src}?v={asset_ver(raw_src)}')
+        raw_poster = media.get("poster", "")
+        poster_v = esc(f'{raw_poster}?v={asset_ver(raw_poster)}') if raw_poster else ""
+        poster_attr = f' poster="{poster_v}"' if poster_v else ""
         title = esc(proj["title"])
         return (
-            f'<div class="vi"><div class="vid-win">'
-            f'<div class="vid-bar">'
-            f'<span class="te-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
-            f'<span class="te-title"><bdi dir="ltr">{label}</bdi></span>'
-            f'<button type="button" class="vid-exp-btn js-open-video" '
-            f'data-video-src="{src}" data-video-poster="{esc(poster_raw)}" data-video-title="{title}" '
-            f'aria-label="פתיחת סרטון ההדגמה בגדול">להגדלה <span aria-hidden="true">↗</span></button>'
-            f"</div>"
+            f'<div class="vi vid-bare">'
             f'<div class="vid-stage js-open-video" role="button" tabindex="0" '
-            f'data-video-src="{src}" data-video-poster="{esc(poster_raw)}" data-video-title="{title}" '
+            f'data-video-src="{src_v}" data-video-poster="{poster_v}" data-video-title="{title}" '
             f'aria-label="לחיצה להגדלת סרטון ההדגמה">'
             f'<video autoplay loop muted playsinline preload="metadata"{poster_attr}>'
-            f'<source src="{src}" type="video/mp4"></video>'
-            f'<span class="vid-pill">לחיצה להגדלה ↗</span>'
-            f"</div></div></div>"
+            f'<source src="{src_v}" type="video/mp4"></video>'
+            f'<span class="vid-pill">להגדלה ↗</span>'
+            f"</div></div>"
         )
 
     if mtype == "image" and media.get("src"):
@@ -250,6 +252,8 @@ def render_project_media(proj: dict) -> str:
 
 def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
     flip_cls = " f" if index % 2 == 1 else ""
+    media = proj.get("media", {})
+    vid_cls = " has-video" if media.get("type") == "video" and media.get("src") else ""
     visual_html = render_project_media(proj)
     tags_html = "".join(f"<li>{esc(t)}</li>" for t in proj.get("tags", []))
 
@@ -257,12 +261,15 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
         f'<button type="button" class="bt p bt-sm js-open-case" data-project-id="{esc(proj["id"])}">'
         f'לפתיחת הפרויקט <span aria-hidden="true">↗</span></button>'
     ]
-    media = proj.get("media", {})
-    if media.get("type") == "video" and media.get("src"):
+    if vid_cls:
+        raw_src = media["src"]
+        raw_poster = media.get("poster", "")
+        src_v = esc(f'{raw_src}?v={asset_ver(raw_src)}')
+        poster_v = esc(f'{raw_poster}?v={asset_ver(raw_poster)}') if raw_poster else ""
         actions.append(
             f'<button type="button" class="bt bt-sm js-open-video" '
-            f'data-video-src="{esc(media["src"])}" '
-            f'data-video-poster="{esc(media.get("poster", ""))}" '
+            f'data-video-src="{src_v}" '
+            f'data-video-poster="{poster_v}" '
             f'data-video-title="{esc(proj["title"])}">'
             f'צפייה בסרטון בגדול <span aria-hidden="true">↗</span></button>'
         )
@@ -274,7 +281,7 @@ def render_project_card(proj: dict, index: int, outputs_count: int) -> str:
         )
 
     return (
-        f'<article class="ca{flip_cls}" id="proj-{esc(proj["id"])}">'
+        f'<article class="ca{flip_cls}{vid_cls}" id="proj-{esc(proj["id"])}">'
         f"{visual_html}"
         f"<div>"
         f'<div class="card-eyebrow">'
@@ -607,6 +614,9 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         "{{POSTS_DATA_JSON}}": json.dumps(posts, ensure_ascii=False),
         "{{PROJECTS_DATA_JSON}}": json.dumps(projects, ensure_ascii=False),
         "{{VCARD_DATA_JSON}}": json.dumps(vcard_payload, ensure_ascii=False),
+        "{{ASSET_V_TOKENS}}": asset_ver("assets/css/tokens.css"),
+        "{{ASSET_V_CSS}}": asset_ver("assets/css/landing.css"),
+        "{{ASSET_V_JS}}": asset_ver("assets/js/landing.js"),
     }
 
     output = tpl
