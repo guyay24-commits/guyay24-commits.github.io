@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -503,13 +504,23 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
     )
 
     # Certifications & Education section
+    def cert_badge(item):
+        logo = item.get("logo", "").strip()
+        if logo:
+            svg = (ROOT / logo).read_text(encoding="utf-8")
+            svg = re.sub(r"<title>.*?</title>", "", svg)
+            svg = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', 'fill="currentColor"', svg)
+            svg = svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1).strip()
+            return f'<span class="cert-badge cert-logo">{svg}</span>'
+        return f'<span class="cert-badge" aria-hidden="true">{esc(item["badge"])}</span>'
+
     cert_groups_parts = []
     for grp in site["certifications"]["groups"]:
         rows = []
         for item in grp["items"]:
             url = item.get("url", "").strip()
             inner = (
-                f'<span class="cert-badge" aria-hidden="true">{esc(item["badge"])}</span>'
+                f'{cert_badge(item)}'
                 f'<span><span class="cert-title">{esc(item["title"])}</span>'
                 f'<span class="cert-issuer">{esc(item["issuer"])}</span></span>'
                 f'<span class="cert-meta">{esc(item["period"])}'

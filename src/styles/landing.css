@@ -3135,3 +3135,20 @@ dialog.modal::backdrop {
   .cr .cr-arrow.cr-prev, .modal-cr .cr-arrow.cr-prev { inset-inline-start: max(2px, calc(50% - var(--sw) / 2 - 48px)); }
   .cr .cr-arrow.cr-next, .modal-cr .cr-arrow.cr-next { inset-inline-end: max(2px, calc(50% - var(--sw) / 2 - 48px)); }
 }
+
+/* College emblem in the education row: emblem alone, no text box */
+.cert-badge.cert-logo {
+  border: 0;
+  background: none;
+  border-radius: 0;
+  color: #7ae894;
+  padding: 0;
+}
+.cert-badge.cert-logo svg {
+  width: 36px;
+  height: auto;
+  display: block;
+}
+:root[data-theme="light"] .cert-badge.cert-logo {
+  color: #2e9e57;
+}
