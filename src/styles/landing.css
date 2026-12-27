@@ -2173,6 +2173,14 @@ dialog.modal.modal-sm {
   max-width: 740px;
 }
 
+/* Report window: wide enough for the report's two-column layout (sticky chapter title + text and charts) */
+@media (min-width: 900px) {
+  dialog.modal#rd {
+    width: min(1180px, calc(100vw - 3rem));
+    max-width: 1180px;
+  }
+}
+
 :root[data-theme="light"] dialog.modal {
   border-color: color-mix(in srgb, var(--text) 16%, transparent);
   box-shadow: 0 28px 84px rgb(11 22 34 / 0.24);
