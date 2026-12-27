@@ -151,7 +151,7 @@
       "emphasis": "מילה מודגשת בכותרת מקבלת צבע accent, לא משקל עבה"
     },
     "layout": {
-      "max_width": "1160px",
+      "max_width": "1320px",
       "padding_side": "max(4vw, 20px)",
       "section_padding": "clamp(64px, 9vw, 120px)",
       "breakpoints_px": [
