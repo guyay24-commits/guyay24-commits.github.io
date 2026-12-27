@@ -4,58 +4,8 @@
  * Colors come only from CSS variables so dark/light themes switch without redraw. */
 const D={"gap":[["2001-10",4.21,4.39],["2002-01",5.51,3.99],["2002-04",7.32,4.17],["2002-07",6.59,4.14],["2002-10",2.91,4.47],["2003-01",-0.82,3.95],["2003-04",-4.67,5.21],["2003-07",-4.26,4.79],["2003-10",-3.42,3.85],["2004-01",-2.92,3.26],["2004-04",-3.47,3.18],["2004-07",-4.71,3.0],["2004-10",-6.03,3.76],["2005-01",-6.32,2.88],["2005-04",-3.53,3.36],["2005-07",-2.05,3.53],["2005-10",-3.18,3.77],["2006-01",-3.76,4.36],["2006-04",-5.78,5.09],["2006-07",-6.72,5.29],["2006-10",-4.61,5.66],["2007-01",-2.92,5.44],["2007-04",0.52,6.73],["2007-07",-2.05,7.07],["2007-10",-2.68,7.11],["2008-01",-5.13,6.57],["2008-04",-4.79,5.13],["2008-07",-6.25,4.71],["2008-10",-10.05,2.34],["2009-01",-8.44,0.96],["2009-04",-9.91,0.61],["2009-07",-9.6,-0.38],["2009-10",-9.48,-2.71],["2010-01",-11.14,-5.18],["2010-04",-9.4,-8.15],["2010-07",-9.35,-10.46],["2010-10",-9.85,-12.71],["2011-01",-10.5,-14.34],["2011-04",-11.29,-15.48],["2011-07",-11.17,-16.06],["2011-10",-12.07,-16.59],["2012-01",-11.68,-17.82],["2012-04",-12.81,-18.48],["2012-07",-13.38,-18.42],["2012-10",-13.34,-18.62],["2013-01",-14.79,-19.16],["2013-04",-15.29,-18.6],["2013-07",-14.89,-17.96],["2013-10",-15.34,-17.43],["2014-01",-16.5,-16.99],["2014-04",-15.49,-16.84],["2014-07",-13.58,-17.05],["2014-10",-14.86,-16.19],["2015-01",-14.17,-16.2],["2015-04",-15.67,-14.86],["2015-07",-14.42,-13.96],["2015-10",-13.21,-13.56],["2016-01",-13.1,-12.41],["2016-04",-10.98,-11.4],["2016-07",-10.58,-10.24],["2016-10",-9.99,-10.16],["2017-01",-10.18,-9.61],["2017-04",-9.39,-8.59],["2017-07",-7.79,-8.19],["2017-10",-8.62,-7.23],["2018-01",-6.85,-7.83],["2018-04",-6.39,-6.87],["2018-07",-6.61,-7.08],["2018-10",-6.99,-6.52],["2019-01",-6.68,-6.35],["2019-04",-6.29,-5.91],["2019-07",-7.04,-5.47],["2019-10",-5.85,-5.72],["2020-01",-6.51,-2.54],["2020-04",-5.42,3.12],["2020-07",-3.16,3.73],["2020-10",-0.92,4.5],["2021-01",0.82,4.27],["2021-04",-0.08,2.06],["2021-07",0.85,0.25],["2021-10",1.55,-0.79],["2022-01",1.35,-1.97],["2022-04",2.68,-2.7],["2022-07",1.28,-4.15],["2022-10",0.15,-5.13],["2023-01",-0.36,-6.71],["2023-04",-0.46,-7.81],["2023-07",-1.59,-8.94],["2023-10",-2.0,-9.71],["2024-01",-1.91,-10.23],["2024-04",-2.39,-10.52],["2024-07",-0.85,-10.49],["2024-10",-1.57,-11.02],["2025-01",-1.49,-11.02],["2025-04",-0.66,-10.64],["2025-07",0.51,-10.44],["2025-10",2.27,-9.86],["2026-01",3.37,-9.49],["2026-04",4.97,-9.32]],"flows":[["השקעות ישירות",19.31,"long"],["אג״ח ממשלה",6.34,"long"],["מניות",0.55,"other"],["מק״מ",-5.04,"short"]],"rates":{"il":{"now":3.25,"mkt27":3.225,"boi27":3.0,"oecd27":2.985,"oecd28":3.34},"us":{"now":4.14,"mkt27":[4.65,4.73],"fed27":4.6,"fed28":4.1,"oecd27":4.36,"oecd28":3.92,"fwd28":4.9,"exp28":4.52}},"hedge":{"now":0.89,"mid":1.37,"lo":1.3,"hi":1.6,"bill1y":1.64,"boiUp":1.24,"boiDn":1.49,"fedOecd":1.0},"vix":[["2007–2019",0.002,0.0,156],["2020–2022",0.093,5.8,36],["2023–היום",0.296,5.4,47]],"wave":[["בנקים־5",5.19,-0.55,5.74],["ת״א־35",-4.31,-0.42,-3.89],["ת״א־90",-11.51,-9.78,-1.74],["נדל״ן",-16.91,-10.66,-6.25],["טכנולוגיה",-20.14,2.99,-23.14],["נאסד״ק",-6.85,15.94,-22.79]],"red":{"last":[["לא צמוד",71.31,"t"],["צמוד למדד המחירים",24.06,"a"],["פנסיה",5.75,"a2"],["חברות ביטוח",5.92,"m"]],"next":[["לא צמוד",56.8,"t"],["צמוד למדד המחירים",29.49,"a"],["פנסיה",14.11,"a2"],["חברות ביטוח",4.86,"m"]],"chg":[-20.4,22.6,145.4,-17.9]},"pct":[["מרווח תל בונד 60 צמוד",4,1],["פרמיית סיכון, מניות ארה״ב",4,1],["מרווח 10ש׳ ישראל פחות ארה״ב",6,0],["מרווח Baa, ארה״ב",10,1],["ציפיות אינפלציה 5–10ש׳, ישראל",20,0],["פרמיית טווח 10ש׳, ישראל",58,1],["סיכון גיאופוליטי",89,0],["ריבית ריאלית 10ש׳, ארה״ב",99,0]]};
 const $=i=>document.getElementById(i);
-const AC='var(--accent)',IN='var(--text)',MU='var(--text-muted)',FA='var(--text-faint)',BS='var(--border-strong)',BG='var(--bg)';
-const sg=(v,d=2)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
-const fx=(v,d=2)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
-/* SVG text has no CSS bidi isolation: Hebrew labels get an RTL embedding, numbers inside them an LTR one */
-const bd=s=>{s=String(s);return /[\u0590-\u05FF]/.test(s)?'\u202B'+s.replace(/[+−±]?\d[\d.,]*%?(?:–[+−]?\d[\d.,]*%?)?/g,m=>'\u202A'+m+'\u202C')+'\u202C':s};
-const tx=(x,y,s,o='')=>`<text x="${x.toFixed?x.toFixed(1):x}" y="${y.toFixed?y.toFixed(1):y}" ${o}>${bd(s)}</text>`;
-const ln=(x1,y1,x2,y2,c,o='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" ${o}/>`;
-const dot=(x,y,c,hollow,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hollow?BG:c}" stroke="${c}" stroke-width="${hollow?2.6:0}"/>`;
-const st=(c,w=500,s=13)=>`style="fill:${c};font-weight:${w};font-size:${s}px"`;
-const narrow=e=>e.clientWidth<560;
-
-/* Reveal-on-view: in the landing modal the report sits in an auto-height iframe, so the parent
- * page posts the visible slice ({type:'vp',top,bottom} in iframe px); standalone we use the window. */
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV=(()=>{const L=[],emb=window!==top;let vp=null,fb=false;
- const vis=el=>{const r=el.getBoundingClientRect();let a,b;
-  if(emb&&!fb){if(!vp)return false;a=vp.top;b=vp.bottom}else{a=0;b=innerHeight}
-  return Math.min(r.bottom,b)-Math.max(r.top,a)>Math.min(r.height*.4,220)};
- const chk=()=>{for(let k=L.length-1;k>=0;k--)if(vis(L[k][0])){const cb=L[k][1];L.splice(k,1);cb()}};
- addEventListener('message',e=>{if(e.data&&e.data.type==='vp'){vp=e.data;chk()}});
- addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);
- if(emb){try{parent.postMessage({type:'vpReq'},'*')}catch(x){}setTimeout(()=>{if(!vp){fb=true;chk()}},3000)}
- return{on(el,cb){if(RM)return cb();L.push([el,cb]);requestAnimationFrame(chk)}}})();
-
-/* Shared live-chart helpers: reveal classes, tooltips, legend spotlight (all numbers come from D) */
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const nb=s=>`<bdi dir="ltr">${s}</bdi>`;
-const tip=(t,...rows)=>`data-tip="${esc('<b>'+t+'</b>'+rows.filter(Boolean).map(r=>'<span>'+r+'</span>').join(''))}"`;
-const gx=(o,d,extra='')=>`class="rv-gx" style="transform-origin:${o.toFixed(1)}px 0;--d:${d.toFixed(2)}s" ${extra}`;
-const gy=(o,d,extra='')=>`class="rv-gy" style="transform-origin:0 ${o.toFixed(1)}px;--d:${d.toFixed(2)}s" ${extra}`;
-const fd=(d,s,extra='')=>`<g class="rv-fd" style="--d:${d.toFixed(2)}s" ${extra}>${s}</g>`;
-const hit=(x,y,w,h)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${h.toFixed(1)}" fill="transparent"/>`;
-function rv(e,dur=2600){if(e.dataset.rv)return;e.dataset.rv=1;if(RM){e.classList.add('rv-done');return}
- e.classList.add('rv-pre');RV.on(e,()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{e.classList.remove('rv-pre');setTimeout(()=>e.classList.add('rv-done'),dur)})))}
-function live(e,hint,legend){if(e.dataset.live)return;e.dataset.live=1;const host=e.parentElement;
- if(getComputedStyle(host).position==='static')host.style.position='relative';
- const tp=document.createElement('div');tp.className='rv-tip';tp.setAttribute('aria-hidden','true');host.appendChild(tp);
- let vk=e.nextElementSibling;if(!(vk&&vk.classList.contains('vk')))vk=null;
- if(hint)(vk||e).insertAdjacentHTML('afterend',`<p class="rv-hint">${hint}</p>`);
- const hide=()=>{tp.classList.remove('on');e.classList.remove('rv-hl');e.querySelectorAll('.rv-on').forEach(x=>x.classList.remove('rv-on'))};
- const show=ev=>{const t=ev.target.closest?ev.target.closest('[data-tip]'):null;if(!t||!e.contains(t))return hide();
-  if(!t.classList.contains('rv-on')){e.querySelectorAll('.rv-on').forEach(x=>x.classList.remove('rv-on'));t.classList.add('rv-on');tp.innerHTML=t.getAttribute('data-tip')}
-  e.classList.add('rv-hl');tp.classList.add('on');const hb=host.getBoundingClientRect(),tw=tp.offsetWidth,th=tp.offsetHeight;
-  let x=ev.clientX-hb.left+16,y=ev.clientY-hb.top+16;if(x+tw>hb.width-4)x=ev.clientX-hb.left-tw-16;if(x<4)x=4;if(y+th>hb.height)y=ev.clientY-hb.top-th-12;
-  tp.style.left=x+'px';tp.style.top=y+'px'};
- e.addEventListener('pointermove',show);e.addEventListener('pointerdown',show);
- e.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch')hide()});
- document.addEventListener('pointerdown',ev=>{if(!e.contains(ev.target))hide()});
- if(legend&&vk)vk.querySelectorAll('span').forEach((s,k)=>{s.dataset.k=k;
-  const on=()=>{e.classList.add('rv-spot');e.querySelectorAll(`[data-s="${k}"]`).forEach(x=>x.classList.add('rv-son'))};
-  const off=()=>{e.classList.remove('rv-spot');e.querySelectorAll('.rv-son').forEach(x=>x.classList.remove('rv-son'))};
-  s.addEventListener('pointerenter',on);s.addEventListener('pointerleave',off);s.addEventListener('pointerdown',ev=>{ev.preventDefault();e.classList.contains('rv-spot')?off():on()})})}
+/* Shared helpers and live behaviour come from the site runtime (assets/js/report-live.js → window.RL) */
+const {RM,C:{AC,IN,MU,FA,BS,BG},sg,fx,bd,tx,ln,dot,st,narrow,esc,nb,tip,gx,gy,fd,sl,hit,RV,rv,live,stage,timeline}=RL;
 
 /* hero · percentile strip — lines grow from 0, dots travel to their percentile, hover explains each row */
 function hero(){const e=$('c1'),W=e.clientWidth,nw=W<560,lw=nw?0:230,rh=nw?50:38,top=30,l=14,r=W-lw-18;rv(e);live(e,'העבירו את העכבר על שורה או געו בה להסבר.');
@@ -70,48 +20,13 @@ function hero(){const e=$('c1'),W=e.clientWidth,nw=W<560,lw=nw?0:230,rh=nw?50:38
    +(nw?tx(r,y-12,n,`text-anchor="end" ${st(a?IN:MU,500,13)}`):tx(W,y+5,n,`text-anchor="end" ${st(a?IN:MU,500,14)}`))+`</g>`});
  e.innerHTML=h}
 
-/* viz_01 · Basel credit gap — draws on view, crosshair on hover/touch, play + scrub through time */
-const qlab=s=>'רבעון '+(Math.floor((+s.slice(5,7)-1)/3)+1)+' · '+s.slice(0,4);
-const V1={rev:RM,i:null,head:null,raf:0};
-function v1ui(e){if($('v1r'))return;
- e.insertAdjacentHTML('beforebegin',`<div class="rv-read" id="v1r" aria-live="polite"><div><span>רבעון</span><b id="v1q"></b></div><div><span><i class="sw a"></i>ישראל</span><b id="v1a" class="ac num"></b></div><div><span><i class="sw t"></i>ארה״ב</span><b id="v1b" class="num"></b></div></div>`);
- e.insertAdjacentHTML('afterend',`<div class="rv-ctl"><button type="button" class="rv-play" id="v1p" aria-label="הפעלה: מעבר על כל התקופה">▶ הפעלה</button><input type="range" id="v1s" dir="ltr" min="0" max="${D.gap.length-1}" value="${D.gap.length-1}" aria-label="בחירת רבעון"></div><p class="rv-hint">העבירו את העכבר או געו בגרף כדי לראות כל רבעון. ▶ מנגן את כל התקופה מ־2001.</p>`);
- $('v1p').onclick=()=>V1.raf?v1stop():v1play();
- $('v1s').oninput=ev=>{v1stop();V1.head=+ev.target.value;v1set(V1.head)};
- const pick=ev=>{if(!V1.X)return;const b=e.getBoundingClientRect(),px=ev.clientX-b.left;let k=0,dm=1e9;
-  V1.xs.forEach((x,j)=>{const d=Math.abs(x-px);if(d<dm){dm=d;k=j}});v1stop();V1.head=null;v1set(k)};
- e.addEventListener('pointermove',pick);e.addEventListener('pointerdown',pick);
- e.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch'&&!V1.raf){V1.head=null;v1set(null)}})}
-function v1set(i){V1.i=i;const g=D.gap,n=g.length,k=i==null?n-1:i,e=$('v1');
- $('v1q').textContent=qlab(g[k][0]);$('v1a').textContent=sg(g[k][1]);$('v1b').textContent=sg(g[k][2]);$('v1s').value=k;
- const cr=$('v1cr'),x=$('v1x');if(!cr||!V1.X)return;
- cr.setAttribute('width',V1.head==null?V1.W:V1.xs[V1.head]+1.5);e.classList.toggle('rv-partial',V1.head!=null);
- if(i==null){x.style.display='none';return}
- x.style.display='';const X=V1.xs[k];$('v1xl').setAttribute('x1',X);$('v1xl').setAttribute('x2',X);
- $('v1xa').setAttribute('cx',X);$('v1xa').setAttribute('cy',V1.Y(g[k][1]));$('v1xb').setAttribute('cx',X);$('v1xb').setAttribute('cy',V1.Y(g[k][2]))}
-function v1play(){const n=D.gap.length,from=V1.head!=null&&V1.head<n-1?V1.head:0,dur=7000*(n-1-from)/(n-1),t0=performance.now();
- $('v1p').textContent='❚❚ עצירה';$('v1').classList.add('rv-playing');
- const step=t=>{const k=Math.min(n-1,from+Math.round((t-t0)/dur*(n-1-from)));V1.head=k;v1set(k);
-  if(k<n-1)V1.raf=requestAnimationFrame(step);else{V1.raf=0;V1.head=null;$('v1p').textContent='▶ הפעלה';$('v1').classList.remove('rv-playing');v1set(null)}};
- V1.raf=requestAnimationFrame(step)}
-function v1stop(){if(!V1.raf)return;cancelAnimationFrame(V1.raf);V1.raf=0;$('v1p').textContent='▶ הפעלה';$('v1').classList.remove('rv-playing')}
-function v1(){const e=$('v1'),W=e.clientWidth,H=+e.getAttribute('height'),nw=narrow(e),l=34,r=nw?78:110,t=16,b=30;v1ui(e);
- const g=D.gap,ym=y=>+y.slice(0,4)+(+y.slice(5,7)-1)/12,x0=ym(g[0][0]),x1=ym(g[g.length-1][0]);
- const X=v=>l+(v-x0)/(x1-x0)*(W-l-r),lo=-21,hi=10,Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let h='';
- for(const v of[-20,-10,0,10])h+=ln(l,Y(v),W-r,Y(v),v?BS:IN,v?'':'stroke-width="1.4"')+tx(l-6,Y(v)+4,v?sg(v,0):'0','text-anchor="end"');
- h+=ln(l,Y(2),W-r,Y(2),MU,'stroke-dasharray="5 5" stroke-width="1.6"')+(nw?'':tx(X(2015.5),Y(2)-8,'סף האזהרה של באזל: +2',`text-anchor="middle" ${st(MU,500,12.5)}`));
- for(const y of(nw?[2005,2015,2025]:[2002,2006,2010,2014,2018,2022,2026]))h+=tx(X(y),H-8,y,'text-anchor="middle"');
- const pl=(k,c,w)=>`<polyline class="rv-ln" pathLength="1" points="${g.map(p=>X(ym(p[0])).toFixed(1)+','+Y(p[k]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
- const z=g[g.length-1],xe=X(ym(z[0]));
- h+=`<clipPath id="v1clip"><rect id="v1cr" x="0" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#v1clip)">${pl(2,IN,2)+pl(1,AC,2.8)}</g>`
-  +`<g class="rv-end">`+dot(xe,Y(z[1]),AC)+dot(xe,Y(z[2]),IN)
-  +tx(xe+10,Y(z[1])-2,'ישראל',st(AC,600))+tx(xe+10,Y(z[1])+16,sg(z[1]),st(AC,600,16))
-  +tx(xe+10,Y(z[2])-2,'ארה״ב',st(IN,600))+tx(xe+10,Y(z[2])+16,sg(z[2]),st(IN,600,16))+`</g>`
-  +`<g id="v1x" style="display:none" pointer-events="none"><line id="v1xl" y1="${t}" y2="${H-b}" stroke="${MU}" stroke-width="1"/>`
-  +`<circle id="v1xa" r="5.5" fill="${AC}" stroke="${BG}" stroke-width="2"/><circle id="v1xb" r="5.5" fill="${IN}" stroke="${BG}" stroke-width="2"/></g>`;
- e.innerHTML=h;V1.W=W;V1.Y=Y;V1.X=X;V1.xs=g.map(p=>X(ym(p[0])));
- if(!V1.rev){e.classList.add('rv-pre');V1.rev=true;RV.on(e,()=>requestAnimationFrame(()=>e.classList.remove('rv-pre')))}
- v1set(V1.i)}
+/* viz_01 · Basel credit gap — RL.timeline: draws on view, readout cards, crosshair, play + scrub */
+function v1(){const ym=y=>+y.slice(0,4)+(+y.slice(5,7)-1)/12;
+ timeline($('v1'),{rows:D.gap,x:ym,label:s=>'רבעון '+(Math.floor((+s.slice(5,7)-1)/3)+1)+' · '+s.slice(0,4),unit:'רבעון',
+  series:[{name:'ישראל',col:1,color:AC,width:2.8,swatch:'a'},{name:'ארה״ב',col:2,color:IN,width:2,swatch:'t'}],
+  y:{lo:-21,hi:10,ticks:[-20,-10,0,10]},xTicks:[2002,2006,2010,2014,2018,2022,2026],xTicksNarrow:[2005,2015,2025],
+  refs:[{v:2,label:'סף האזהרה של באזל: +2',at:2015.5}],
+  hint:'העבירו את העכבר או געו בגרף כדי לראות כל רבעון. ▶ מנגן את כל התקופה מ־2001.'})}
 
 /* viz_02 · foreign flows Apr–Sep 2026 — bars grow from zero, long money first */
 function v2(){const e=$('v2'),W=e.clientWidth,nw=narrow(e),lw=nw?96:130,l=12,r=W-lw-14,rh=56,t=30,H=t+D.flows.length*rh+10;e.setAttribute('height',H);
@@ -229,10 +144,6 @@ function v8(){const e=$('v8'),W=e.clientWidth,nw=narrow(e),lw=nw?0:120,l=10,r=W-
   const x0=xs[2][0],x1=xs[1][0]+xs[1][1],yb=y-8;h+=fd(d0+1.2,`<path d="M${x0+2} ${yb+5}V${yb}H${x1-2}V${yb+5}" fill="none" stroke="${AC}" stroke-width="1.5"/>`
    +tx((x0+x1)/2,yb-6,(ix/tot*100).toFixed(1)+'% צמוד ופנסיה',`text-anchor="middle" ${st(AC,600,13.5)}`))});
  h+=tx(l,H-4,'מיליארדי ₪','style="font-size:12px"');e.innerHTML=h}
-
-/* viz_04 / viz_09 · mechanism and decision diagrams — staged reveal, no hover needed */
-function stage(){document.querySelectorAll('.mech,.dec').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;if(RM)return;
- el.classList.add('rv-pre');RV.on(el,()=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('rv-pre'))))})}
 
 function draw(){if($('c1').clientWidth<100)return;hero();v1();v2();v3();v5();v6();v7();v8();stage()}
 const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe($('c1'));draw()}

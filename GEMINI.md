@@ -1,4 +1,4 @@
-# guyay24-commits.github.io — Project Rules ("ערך נקוב" / גיא עייש)
+# guyay24-commits.github.io — Project Rules (guyayash.com / גיא עייש)
 
 ## Single Source of Truth
 - **Design system:** `design/design-tokens.json` (v4.0+) is the sole source of truth for colors, typography, spacing, radii, themes, charts, and variants across the site (`web`), full analysis reports (`report`), and LinkedIn carousels (`carousel`).
@@ -13,7 +13,7 @@
   ```
 - Generated files that must stay in sync with `src/` and `content/`:
   - `assets/css/tokens.css`, `assets/css/landing.css`, `assets/css/report.css`
-  - `assets/js/landing.js`, `assets/js/report.js`
+  - `assets/js/landing.js`, `assets/js/report.js`, `assets/js/report-live.js`
   - `index.html`
   - `<slug>/index.html` (built from `content/reports/<slug>/`)
 - Keep all fonts local in `assets/fonts/` — **never** load Google Fonts or external font CDNs.
@@ -32,6 +32,7 @@
   - Never use double banknote borders (`4px double`), banknote frames, or guilloché ornaments inside reports.
   - Never use stock photography, colorful icons, or loud gradients.
   - Never use `#587380` for light-mode muted text; always keep `#4F5E6E` (from `design-tokens.json` v4.1, >6:1 WCAG contrast).
+- **Research reports:** open only inside the landing-page modal (`/<slug>/` redirects to `/?post=<slug>`). Every chart is live (builds on view, hover/tap tooltips, hint line) through the shared runtime `src/js/report-live.js` (`window.RL`); see `.agents/skills/publish-research/live-charts.md`. Never copy the runtime into a report.
 - **Motion & Accessibility:**
   - Motion is slow, quiet, and scroll-linked — never hides content permanently.
   - Respect `prefers-reduced-motion: reduce`: everything renders immediately with zero animation.

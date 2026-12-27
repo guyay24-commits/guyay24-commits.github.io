@@ -5,7 +5,7 @@ description: >-
   research-posts-pipeline repo (e.g. "workspace/2026-12-market-pricing-2027") and
   wants its full research report shown on guyay24-commits.github.io: pull the locked
   04_draft report, build every chart, diagram and decision card it asks for from
-  02_data in the site's style, and publish it as a site report (modal + own page).
+  02_data in the site's style, and publish it as a site report (opened in the landing-page modal, with live charts).
 ---
 
 # Publish Research (Macro Lab → האתר)
@@ -53,6 +53,11 @@ Read `design/design-tokens.json` (`report`, `roles`, `data_marks`) first.
 - SVG text has no CSS bidi isolation: run every label through the `bd()` helper in
   `charts.tpl.js` (RTL embedding for Hebrew, LTR for numbers inside it).
 - `mechanism_diagram` and `decision_card` are HTML + CSS (`.mech`, `.dec` in `report.css`), not SVG.
+- **Every chart is live** (builds on view, hover/tap tooltips, hint line) through the shared runtime
+  `assets/js/report-live.js` (`window.RL`). Read `live-charts.md` in this folder before writing
+  `charts.tpl.js`: start from its header, use `rv()` + `live()` + `tip()` for every SVG chart,
+  `timeline()` for long time series, and end `draw()` with `stage()`. Never copy the runtime into
+  a report; `check_site.py` fails a report whose charts ignore `RL`.
 - Each figure gets: the `מה רואים כאן` line (from the report), the chart, a source line with dates
   (from the request), and the mandatory caveat (`שימו לב:`). Never mix log and simple returns on one scale.
 - Never type a number into `charts.tpl.js` or `viz.json` that did not come from `02_data/`.
@@ -71,8 +76,10 @@ should describe the new research, the card fields in `content/posts.json` (edit 
 do not reserialize the file).
 
 ## 5. Check, show, ask
-1. Screenshots with Playwright (Chrome at `/usr/bin/google-chrome --no-sandbox`) of `/<slug>/`
+1. The report opens only inside the landing modal (`/<slug>/` redirects to `/?post=<slug>`).
+   Screenshots with Playwright (Chrome at `/usr/bin/google-chrome --no-sandbox`) of `/?post=<slug>`
    at 1440 and 390 wide, dark and light: every figure, no horizontal overflow, no console errors,
-   no clipped or overlapping labels. Open the report modal from the landing page too.
+   no clipped or overlapping labels. Run the live-chart checks in `live-charts.md` and record a
+   short screen video of the chart tour.
 2. Before/after of the landing page from a `git worktree` of `main`.
 3. Branch → commit → PR. Send the screenshots, then ask the user explicitly for merge approval.
