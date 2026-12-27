@@ -399,6 +399,19 @@ td bdi {
   }
 }
 
+/* Inside the landing window the iframe grows to full height and never scrolls by itself,
+ * so a sticky chapter column would just leave an empty strip. There, chapters stay one column
+ * and figures and tables use the full width of the wider window. */
+@media (min-width: 900px) {
+  html.em section {
+    display: block;
+  }
+  html.em section > h2 {
+    position: static;
+    margin-top: 6px;
+  }
+}
+
 @media (max-width: 600px) {
   body {
     font-size: 16px;
