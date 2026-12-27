@@ -457,15 +457,21 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         for idx, proj in enumerate(featured_projects)
     )
 
-    secondary_items = "".join(
-        f'<li><button type="button" class="mo-row-btn js-open-case" data-project-id="{esc(p["id"])}">'
-        f'<span class="mo-year">{esc(p["year"])}</span>'
-        f'<span class="mo-main"><h4>{esc(p["title"])}</h4><p>{esc(p["summary"])}</p></span>'
-        f'<span class="mo-cat">{esc(p["category"])}</span>'
-        f'<span class="mo-arrow" aria-hidden="true">↗</span>'
-        f"</button></li>"
-        for p in secondary_projects
-    )
+    def secondary_item(p: dict) -> str:
+        if p.get("status"):
+            badge = f'<span class="mo-cat mo-status"><i aria-hidden="true"></i>{esc(p["status"])}</span>'
+        else:
+            badge = f'<span class="mo-cat">{esc(p["category"])}</span>'
+        return (
+            f'<li id="proj-{esc(p["id"])}"><button type="button" class="mo-row-btn js-open-case" data-project-id="{esc(p["id"])}">'
+            f'<span class="mo-year">{esc(p["year"])}</span>'
+            f'<span class="mo-main"><h4>{esc(p["title"])}</h4><p>{esc(p["summary"])}</p></span>'
+            f"{badge}"
+            f'<span class="mo-arrow" aria-hidden="true">↗</span>'
+            f"</button></li>"
+        )
+
+    secondary_items = "".join(secondary_item(p) for p in secondary_projects)
 
     # Always-visible Gilad-style Outputs Filter Bar (All + each output-producing project)
     featured_posts = [p for p in posts if p.get("featured", True)]

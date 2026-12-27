@@ -732,7 +732,7 @@
       // Sticky topbar metadata + direct share link button
       if (cmTopActions) {
         cmTopActions.innerHTML = `
-          <span class="modal-topbar-meta"><bdi dir="rtl">${escHtml(proj.category)}</bdi><span>·</span><bdi dir="ltr">${escHtml(proj.year)}</bdi></span>
+          <span class="modal-topbar-meta"><bdi dir="rtl">${escHtml(proj.status ? proj.status + ' · ' + proj.category : proj.category)}</bdi><span>·</span><bdi dir="ltr">${escHtml(proj.year)}</bdi></span>
           <button type="button" class="modal-util-btn" id="cm-copy-link">העתקת קישור</button>
         `;
         const copyProjBtn = document.getElementById('cm-copy-link');
@@ -796,7 +796,7 @@
       cmBody.innerHTML = `
         <div class="modal-head">
           <div class="modal-eyebrow">
-            <span>${escHtml(proj.category)}</span>
+            <span>${escHtml(proj.status ? proj.status + ' · ' + proj.category : proj.category)}</span>
             <span>/</span>
             <span>${escHtml(proj.year)}</span>
           </div>
