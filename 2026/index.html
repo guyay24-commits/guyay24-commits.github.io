@@ -195,16 +195,6 @@ const dot=(x,y,c,hollow,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${holl
 const st=(c,w=500,s=13)=>`style="fill:${c};font-weight:${w};font-size:${s}px"`;
 const narrow=e=>e.clientWidth<560;
 
-/* hero · percentile strip */
-function hero(){const e=$('c1'),W=e.clientWidth,nw=W<560,lw=nw?0:230,rh=nw?50:38,top=30,l=14,r=W-lw-18;
- const H=top+D.pct.length*rh+8;e.setAttribute('height',H);const X=p=>l+p/100*(r-l);let h='';
- for(const g of[0,25,50,75,100]){h+=ln(X(g),top-8,X(g),H-6,g===50?MU:BS,g===50?'stroke-dasharray="3 4"':'')+tx(X(g),14,g===50?'חציון':g,`text-anchor="middle"`)}
- D.pct.forEach(([n,p,a],i)=>{const y=top+i*rh+(nw?30:rh/2),c=a?AC:MU;
-  h+=ln(l,y,r,y,BS,'stroke-width="1"')+`<line x1="${X(0)}" y1="${y}" x2="${X(p)}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity="${a?1:.55}"/>`+dot(X(p),y,c,false,6.5)
-   +tx(X(p)+(p>85?-12:12),y+5,p,`text-anchor="${p>85?'end':'start'}" ${st(a?AC:IN,600,15)}`)
-   +(nw?tx(r,y-12,n,`text-anchor="end" ${st(a?IN:MU,500,13)}`):tx(W,y+5,n,`text-anchor="end" ${st(a?IN:MU,500,14)}`))});
- e.innerHTML=h}
-
 /* Reveal-on-view: in the landing modal the report sits in an auto-height iframe, so the parent
  * page posts the visible slice ({type:'vp',top,bottom} in iframe px); standalone we use the window. */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -217,6 +207,48 @@ const RV=(()=>{const L=[],emb=window!==top;let vp=null,fb=false;
  addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);
  if(emb){try{parent.postMessage({type:'vpReq'},'*')}catch(x){}setTimeout(()=>{if(!vp){fb=true;chk()}},3000)}
  return{on(el,cb){if(RM)return cb();L.push([el,cb]);requestAnimationFrame(chk)}}})();
+
+/* Shared live-chart helpers: reveal classes, tooltips, legend spotlight (all numbers come from D) */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const nb=s=>`<bdi dir="ltr">${s}</bdi>`;
+const tip=(t,...rows)=>`data-tip="${esc('<b>'+t+'</b>'+rows.filter(Boolean).map(r=>'<span>'+r+'</span>').join(''))}"`;
+const gx=(o,d,extra='')=>`class="rv-gx" style="transform-origin:${o.toFixed(1)}px 0;--d:${d.toFixed(2)}s" ${extra}`;
+const gy=(o,d,extra='')=>`class="rv-gy" style="transform-origin:0 ${o.toFixed(1)}px;--d:${d.toFixed(2)}s" ${extra}`;
+const fd=(d,s,extra='')=>`<g class="rv-fd" style="--d:${d.toFixed(2)}s" ${extra}>${s}</g>`;
+const hit=(x,y,w,h)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${h.toFixed(1)}" fill="transparent"/>`;
+function rv(e,dur=2600){if(e.dataset.rv)return;e.dataset.rv=1;if(RM){e.classList.add('rv-done');return}
+ e.classList.add('rv-pre');RV.on(e,()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{e.classList.remove('rv-pre');setTimeout(()=>e.classList.add('rv-done'),dur)})))}
+function live(e,hint,legend){if(e.dataset.live)return;e.dataset.live=1;const host=e.parentElement;
+ if(getComputedStyle(host).position==='static')host.style.position='relative';
+ const tp=document.createElement('div');tp.className='rv-tip';tp.setAttribute('aria-hidden','true');host.appendChild(tp);
+ let vk=e.nextElementSibling;if(!(vk&&vk.classList.contains('vk')))vk=null;
+ if(hint)(vk||e).insertAdjacentHTML('afterend',`<p class="rv-hint">${hint}</p>`);
+ const hide=()=>{tp.classList.remove('on');e.classList.remove('rv-hl');e.querySelectorAll('.rv-on').forEach(x=>x.classList.remove('rv-on'))};
+ const show=ev=>{const t=ev.target.closest?ev.target.closest('[data-tip]'):null;if(!t||!e.contains(t))return hide();
+  if(!t.classList.contains('rv-on')){e.querySelectorAll('.rv-on').forEach(x=>x.classList.remove('rv-on'));t.classList.add('rv-on');tp.innerHTML=t.getAttribute('data-tip')}
+  e.classList.add('rv-hl');tp.classList.add('on');const hb=host.getBoundingClientRect(),tw=tp.offsetWidth,th=tp.offsetHeight;
+  let x=ev.clientX-hb.left+16,y=ev.clientY-hb.top+16;if(x+tw>hb.width-4)x=ev.clientX-hb.left-tw-16;if(x<4)x=4;if(y+th>hb.height)y=ev.clientY-hb.top-th-12;
+  tp.style.left=x+'px';tp.style.top=y+'px'};
+ e.addEventListener('pointermove',show);e.addEventListener('pointerdown',show);
+ e.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch')hide()});
+ document.addEventListener('pointerdown',ev=>{if(!e.contains(ev.target))hide()});
+ if(legend&&vk)vk.querySelectorAll('span').forEach((s,k)=>{s.dataset.k=k;
+  const on=()=>{e.classList.add('rv-spot');e.querySelectorAll(`[data-s="${k}"]`).forEach(x=>x.classList.add('rv-son'))};
+  const off=()=>{e.classList.remove('rv-spot');e.querySelectorAll('.rv-son').forEach(x=>x.classList.remove('rv-son'))};
+  s.addEventListener('pointerenter',on);s.addEventListener('pointerleave',off);s.addEventListener('pointerdown',ev=>{ev.preventDefault();e.classList.contains('rv-spot')?off():on()})})}
+
+/* hero · percentile strip — lines grow from 0, dots travel to their percentile, hover explains each row */
+function hero(){const e=$('c1'),W=e.clientWidth,nw=W<560,lw=nw?0:230,rh=nw?50:38,top=30,l=14,r=W-lw-18;rv(e);live(e,'העבירו את העכבר על שורה או געו בה להסבר.');
+ const H=top+D.pct.length*rh+8;e.setAttribute('height',H);const X=p=>l+p/100*(r-l);let h='';
+ for(const g of[0,25,50,75,100]){h+=ln(X(g),top-8,X(g),H-6,g===50?MU:BS,g===50?'stroke-dasharray="3 4"':'')+tx(X(g),14,g===50?'חציון':g,`text-anchor="middle"`)}
+ D.pct.forEach(([n,p,a],i)=>{const y=top+i*rh+(nw?30:rh/2),c=a?AC:MU,d=.15+i*.09;
+  h+=`<g ${tip(n,a?'פיצוי על סיכון':'מדד רקע','אחוזון '+nb(p)+': ב־'+nb(p+'%')+' מהתקופה הנמדדת הרמה הייתה נמוכה מהיום')}>`
+   +hit(0,y-rh/2-(nw?10:0),W,rh)+ln(l,y,r,y,BS,'stroke-width="1"')
+   +`<line ${gx(X(0),d)} x1="${X(0)}" y1="${y}" x2="${X(p)}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity="${a?1:.55}"/>`
+   +`<g class="rv-sl" style="--dx:${(X(0)-X(p)).toFixed(1)}px;--d:${d.toFixed(2)}s">${dot(X(p),y,c,false,6.5)}</g>`
+   +fd(d+.75,tx(X(p)+(p>85?-12:12),y+5,p,`text-anchor="${p>85?'end':'start'}" ${st(a?AC:IN,600,15)}`))
+   +(nw?tx(r,y-12,n,`text-anchor="end" ${st(a?IN:MU,500,13)}`):tx(W,y+5,n,`text-anchor="end" ${st(a?IN:MU,500,14)}`))+`</g>`});
+ e.innerHTML=h}
 
 /* viz_01 · Basel credit gap — draws on view, crosshair on hover/touch, play + scrub through time */
 const qlab=s=>'רבעון '+(Math.floor((+s.slice(5,7)-1)/3)+1)+' · '+s.slice(0,4);
@@ -261,103 +293,128 @@ function v1(){const e=$('v1'),W=e.clientWidth,H=+e.getAttribute('height'),nw=nar
  if(!V1.rev){e.classList.add('rv-pre');V1.rev=true;RV.on(e,()=>requestAnimationFrame(()=>e.classList.remove('rv-pre')))}
  v1set(V1.i)}
 
-/* viz_02 · foreign flows Apr–Sep 2026 */
+/* viz_02 · foreign flows Apr–Sep 2026 — bars grow from zero, long money first */
 function v2(){const e=$('v2'),W=e.clientWidth,nw=narrow(e),lw=nw?96:130,l=12,r=W-lw-14,rh=56,t=30,H=t+D.flows.length*rh+10;e.setAttribute('height',H);
+ rv(e);live(e,'העבירו את העכבר על עמודה או געו בה לפירוט.');
  const lo=-8,hi=22,X=v=>l+(v-lo)/(hi-lo)*(r-l),z=X(0);let h=ln(z,t-12,z,H-6,IN,'stroke-width="1.4"');
  h+=tx(X(11),t-14,'נכנס לישראל',`text-anchor="middle" ${st(MU,500,12.5)}`)+tx(X(-4),t-14,'יצא',`text-anchor="middle" ${st(MU,500,12.5)}`);
- D.flows.forEach(([n,v,k],i)=>{const y=t+i*rh+rh/2,c=k==='long'?AC:k==='short'?IN:MU,x=X(v);
-  h+=`<rect x="${Math.min(z,x)}" y="${y-13}" width="${Math.max(2,Math.abs(x-z))}" height="26" rx="3" fill="${c}" ${k==='other'?'opacity=".6"':''}/>`
-   +tx(v>0?x+8:x-8,y+5,sg(v),`text-anchor="${v>0?'start':'end'}" ${st(c===MU?IN:c,600,16)}`)
-   +tx(W,y-1,n,`text-anchor="end" ${st(IN,500,14)}`)+tx(W,y+16,k==='long'?'כסף ארוך':k==='short'?'כסף קצר':'',`text-anchor="end" ${st(MU,400,12)}`)});
+ D.flows.forEach(([n,v,k],i)=>{const y=t+i*rh+rh/2,c=k==='long'?AC:k==='short'?IN:MU,x=X(v),d=.15+i*.18,kk=k==='long'?'כסף ארוך':k==='short'?'כסף קצר':'';
+  h+=`<g ${tip(n,nb(sg(v))+' מיליארד דולר, נטו',kk,'אפריל–ספטמבר 2026')}>`+hit(0,y-rh/2,W,rh)
+   +`<rect ${gx(z,d)} x="${Math.min(z,x)}" y="${y-13}" width="${Math.max(2,Math.abs(x-z))}" height="26" rx="3" fill="${c}" ${k==='other'?'opacity=".6"':''}/>`
+   +fd(d+.7,tx(v>0?x+8:x-8,y+5,sg(v),`text-anchor="${v>0?'start':'end'}" ${st(c===MU?IN:c,600,16)}`))
+   +tx(W,y-1,n,`text-anchor="end" ${st(IN,500,14)}`)+tx(W,y+16,kk,`text-anchor="end" ${st(MU,400,12)}`)+`</g>`});
  h+=tx(r,H-0,'מיליארדי דולרים','text-anchor="end" style="font-size:12px"');e.innerHTML=h}
 
-/* viz_03 · rate paths, two panels */
+/* viz_03 · rate paths, two panels — points appear in time order (today → 2027 → 2028), paths draw */
 function v3(){const e=$('v3'),W=e.clientWidth,nw=W<640,ph=nw?300:340,H=nw?ph*2+24:ph+10;e.setAttribute('height',H);const R=D.rates;let h='';
+ rv(e,3200);live(e,'העבירו את העכבר על נקודה או געו בה כדי לראות מי חזה ומה.');
+ const cols=['היום','2027','2028'];
  const panel=(ox,oy,pw,title,lo,hi,step,pts,paths)=>{const l=ox+40,r=ox+pw-8,t=oy+44,b=oy+ph-28,Y=v=>t+(hi-v)/(hi-lo)*(b-t),cx=[.08,.42,.76].map(f=>l+f*(r-l));
   let s=tx(ox+pw,oy+16,title,`text-anchor="end" ${st(IN,600,16)}`);
   for(let v=lo;v<=hi+1e-9;v+=step)s+=ln(l,Y(v),r,Y(v),BS)+tx(l-6,Y(v)+4,v.toFixed(1)+'%','text-anchor="end" style="font-size:12px"');
-  ['היום','2027','2028'].forEach((c,i)=>s+=tx(cx[i],b+20,c,`text-anchor="middle" ${st(IN,500,13)}`));
-  for(const[pp,c,w,d]of paths)s+=`<polyline points="${pp.map(([i,v])=>cx[i]+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="4 4"':''}/>`;
-  for(const p of pts){const x=cx[p.i]+(p.dx||0),y=Y(p.v),c=p.c||IN;
-   if(p.bar)s+=`<rect x="${x-5}" y="${Y(p.bar[1])}" width="10" height="${Math.max(3,Y(p.bar[0])-Y(p.bar[1]))}" rx="5" fill="${c}"/>`;
-   else if(p.tick)s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="2 2"/>`;
-   else s+=dot(x,y,c,p.h);
-   const side=p.L?-1:1,ty=y+5+(p.oy||0);s+=tx(x+side*11,ty,p.t,`text-anchor="${p.L?'end':'start'}" ${st(p.tc||c,p.f?600:500,p.f?14:12.5)}`)}
+  cols.forEach((c,i)=>s+=tx(cx[i],b+20,c,`text-anchor="middle" ${st(IN,500,13)}`));
+  for(const[pp,c,w,d]of paths)s+=`<polyline class="rv-ln" pathLength="1" style="--d:.5s;transition-duration:2.2s" points="${pp.map(([i,v])=>cx[i]+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="4 4"':''}/>`;
+  for(const p of pts){const x=cx[p.i]+(p.dx||0),y=Y(p.v),c=p.c||IN,dl=.2+p.i*.75;let m;
+   if(p.bar)m=`<rect x="${x-5}" y="${Y(p.bar[1])}" width="10" height="${Math.max(3,Y(p.bar[0])-Y(p.bar[1]))}" rx="5" fill="${c}"/>`;
+   else if(p.tick)m=`<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="2 2"/>`;
+   else m=dot(x,y,c,p.h);
+   const side=p.L?-1:1,ty=y+5+(p.oy||0);
+   s+=`<g ${tip(p.t,title+' · '+cols[p.i],p.src||'')}><circle cx="${x}" cy="${y}" r="14" fill="transparent"/>`
+    +fd(dl,m+tx(x+side*11,ty,p.t,`text-anchor="${p.L?'end':'start'}" ${st(p.tc||c,p.f?600:500,p.f?14:12.5)}`))+`</g>`}
   return s};
  const pw=nw?W:(W-28)/2,il=[nw?0:pw+28,0],us=[0,nw?ph+24:0];
  h+=panel(il[0],il[1],pw,'ישראל',2.8,3.5,.1,[
-  {i:0,v:R.il.now,c:MU,t:fx(R.il.now)+'%',L:1},
-  {i:1,v:R.il.mkt27,c:AC,f:1,t:'השוק '+R.il.mkt27.toFixed(2)+'%'},
-  {i:1,v:R.il.boi27,h:1,t:'החטיבה '+R.il.boi27.toFixed(2)+'%',L:1},
-  {i:1,v:R.il.oecd27,h:1,c:MU,t:'OECD '+R.il.oecd27.toFixed(2)+'%',oy:9,tc:MU},
-  {i:2,v:R.il.oecd28,h:1,c:MU,t:'OECD '+R.il.oecd28.toFixed(2)+'%',tc:MU,L:1}],
+  {i:0,v:R.il.now,c:MU,t:fx(R.il.now)+'%',L:1,src:'ריבית בנק ישראל היום'},
+  {i:1,v:R.il.mkt27,c:AC,f:1,t:'השוק '+R.il.mkt27.toFixed(2)+'%',src:'מחירי המק״מ'},
+  {i:1,v:R.il.boi27,h:1,t:'החטיבה '+R.il.boi27.toFixed(2)+'%',L:1,src:'תחזית חטיבת המחקר של בנק ישראל'},
+  {i:1,v:R.il.oecd27,h:1,c:MU,t:'OECD '+R.il.oecd27.toFixed(2)+'%',oy:9,tc:MU,src:'OECD, ריבית שוק ל־3 חודשים'},
+  {i:2,v:R.il.oecd28,h:1,c:MU,t:'OECD '+R.il.oecd28.toFixed(2)+'%',tc:MU,L:1,src:'OECD, ריבית שוק ל־3 חודשים'}],
   [[[[0,R.il.now],[1,R.il.mkt27]],AC,2.6]]);
  h+=panel(us[0],us[1],pw,'ארה״ב',3.8,5.0,.2,[
-  {i:0,v:R.us.now,c:MU,t:fx(R.us.now)+'%',L:1},
-  {i:1,v:(R.us.mkt27[0]+R.us.mkt27[1])/2,bar:R.us.mkt27,c:AC,f:1,t:'השוק '+R.us.mkt27.map(v=>v.toFixed(2)).join('–')+'%',oy:-6},
-  {i:1,v:R.us.fed27,h:1,dx:-14,t:'הפד '+R.us.fed27.toFixed(1)+'%',L:1},
-  {i:1,v:R.us.oecd27,h:1,c:MU,dx:-14,t:'OECD '+R.us.oecd27.toFixed(2)+'%',L:1,tc:MU},
-  {i:2,v:R.us.exp28,c:AC,f:1,t:'השוק '+R.us.exp28.toFixed(2)+'%',L:nw},
-  {i:2,v:R.us.fwd28,c:AC,tick:1,t:'גולמי '+R.us.fwd28.toFixed(2)+'%',L:nw},
-  {i:2,v:R.us.fed28,h:1,dx:-14,t:'הפד '+R.us.fed28.toFixed(1)+'%',L:1},
-  {i:2,v:R.us.oecd28,h:1,c:MU,dx:-14,t:'OECD '+R.us.oecd28.toFixed(2)+'%',L:1,tc:MU}],
+  {i:0,v:R.us.now,c:MU,t:fx(R.us.now)+'%',L:1,src:'ריבית הפד האפקטיבית היום'},
+  {i:1,v:(R.us.mkt27[0]+R.us.mkt27[1])/2,bar:R.us.mkt27,c:AC,f:1,t:'השוק '+R.us.mkt27.map(v=>v.toFixed(2)).join('–')+'%',oy:-6,src:'מחירי השוק'},
+  {i:1,v:R.us.fed27,h:1,dx:-14,t:'הפד '+R.us.fed27.toFixed(1)+'%',L:1,src:'חציון ה־FOMC'},
+  {i:1,v:R.us.oecd27,h:1,c:MU,dx:-14,t:'OECD '+R.us.oecd27.toFixed(2)+'%',L:1,tc:MU,src:'OECD, ריבית שוק ל־3 חודשים'},
+  {i:2,v:R.us.exp28,c:AC,f:1,t:'השוק '+R.us.exp28.toFixed(2)+'%',L:nw,src:'ציפייה נקייה, אחרי פירוק פרמיית הטווח'},
+  {i:2,v:R.us.fwd28,c:AC,tick:1,t:'גולמי '+R.us.fwd28.toFixed(2)+'%',L:nw,src:'ריבית קדימה גולמית'},
+  {i:2,v:R.us.fed28,h:1,dx:-14,t:'הפד '+R.us.fed28.toFixed(1)+'%',L:1,src:'חציון ה־FOMC'},
+  {i:2,v:R.us.oecd28,h:1,c:MU,dx:-14,t:'OECD '+R.us.oecd28.toFixed(2)+'%',L:1,tc:MU,src:'OECD, ממוצע שנתי'}],
   [[[[0,R.us.now],[1,(R.us.mkt27[0]+R.us.mkt27[1])/2],[2,R.us.exp28]],AC,2.6]]);
  e.innerHTML=h}
 
-/* viz_05 · hedging cost: Washington vs Jerusalem */
-function v5(){const e=$('v5'),W=e.clientWidth,nw=narrow(e),lw=nw?0:190,l=14,r=W-lw-20,rh=nw?66:62,t=26,Hd=D.hedge;
+/* viz_05 · hedging cost: Washington vs Jerusalem — rows enter in order, range and arrow grow from the centre */
+function v5(){const e=$('v5'),W=e.clientWidth,nw=narrow(e),lw=nw?0:190,l=14,r=W-lw-20,rh=nw?66:62,t=26,Hd=D.hedge;rv(e,2800);live(e,'העבירו את העכבר על שורה או געו בה לפירוט.');
  const rows=[['הפער היום','ריבית מול ריבית'],['תמחור השוק ל־2027','מרכז וטווח מעשי'],['ירושלים','בנק ישראל ±0.25'],['וושינגטון','הפד לפי OECD']];
+ const tips=[
+  [nb(Hd.now.toFixed(2)+'%')],
+  ['מרכז '+nb(Hd.mid.toFixed(2)+'%'),'טווח '+nb(Hd.lo+'%–'+Hd.hi+'%'),'מק״מ שנה '+nb(Hd.bill1y.toFixed(2)+'%')],
+  [nb(Hd.boiUp.toFixed(2)+'%')+' עד '+nb(Hd.boiDn.toFixed(2)+'%')],
+  [nb(Hd.fedOecd.toFixed(2)+'%'),nb(sg(Hd.fedOecd-Hd.mid))+' נ״א מהמרכז']];
  const H=t+rows.length*rh+20;e.setAttribute('height',H);const lo=.8,hi=1.8,X=v=>l+(v-lo)/(hi-lo)*(r-l),xm=X(Hd.mid);let h='';
  for(let v=.8;v<=1.8001;v+=.2)h+=ln(X(v),t-6,X(v),H-22,BS)+tx(X(v),H-6,v.toFixed(1)+'%','text-anchor="middle" style="font-size:12px"');
  h+=ln(xm,t+rh*.55,xm,H-22,AC,'stroke-dasharray="3 4" stroke-width="1.2"');
- rows.forEach(([a,b],i)=>{const y=t+i*rh+(nw?40:rh/2);
-  h+=nw?tx(r,y-18,a+' · '+b,`text-anchor="end" ${st(IN,500,13)}`):tx(W,y-2,a,`text-anchor="end" ${st(IN,500,14)}`)+tx(W,y+15,b,`text-anchor="end" ${st(MU,400,12)}`);
-  if(i===0)h+=dot(X(Hd.now),y,MU)+tx(X(Hd.now)+11,y+5,Hd.now.toFixed(2)+'%',st(IN,600,14));
-  if(i===1)h+=`<rect x="${X(Hd.lo)}" y="${y-10}" width="${X(Hd.hi)-X(Hd.lo)}" height="20" rx="10" fill="var(--accent-tint)"/>`+dot(xm,y,AC,false,7)
+ rows.forEach(([a,b],i)=>{const y=t+i*rh+(nw?40:rh/2),d=.15+i*.3;let s='';
+  s+=nw?tx(r,y-18,a+' · '+b,`text-anchor="end" ${st(IN,500,13)}`):tx(W,y-2,a,`text-anchor="end" ${st(IN,500,14)}`)+tx(W,y+15,b,`text-anchor="end" ${st(MU,400,12)}`);
+  if(i===0)s+=dot(X(Hd.now),y,MU)+tx(X(Hd.now)+11,y+5,Hd.now.toFixed(2)+'%',st(IN,600,14));
+  if(i===1)s+=`<rect ${gx(xm,d+.2)} x="${X(Hd.lo)}" y="${y-10}" width="${X(Hd.hi)-X(Hd.lo)}" height="20" rx="10" fill="var(--accent-tint)"/>`+dot(xm,y,AC,false,7)
    +tx((X(Hd.lo)+X(Hd.hi))/2,y+28,'טווח '+Hd.lo+'%–'+Hd.hi+'%',`text-anchor="middle" ${st(AC,600,13)}`)+`<line x1="${X(Hd.bill1y)}" x2="${X(Hd.bill1y)}" y1="${y-14}" y2="${y+14}" stroke="${MU}" stroke-width="1.6"/>`
    +(nw?'':tx(X(Hd.bill1y),y-18,'מק״מ שנה '+Hd.bill1y.toFixed(2),`text-anchor="middle" ${st(MU,400,11.5)}`));
-  if(i===2){h+=ln(X(Hd.boiUp),y,X(Hd.boiDn),y,IN,'stroke-width="2"')+dot(X(Hd.boiUp),y,IN,true)+dot(X(Hd.boiDn),y,IN,true)
+  if(i===2){s+=`<line ${gx(xm,d+.2)} x1="${X(Hd.boiUp)}" y1="${y}" x2="${X(Hd.boiDn)}" y2="${y}" stroke="${IN}" stroke-width="2"/>`+dot(X(Hd.boiUp),y,IN,true)+dot(X(Hd.boiDn),y,IN,true)
    +tx(X(Hd.boiDn)+11,y+5,(Hd.boiDn-Hd.mid).toFixed(2)+' נ״א לכל צד',st(IN,600,14))}
-  if(i===3){h+=`<line x1="${xm-8}" y1="${y}" x2="${X(Hd.fedOecd)+9}" y2="${y}" stroke="${AC}" stroke-width="2.4" marker-end="url(#ah5)"/>`+dot(X(Hd.fedOecd),y,AC,true)
-   +tx((xm+X(Hd.fedOecd))/2,y-10,sg(Hd.fedOecd-Hd.mid)+' נ״א',`text-anchor="middle" ${st(AC,600,15)}`)+tx(X(Hd.fedOecd)-11,y+5,Hd.fedOecd.toFixed(2)+'%',`text-anchor="end" ${st(AC,600,13)}`)}});
+  if(i===3){s+=`<line ${gx(xm,d+.25)} x1="${xm-8}" y1="${y}" x2="${X(Hd.fedOecd)+9}" y2="${y}" stroke="${AC}" stroke-width="2.4" marker-end="url(#ah5)"/>`+dot(X(Hd.fedOecd),y,AC,true)
+   +tx((xm+X(Hd.fedOecd))/2,y-10,sg(Hd.fedOecd-Hd.mid)+' נ״א',`text-anchor="middle" ${st(AC,600,15)}`)+tx(X(Hd.fedOecd)-11,y+5,Hd.fedOecd.toFixed(2)+'%',`text-anchor="end" ${st(AC,600,13)}`)}
+  h+=`<g ${tip(a+' · '+b,...tips[i])}>`+hit(0,y-rh/2,W,rh)+fd(d,s)+`</g>`});
  e.innerHTML=`<defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`+h}
 
-/* viz_06 · shekel sensitivity to VIX by regime */
+/* viz_06 · shekel sensitivity to VIX by regime — bars rise one regime after another */
 function v6(){const e=$('v6'),W=e.clientWidth,H=+e.getAttribute('height'),l=40,r=12,t=40,b=54,n=D.vix.length,cw=(W-l-r)/n,bw=Math.min(90,cw*.46),Y=v=>t+(.33-v)/.33*(H-t-b);let h='';
+ rv(e,2600);live(e,'העבירו את העכבר על עמודה או געו בה לפירוט.');
  for(const v of[0,.1,.2,.3])h+=ln(l,Y(v),W-r,Y(v),v?BS:IN,v?'':'stroke-width="1.4"')+tx(l-6,Y(v)+4,v.toFixed(1),'text-anchor="end" style="font-size:12px"');
  const lab=p=>p.replace('היום','נוב׳ 2026');
- D.vix.forEach(([p,v,tt,nn],i)=>{const cx=l+cw*(i+.5),last=i===n-1,c=last?AC:MU;
-  h+=`<rect x="${cx-bw/2}" y="${Y(v)}" width="${bw}" height="${Math.max(2,Y(0)-Y(v))}" rx="3" fill="${c}" ${last?'':'opacity=".7"'}/>`
-   +tx(cx,Y(v)-24,v.toFixed(3),`text-anchor="middle" ${st(last?AC:IN,600,last?18:16)}`)+tx(cx,Y(v)-8,'t = '+tt.toFixed(1),`text-anchor="middle" style="font-size:12px"`)
-   +tx(cx,H-30,lab(p),`text-anchor="middle" ${st(IN,500,13)}`)+tx(cx,H-12,nn+' חודשים',`text-anchor="middle" style="font-size:12px"`)});
+ D.vix.forEach(([p,v,tt,nn],i)=>{const cx=l+cw*(i+.5),last=i===n-1,c=last?AC:MU,d=.15+i*.35;
+  h+=`<g ${tip(lab(p),'מקדם ה־VIX '+nb(v.toFixed(3)),'t = '+nb(tt.toFixed(1)),nn+' חודשים')}>`+hit(cx-cw/2,t-30,cw,H-t+30)
+   +`<rect ${gy(Y(0),d)} x="${cx-bw/2}" y="${Y(v)}" width="${bw}" height="${Math.max(2,Y(0)-Y(v))}" rx="3" fill="${c}" ${last?'':'opacity=".7"'}/>`
+   +fd(d+.7,tx(cx,Y(v)-24,v.toFixed(3),`text-anchor="middle" ${st(last?AC:IN,600,last?18:16)}`)+tx(cx,Y(v)-8,'t = '+tt.toFixed(1),`text-anchor="middle" style="font-size:12px"`))
+   +tx(cx,H-30,lab(p),`text-anchor="middle" ${st(IN,500,13)}`)+tx(cx,H-12,nn+' חודשים',`text-anchor="middle" style="font-size:12px"`)+`</g>`});
  e.innerHTML=h}
 
-/* viz_07 · wave 2: event days vs quiet drift (log %) */
+/* viz_07 · wave 2: event days vs quiet drift (log %) — event bars, then drift bars, then the total */
 function v7(){const e=$('v7'),W=e.clientWidth,nw=narrow(e),lw=nw?92:150,l=12,r=W-lw-14,rh=nw?58:52,t=22,H=t+D.wave.length*rh+24;e.setAttribute('height',H);
+ rv(e,3000);live(e,'העבירו את העכבר על מדד או געו בו לפירוט. מעבר על המקרא מדגיש סדרה אחת.',true);
  const lo=-33,hi=20,X=v=>l+(v-lo)/(hi-lo)*(r-l),z=X(0);let h='';
  for(const v of[-30,-20,-10,0,10,20])h+=ln(X(v),t-8,X(v),H-22,v?BS:IN,v?'':'stroke-width="1.4"')+tx(X(v),H-6,v?sg(v,0)+'%':'0','text-anchor="middle" style="font-size:12px"');
  const note={'בנקים־5':'כל העלייה בזחילה','ת״א־90':'85% בימי אירוע','נדל״ן':'63% בימי אירוע'};
- D.wave.forEach(([n,tot,ev,out],i)=>{const y=t+i*rh+rh/2-4,bar=(v,dy,c,o)=>`<rect x="${Math.min(z,X(v))}" y="${y+dy}" width="${Math.max(1.5,Math.abs(X(v)-z))}" height="11" rx="2" fill="${c}" ${o||''}/>`;
-  h+=bar(ev,-12,AC)+bar(out,2,FA)+`<circle cx="${X(tot)}" cy="${y}" r="5.5" fill="${IN}" stroke="${BG}" stroke-width="2"/>`
-   +tx(tot<0?X(Math.min(tot,ev,out))-8:X(Math.max(tot,ev,out))+8,y+5,sg(tot,1)+'%',`text-anchor="${tot<0?'end':'start'}" ${st(IN,600,13.5)}`)
-   +tx(W,y+(note[n]?-1:5),n,`text-anchor="end" ${st(IN,500,14)}`)+(note[n]?tx(W,y+15,note[n],`text-anchor="end" ${st(AC,500,12)}`):'')});
+ D.wave.forEach(([n,tot,ev,out],i)=>{const y=t+i*rh+rh/2-4,d=.15+i*.14,
+  bar=(v,dy,c,dd,s)=>`<rect ${gx(z,dd,`data-s="${s}"`)} x="${Math.min(z,X(v))}" y="${y+dy}" width="${Math.max(1.5,Math.abs(X(v)-z))}" height="11" rx="2" fill="${c}"/>`;
+  h+=`<g ${tip(n,'סך הכול '+nb(sg(tot,1)+'%'),'בימי אירוע '+nb(sg(ev,1)+'%'),'בזחילה שקטה '+nb(sg(out,1)+'%'),'תשואות לוג, 29.5–24.12.2026')}>`+hit(0,y-rh/2+4,W,rh)
+   +bar(ev,-12,AC,d,0)+bar(out,2,FA,d+.55,1)
+   +fd(d+1.2,`<circle cx="${X(tot)}" cy="${y}" r="5.5" fill="${IN}" stroke="${BG}" stroke-width="2"/>`,'data-s="2"')
+   +fd(d+1.2,tx(tot<0?X(Math.min(tot,ev,out))-8:X(Math.max(tot,ev,out))+8,y+5,sg(tot,1)+'%',`text-anchor="${tot<0?'end':'start'}" ${st(IN,600,13.5)}`))
+   +tx(W,y+(note[n]?-1:5),n,`text-anchor="end" ${st(IN,500,14)}`)+(note[n]?tx(W,y+15,note[n],`text-anchor="end" ${st(AC,500,12)}`):'')+`</g>`});
  e.innerHTML=h}
 
-/* viz_08 · Treasury domestic redemptions mix */
+/* viz_08 · Treasury domestic redemptions mix — each bar stacks segment by segment */
 function v8(){const e=$('v8'),W=e.clientWidth,nw=narrow(e),lw=nw?0:120,l=10,r=W-lw-12,bh=40,R=D.red,max=Math.max(...['last','next'].map(k=>R[k].reduce((a,s)=>a+s[1],0)));
+ rv(e,3000);live(e,'העבירו את העכבר על מקטע או געו בו לפירוט. מעבר על המקרא מדגיש סוג אחד.',true);
  const rows=[['12 ח׳ אחרונים','בפועל','last',44],['12 ח׳ הבאים','תחזית','next',nw?166:150]],H=nw?262:244;e.setAttribute('height',H);const S=v=>v/max*(r-l);let h='';
  const fill={t:IN,a:AC,a2:'var(--accent-tint)',m:FA},ink={t:BG,a:'var(--on-accent)',a2:IN,m:IN};
- rows.forEach(([lab,sub,k,y])=>{let x=r;const tot=R[k].reduce((a,s)=>a+s[1],0),ix=R[k][1][1]+R[k][2][1];
+ rows.forEach(([lab,sub,k,y],ri)=>{let x=r;const tot=R[k].reduce((a,s)=>a+s[1],0),ix=R[k][1][1]+R[k][2][1],d0=.15+ri*.9;
   h+=nw?tx(r,y-28,lab+' · '+sub+' · '+tot.toFixed(1),`text-anchor="end" ${st(IN,500,13)}`):tx(W,y+bh/2-2,lab,`text-anchor="end" ${st(IN,500,14)}`)+tx(W,y+bh/2+15,sub+' · סה״כ '+tot.toFixed(1),`text-anchor="end" ${st(MU,400,12)}`);
-  let xs=[];R[k].forEach(([n,v,c],j)=>{const w=S(v);x-=w;xs.push([x,w]);
-   h+=`<rect x="${x+1}" y="${y}" width="${Math.max(1,w-2)}" height="${bh}" rx="3" fill="${fill[c]}" ${c==='a2'?`stroke="${AC}" stroke-width="1.5"`:''}/>`;
-   if(w>34)h+=tx(x+w/2,y+bh/2+5,v.toFixed(1),`text-anchor="middle" ${st(ink[c],600,13.5)}`);
-   if(k==='next'&&w>44){const ch=R.chg[j];h+=tx(x+w/2,y+bh+18,(ch>0?'+':'−')+Math.abs(ch).toFixed(1)+'%',`text-anchor="middle" ${st(c==='a'||c==='a2'?AC:MU,600,12.5)}`)}});
-  const x0=xs[2][0],x1=xs[1][0]+xs[1][1],yb=y-8;h+=`<path d="M${x0+2} ${yb+5}V${yb}H${x1-2}V${yb+5}" fill="none" stroke="${AC}" stroke-width="1.5"/>`
-   +tx((x0+x1)/2,yb-6,(ix/tot*100).toFixed(1)+'% צמוד ופנסיה',`text-anchor="middle" ${st(AC,600,13.5)}`)});
+  let xs=[];R[k].forEach(([n,v,c],j)=>{const w=S(v),d=d0+j*.2;x-=w;xs.push([x,w]);const ch=k==='next'?R.chg[j]:null;
+   h+=`<g ${tip(n,nb(v.toFixed(1))+' מיליארד ₪',lab+' · '+sub,ch!=null?'שינוי '+nb((ch>0?'+':'−')+Math.abs(ch).toFixed(1)+'%'):'')} data-s="${j}">`
+    +`<rect ${gx(x+w,d)} x="${x+1}" y="${y}" width="${Math.max(1,w-2)}" height="${bh}" rx="3" fill="${fill[c]}" ${c==='a2'?`stroke="${AC}" stroke-width="1.5"`:''}/>`;
+   if(w>34)h+=fd(d+.6,tx(x+w/2,y+bh/2+5,v.toFixed(1),`text-anchor="middle" ${st(ink[c],600,13.5)}`));
+   if(k==='next'&&w>44)h+=fd(d+.6,tx(x+w/2,y+bh+18,(ch>0?'+':'−')+Math.abs(ch).toFixed(1)+'%',`text-anchor="middle" ${st(c==='a'||c==='a2'?AC:MU,600,12.5)}`));
+   h+=`</g>`});
+  const x0=xs[2][0],x1=xs[1][0]+xs[1][1],yb=y-8;h+=fd(d0+1.2,`<path d="M${x0+2} ${yb+5}V${yb}H${x1-2}V${yb+5}" fill="none" stroke="${AC}" stroke-width="1.5"/>`
+   +tx((x0+x1)/2,yb-6,(ix/tot*100).toFixed(1)+'% צמוד ופנסיה',`text-anchor="middle" ${st(AC,600,13.5)}`))});
  h+=tx(l,H-4,'מיליארדי ₪','style="font-size:12px"');e.innerHTML=h}
 
-function draw(){if($('c1').clientWidth<100)return;hero();v1();v2();v3();v5();v6();v7();v8()}
+/* viz_04 / viz_09 · mechanism and decision diagrams — staged reveal, no hover needed */
+function stage(){document.querySelectorAll('.mech,.dec').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;if(RM)return;
+ el.classList.add('rv-pre');RV.on(el,()=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('rv-pre'))))})}
+
+function draw(){if($('c1').clientWidth<100)return;hero();v1();v2();v3();v5();v6();v7();v8();stage()}
 const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe($('c1'));draw()}
 
 </script>

@@ -899,7 +899,7 @@ table.mini {
 }
 
 /* ── Live charts (reveal on view, crosshair readout, play/scrub) ───────────── */
-.rv-ln{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.9s cubic-bezier(.45,.05,.25,1)}
+.rv-ln{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.9s cubic-bezier(.45,.05,.25,1) var(--d,0s)}
 svg.rv-pre .rv-ln{stroke-dashoffset:1;transition:none}
 .rv-end{transition:opacity .5s ease 1.6s}
 svg.rv-pre .rv-end,svg.rv-playing .rv-end,svg.rv-partial .rv-end{opacity:0;transition:opacity .2s}
@@ -917,3 +917,35 @@ svg#v1{touch-action:pan-y;cursor:crosshair}
 .rv-hint{font-size:12.5px;color:var(--text-faint);margin:4px 0 0}
 @media (max-width:560px){.rv-read{grid-template-columns:1fr 1fr}.rv-read>div:first-child{grid-column:1/-1}.rv-read b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.rv-ln,.rv-end{transition:none}}
+
+/* generic reveal pieces */
+.rv-gx,.rv-gy,.rv-sl{transition:transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),opacity .2s}
+svg.rv-pre .rv-gx{transform:scaleX(0)}
+svg.rv-pre .rv-gy{transform:scaleY(0)}
+svg.rv-pre .rv-sl{transform:translateX(var(--dx,0))}
+.rv-fd{transition:opacity .5s ease var(--d,0s)}
+svg.rv-pre .rv-fd{opacity:0}
+svg.rv-done *{--d:0s}
+/* hover: highlight the pointed item, dim the rest */
+svg[data-live]{touch-action:pan-y}
+svg [data-tip]{transition:opacity .2s;cursor:default}
+svg.rv-hl [data-tip]:not(.rv-on){opacity:.32}
+svg.rv-spot [data-s]:not(.rv-son){opacity:.15}
+.vk span[data-k]{cursor:pointer;user-select:none}
+.rv-tip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;max-width:280px;padding:9px 13px;border-radius:10px;
+  background:var(--bg-elevated);border:1px solid var(--border-strong);box-shadow:0 8px 28px rgba(0,0,0,.28);
+  font-size:13px;line-height:1.5;color:var(--text-2,var(--text));opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.rv-tip.on{opacity:1;transform:none}
+.rv-tip b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
+.rv-tip span{display:block}
+/* diagrams: staged reveal */
+.mech>*,.mech-row>*,.dec>*,.dec-branches>*,.dec-tests>*{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.mech.rv-pre>*,.mech.rv-pre .mech-row>*,.dec.rv-pre>*,.dec.rv-pre .dec-branches>*,.dec.rv-pre .dec-tests>*{opacity:0;transform:translateY(14px)}
+.mech>.mech-row{transition-delay:.25s}
+.mech-row>:nth-child(1){transition-delay:.4s}.mech-row>:nth-child(2){transition-delay:.6s}
+.mech-row>:nth-child(3){transition-delay:.8s}.mech-row>:nth-child(4){transition-delay:1s}
+.mech>.mech-dst{transition-delay:1.3s}
+.dec>.dec-branches{transition-delay:.3s}
+.dec-branches>:nth-child(1){transition-delay:.45s}.dec-branches>:nth-child(2){transition-delay:.8s}
+.dec-tests>:nth-child(1){transition-delay:1.1s}.dec-tests>:nth-child(2){transition-delay:1.35s}
+@media (prefers-reduced-motion:reduce){.rv-gx,.rv-gy,.rv-sl,.rv-fd,.mech *,.dec *{transition:none!important}}
