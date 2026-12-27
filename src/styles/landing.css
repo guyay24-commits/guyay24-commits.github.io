@@ -3026,3 +3026,47 @@ dialog.modal::backdrop {
     mask-composite: add;
   }
 }
+
+/* Project cards: wider frame and a bigger video, so media and text read as one block.
+ * 1200–1439: 1.45:1; 1440+: 1.75:1; 821–1199: video on top, text below (same as below 820px). */
+@media (min-width: 1200px) {
+  #projects .ca.has-video {
+    --ca-w: min(100vw - 64px, 1320px);
+    width: var(--ca-w);
+    margin-inline: calc((100% - var(--ca-w)) / 2);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  #projects .ca.f.has-video {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  #projects .ca.has-video {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(36px, 3.2vw, 48px);
+  }
+
+  #projects .ca.f.has-video {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1199px) {
+  #projects .ca.has-video,
+  #projects .ca.f.has-video {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  #projects .ca.f.has-video .vi {
+    order: 0;
+  }
+
+  #projects .ca.has-video .ca-summary,
+  #projects .ca.has-video .pr {
+    max-width: 68ch;
+  }
+}
