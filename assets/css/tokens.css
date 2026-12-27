@@ -144,7 +144,7 @@
   --code: "JetBrains Mono", "Plex He", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-clip: cubic-bezier(0.77, 0, 0.175, 1);
-  --max-width: 1160px;
+  --max-width: 1320px;
   --padding-side: max(4vw, 20px);
   --section-padding: clamp(64px, 9vw, 120px);
   --radius-card: 16px;
