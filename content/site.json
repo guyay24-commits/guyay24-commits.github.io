@@ -27,9 +27,9 @@
     "secondary_cta_label": "לניתוח האחרון",
     "stats": [
       { "value": "0", "suffix": "", "ltr": false, "label": "מספרים בלי מקור. זה הכלל" },
-      { "value": "83", "suffix": "", "ltr": false, "label": "טבלאות נתונים במחקר האחרון שלי" },
-      { "value": "04/01/27", "suffix": "", "ltr": true, "label": "התחזית הבאה שלי נבדקת מול בנק ישראל" },
-      { "value": "6", "suffix": "", "ltr": false, "label": "מקורות נתונים רשמיים במערכת שבניתי" }
+      { "value": "19", "suffix": "", "ltr": false, "label": "ניתוחים כמותיים במחקר האחרון" },
+      { "value": "7", "suffix": "", "ltr": false, "label": "סקילים של AI בשרשרת אחת" },
+      { "value": "5", "suffix": "", "ltr": false, "label": "גופים רשמיים שהמערכת מושכת מהם נתונים" }
     ],
     "skill_note": {
       "desktop_lead": "הפקודות ברקע הן ממערכת המחקר שבניתי.",
