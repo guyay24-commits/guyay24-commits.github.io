@@ -691,10 +691,30 @@
     rdDialog.onclick = (e) => {
       if (e.target === rdDialog) rdDialog.close();
     };
+    // Tell the report iframe which slice of it is visible, so its charts animate when they scroll into view
+    let vpRaf = 0;
+    const sendVp = () => {
+      vpRaf = 0;
+      if (!rdDialog.open || !iframe.contentWindow || !scrollBox) return;
+      const sb = scrollBox.getBoundingClientRect();
+      const ir = iframe.getBoundingClientRect();
+      try {
+        iframe.contentWindow.postMessage({ type: 'vp', top: sb.top - ir.top, bottom: sb.bottom - ir.top }, '*');
+      } catch (err) {}
+    };
+    const queueVp = () => {
+      if (!vpRaf) vpRaf = requestAnimationFrame(sendVp);
+    };
+    if (scrollBox) scrollBox.addEventListener('scroll', queueVp, { passive: true });
+    addEventListener('resize', queueVp);
+    iframe.addEventListener('load', queueVp);
+
     addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'vpReq') queueVp();
       if (e.data === 'close') rdDialog.close();
       if (e.data && e.data.type === 'reportHeight' && typeof e.data.height === 'number') {
         iframe.style.height = Math.max(600, Math.ceil(e.data.height)) + 'px';
+        queueVp();
       }
     });
   }

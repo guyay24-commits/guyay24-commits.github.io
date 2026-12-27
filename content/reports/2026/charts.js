@@ -25,19 +25,61 @@ function hero(){const e=$('c1'),W=e.clientWidth,nw=W<560,lw=nw?0:230,rh=nw?50:38
    +(nw?tx(r,y-12,n,`text-anchor="end" ${st(a?IN:MU,500,13)}`):tx(W,y+5,n,`text-anchor="end" ${st(a?IN:MU,500,14)}`))});
  e.innerHTML=h}
 
-/* viz_01 · Basel credit gap */
-function v1(){const e=$('v1'),W=e.clientWidth,H=+e.getAttribute('height'),nw=narrow(e),l=34,r=nw?78:110,t=16,b=30;
+/* Reveal-on-view: in the landing modal the report sits in an auto-height iframe, so the parent
+ * page posts the visible slice ({type:'vp',top,bottom} in iframe px); standalone we use the window. */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RV=(()=>{const L=[],emb=window!==top;let vp=null,fb=false;
+ const vis=el=>{const r=el.getBoundingClientRect();let a,b;
+  if(emb&&!fb){if(!vp)return false;a=vp.top;b=vp.bottom}else{a=0;b=innerHeight}
+  return Math.min(r.bottom,b)-Math.max(r.top,a)>Math.min(r.height*.4,220)};
+ const chk=()=>{for(let k=L.length-1;k>=0;k--)if(vis(L[k][0])){const cb=L[k][1];L.splice(k,1);cb()}};
+ addEventListener('message',e=>{if(e.data&&e.data.type==='vp'){vp=e.data;chk()}});
+ addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);
+ if(emb){try{parent.postMessage({type:'vpReq'},'*')}catch(x){}setTimeout(()=>{if(!vp){fb=true;chk()}},3000)}
+ return{on(el,cb){if(RM)return cb();L.push([el,cb]);requestAnimationFrame(chk)}}})();
+
+/* viz_01 · Basel credit gap — draws on view, crosshair on hover/touch, play + scrub through time */
+const qlab=s=>'רבעון '+(Math.floor((+s.slice(5,7)-1)/3)+1)+' · '+s.slice(0,4);
+const V1={rev:RM,i:null,head:null,raf:0};
+function v1ui(e){if($('v1r'))return;
+ e.insertAdjacentHTML('beforebegin',`<div class="rv-read" id="v1r" aria-live="polite"><div><span>רבעון</span><b id="v1q"></b></div><div><span><i class="sw a"></i>ישראל</span><b id="v1a" class="ac num"></b></div><div><span><i class="sw t"></i>ארה״ב</span><b id="v1b" class="num"></b></div></div>`);
+ e.insertAdjacentHTML('afterend',`<div class="rv-ctl"><button type="button" class="rv-play" id="v1p" aria-label="הפעלה: מעבר על כל התקופה">▶ הפעלה</button><input type="range" id="v1s" dir="ltr" min="0" max="${D.gap.length-1}" value="${D.gap.length-1}" aria-label="בחירת רבעון"></div><p class="rv-hint">העבירו את העכבר או געו בגרף כדי לראות כל רבעון. ▶ מנגן את כל התקופה מ־2001.</p>`);
+ $('v1p').onclick=()=>V1.raf?v1stop():v1play();
+ $('v1s').oninput=ev=>{v1stop();V1.head=+ev.target.value;v1set(V1.head)};
+ const pick=ev=>{if(!V1.X)return;const b=e.getBoundingClientRect(),px=ev.clientX-b.left;let k=0,dm=1e9;
+  V1.xs.forEach((x,j)=>{const d=Math.abs(x-px);if(d<dm){dm=d;k=j}});v1stop();V1.head=null;v1set(k)};
+ e.addEventListener('pointermove',pick);e.addEventListener('pointerdown',pick);
+ e.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch'&&!V1.raf){V1.head=null;v1set(null)}})}
+function v1set(i){V1.i=i;const g=D.gap,n=g.length,k=i==null?n-1:i,e=$('v1');
+ $('v1q').textContent=qlab(g[k][0]);$('v1a').textContent=sg(g[k][1]);$('v1b').textContent=sg(g[k][2]);$('v1s').value=k;
+ const cr=$('v1cr'),x=$('v1x');if(!cr||!V1.X)return;
+ cr.setAttribute('width',V1.head==null?V1.W:V1.xs[V1.head]+1.5);e.classList.toggle('rv-partial',V1.head!=null);
+ if(i==null){x.style.display='none';return}
+ x.style.display='';const X=V1.xs[k];$('v1xl').setAttribute('x1',X);$('v1xl').setAttribute('x2',X);
+ $('v1xa').setAttribute('cx',X);$('v1xa').setAttribute('cy',V1.Y(g[k][1]));$('v1xb').setAttribute('cx',X);$('v1xb').setAttribute('cy',V1.Y(g[k][2]))}
+function v1play(){const n=D.gap.length,from=V1.head!=null&&V1.head<n-1?V1.head:0,dur=7000*(n-1-from)/(n-1),t0=performance.now();
+ $('v1p').textContent='❚❚ עצירה';$('v1').classList.add('rv-playing');
+ const step=t=>{const k=Math.min(n-1,from+Math.round((t-t0)/dur*(n-1-from)));V1.head=k;v1set(k);
+  if(k<n-1)V1.raf=requestAnimationFrame(step);else{V1.raf=0;V1.head=null;$('v1p').textContent='▶ הפעלה';$('v1').classList.remove('rv-playing');v1set(null)}};
+ V1.raf=requestAnimationFrame(step)}
+function v1stop(){if(!V1.raf)return;cancelAnimationFrame(V1.raf);V1.raf=0;$('v1p').textContent='▶ הפעלה';$('v1').classList.remove('rv-playing')}
+function v1(){const e=$('v1'),W=e.clientWidth,H=+e.getAttribute('height'),nw=narrow(e),l=34,r=nw?78:110,t=16,b=30;v1ui(e);
  const g=D.gap,ym=y=>+y.slice(0,4)+(+y.slice(5,7)-1)/12,x0=ym(g[0][0]),x1=ym(g[g.length-1][0]);
  const X=v=>l+(v-x0)/(x1-x0)*(W-l-r),lo=-21,hi=10,Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let h='';
  for(const v of[-20,-10,0,10])h+=ln(l,Y(v),W-r,Y(v),v?BS:IN,v?'':'stroke-width="1.4"')+tx(l-6,Y(v)+4,v?sg(v,0):'0','text-anchor="end"');
  h+=ln(l,Y(2),W-r,Y(2),MU,'stroke-dasharray="5 5" stroke-width="1.6"')+(nw?'':tx(X(2015.5),Y(2)-8,'סף האזהרה של באזל: +2',`text-anchor="middle" ${st(MU,500,12.5)}`));
  for(const y of(nw?[2005,2015,2025]:[2002,2006,2010,2014,2018,2022,2026]))h+=tx(X(y),H-8,y,'text-anchor="middle"');
- const pl=(k,c,w)=>`<polyline points="${g.map(p=>X(ym(p[0])).toFixed(1)+','+Y(p[k]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ const pl=(k,c,w)=>`<polyline class="rv-ln" pathLength="1" points="${g.map(p=>X(ym(p[0])).toFixed(1)+','+Y(p[k]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
  const z=g[g.length-1],xe=X(ym(z[0]));
- h+=pl(2,IN,2)+pl(1,AC,2.8)+dot(xe,Y(z[1]),AC)+dot(xe,Y(z[2]),IN)
+ h+=`<clipPath id="v1clip"><rect id="v1cr" x="0" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#v1clip)">${pl(2,IN,2)+pl(1,AC,2.8)}</g>`
+  +`<g class="rv-end">`+dot(xe,Y(z[1]),AC)+dot(xe,Y(z[2]),IN)
   +tx(xe+10,Y(z[1])-2,'ישראל',st(AC,600))+tx(xe+10,Y(z[1])+16,sg(z[1]),st(AC,600,16))
-  +tx(xe+10,Y(z[2])-2,'ארה״ב',st(IN,600))+tx(xe+10,Y(z[2])+16,sg(z[2]),st(IN,600,16));
- e.innerHTML=h}
+  +tx(xe+10,Y(z[2])-2,'ארה״ב',st(IN,600))+tx(xe+10,Y(z[2])+16,sg(z[2]),st(IN,600,16))+`</g>`
+  +`<g id="v1x" style="display:none" pointer-events="none"><line id="v1xl" y1="${t}" y2="${H-b}" stroke="${MU}" stroke-width="1"/>`
+  +`<circle id="v1xa" r="5.5" fill="${AC}" stroke="${BG}" stroke-width="2"/><circle id="v1xb" r="5.5" fill="${IN}" stroke="${BG}" stroke-width="2"/></g>`;
+ e.innerHTML=h;V1.W=W;V1.Y=Y;V1.X=X;V1.xs=g.map(p=>X(ym(p[0])));
+ if(!V1.rev){e.classList.add('rv-pre');V1.rev=true;RV.on(e,()=>requestAnimationFrame(()=>e.classList.remove('rv-pre')))}
+ v1set(V1.i)}
 
 /* viz_02 · foreign flows Apr–Sep 2026 */
 function v2(){const e=$('v2'),W=e.clientWidth,nw=narrow(e),lw=nw?96:130,l=12,r=W-lw-14,rh=56,t=30,H=t+D.flows.length*rh+10;e.setAttribute('height',H);
