@@ -7,6 +7,12 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#08121C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="גיא עייש">
   <link rel="canonical" href="{{CANONICAL}}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
@@ -223,5 +229,6 @@
     window.__VCARD_DATA__={{VCARD_DATA_JSON}};
   </script>
   <script src="assets/js/landing.js?v={{ASSET_V_JS}}"></script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"))</script>
 </body>
 </html>

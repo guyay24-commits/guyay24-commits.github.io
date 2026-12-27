@@ -8,6 +8,12 @@
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#08121C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="גיא עייש">
   <meta name="description" content="מה מגלמים מחירי השוק בישראל ובארה״ב ל־2027, איפה הם שונים מהתחזיות ואיפה הם סותרים זה את זה. דוח מחקר מלא, עם מקור לכל מספר.">
   <link rel="canonical" href="https://www.guyayash.com/2026/">
   <meta property="og:type" content="article">
@@ -331,5 +337,6 @@ const ro=new ResizeObserver(()=>requestAnimationFrame(draw));ro.observe($('c1'))
 
 </script>
   <script src="../assets/js/report.js"></script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"))</script>
 </body>
 </html>
