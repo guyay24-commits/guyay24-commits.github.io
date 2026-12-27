@@ -1810,6 +1810,31 @@ a.ey-cat:hover {
   white-space: nowrap;
 }
 
+/* "under construction" status on secondary projects: copper text with a slowly pulsing dot */
+.mo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-ink);
+}
+
+.mo-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: mo-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes mo-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 5px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-status i { animation: none; }
+}
+
 .mo-arrow {
   font-family: var(--code);
   color: var(--text-muted);
