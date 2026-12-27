@@ -142,12 +142,29 @@ def check_repo_hygiene(errors: list[str]) -> None:
                 fail(errors, f"[hygiene] Empty 0-byte file in root: {item.name}")
 
 
+def check_live_charts(errors: list[str]) -> None:
+    """Every report that draws charts must use the shared live-chart runtime (assets/js/report-live.js)."""
+    rt = ROOT / "assets" / "js" / "report-live.js"
+    if not rt.exists():
+        fail(errors, "[live] Missing assets/js/report-live.js (run build.py)")
+    for charts in sorted((ROOT / "content" / "reports").glob("*/charts.js")):
+        code = charts.read_text(encoding="utf-8")
+        rel = charts.relative_to(ROOT)
+        if "=RL" not in code.replace(" ", "") and "RL." not in code:
+            fail(errors, f"[live] {rel} does not use the live-chart runtime (window.RL)")
+        if "<svg" in (charts.parent / "body.html").read_text(encoding="utf-8") and not any(
+            k in code for k in ("rv(", "timeline(")
+        ):
+            fail(errors, f"[live] {rel}: charts never call rv() or timeline(), so nothing animates")
+
+
 def main() -> int:
     errors: list[str] = []
 
     check_tokens_sync(errors)
     check_css_rules(errors)
     check_repo_hygiene(errors)
+    check_live_charts(errors)
 
     pages = [ROOT / "index.html"] + check_posts_manifest(errors)
     for page in pages:
