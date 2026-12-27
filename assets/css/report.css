@@ -430,3 +430,457 @@ td bdi {
     scroll-behavior: auto;
   }
 }
+
+/* ============================================================
+ * Research reports (research-posts-pipeline → site)
+ * Long chapters: content lives in one .sec-body so the sticky
+ * chapter title stays in place for the whole chapter.
+ * ============================================================ */
+.kick {
+  font-family: var(--code);
+  font-size: 13px;
+  color: var(--accent-ink);
+  margin: 0 0 14px;
+}
+
+.gloss {
+  font-size: 14px;
+  color: var(--text-muted);
+  border-inline-start: 2px solid var(--border-strong);
+  padding-inline-start: 12px;
+}
+
+@media (min-width: 900px) {
+  section > .sec-body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.sec-body > :first-child {
+  margin-top: 0;
+}
+
+h3 {
+  font-family: var(--dis);
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 44px 0 8px;
+  text-wrap: balance;
+}
+
+h4 {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 17px;
+  margin: 32px 0 6px;
+}
+
+.sec-body ul,
+.sec-body ol {
+  max-width: 66ch;
+  padding-inline-start: 22px;
+  margin: 12px 0;
+}
+
+.sec-body li {
+  margin: 8px 0;
+}
+
+.sec-body li::marker {
+  color: var(--accent);
+}
+
+.m {
+  font-family: var(--code);
+  font-size: 0.88em;
+  color: var(--text);
+}
+
+/* Analyst deep-dive: collapsed by default */
+.deep {
+  margin: 26px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  max-width: 72ch;
+}
+
+.deep summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 18px;
+  font-family: var(--code);
+  font-size: 13px;
+  color: var(--accent-ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.deep summary::-webkit-details-marker {
+  display: none;
+}
+
+.deep summary::after {
+  content: "+";
+  color: var(--text-muted);
+}
+
+.deep[open] summary::after {
+  content: "−";
+}
+
+.deep ul {
+  margin: 0;
+  padding: 0 34px 14px 18px;
+  font-size: 14.5px;
+}
+
+/* Figures */
+.viz {
+  margin: 30px 0 34px;
+  padding: 20px 22px 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.viz svg {
+  margin: 10px 0 2px;
+}
+
+.see {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.see b {
+  display: block;
+  font-family: var(--code);
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--accent-ink);
+  margin-bottom: 2px;
+}
+
+.viz figcaption {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+.viz .cap {
+  margin: 6px 0;
+}
+
+.cap.warn b {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* Legend */
+.vk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 4px 0 8px;
+}
+
+.vk span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sw {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.sw.a { background: var(--accent); }
+.sw.a2 { background: var(--accent-tint); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+.sw.t { background: var(--text); }
+.sw.m { background: var(--text-faint); }
+.sw.d { height: 0; border-top: 2px dashed var(--text-muted); border-radius: 0; }
+
+.dt {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.dt.f { background: var(--accent); }
+.dt.h { border: 2.5px solid var(--text); }
+.dt.n { background: var(--text-muted); }
+.dt.t { background: var(--text); }
+
+/* Split numbers under a chart */
+.split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.split > div {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+}
+
+.split span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.split strong {
+  font-family: var(--dis);
+  font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.split strong.ac { color: var(--accent); }
+
+table.mini {
+  margin-top: 14px;
+}
+
+/* Mechanism diagram (viz_04) */
+.mech {
+  display: grid;
+  gap: 0;
+  margin: 14px 0 6px;
+  justify-items: center;
+}
+
+.mech .k,
+.dec .k {
+  display: block;
+  font-family: var(--code);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.mech b,
+.dec b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.mech small,
+.dec small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.mech-src,
+.mech-dst {
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 22px;
+  background: var(--bg-elevated);
+  position: relative;
+}
+
+.mech-dst {
+  border-color: var(--accent);
+}
+
+.mech-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px 0;
+  position: relative;
+}
+
+.mech-row::before,
+.mech-row::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12.5%;
+  height: 14px;
+  border: 1.5px solid var(--border-strong);
+}
+
+.mech-row::before {
+  top: -15px;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.mech-row::after {
+  bottom: -15px;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  inset-inline-end: 12.5%;
+  inset-inline-start: 12.5%;
+  border-color: var(--accent);
+  clip-path: inset(0 0 0 0);
+}
+
+.mech-ch {
+  border: 1px solid var(--accent);
+  border-top-width: 3px;
+  border-radius: 12px;
+  padding: 10px 12px 12px;
+  background: var(--bg-elevated);
+}
+
+.mech-ch em {
+  display: block;
+  font-style: normal;
+  font-family: var(--dis);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.mech-ch.off {
+  border: 1.5px dashed var(--border-strong);
+  border-top-width: 1.5px;
+  background: transparent;
+}
+
+.mech-ch.off em {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Decision card (viz_09) */
+.dec {
+  margin: 14px 0 6px;
+}
+
+.dec-root {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  text-align: center;
+}
+
+.dec-branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px;
+  margin-top: 26px;
+  position: relative;
+}
+
+.dec-branches::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  inset-inline: 19% 31%;
+  height: 14px;
+  border: 1.5px solid var(--border-strong);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.dec-b {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg-elevated);
+}
+
+.dec-b.hot {
+  border-color: var(--accent);
+}
+
+.dec-b > b {
+  font-family: var(--dis);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.dec-b.hot > b {
+  color: var(--accent);
+}
+
+.dec-b p {
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+
+.dec-out {
+  border-inline-start: 2px solid var(--accent);
+  background: var(--bg);
+  border-radius: 2px 10px 10px 2px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dec-tests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .viz {
+    padding: 16px 14px 4px;
+    margin-inline: -6px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .mech-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mech-row::before,
+  .mech-row::after {
+    inset-inline: 25%;
+  }
+  .dec-branches,
+  .dec-tests {
+    grid-template-columns: 1fr;
+  }
+  .dec-branches::before {
+    display: none;
+  }
+  td {
+    font-size: 13px;
+  }
+}
+
+.dec-branches::after {
+  content: "";
+  position: absolute;
+  top: -26px;
+  height: 11px;
+  inset-inline-start: 44%;
+  border-inline-start: 1.5px solid var(--border-strong);
+}
+
+@media (max-width: 720px) {
+  .dec-branches::after {
+    display: none;
+  }
+}
