@@ -773,18 +773,47 @@
               .join('')}</div>`
           : '';
 
+      const stagesHtml =
+        Array.isArray(cs.stages) && cs.stages.length
+          ? `<ol class="cm-stages">${cs.stages
+              .map(
+                (st) => `
+              <li class="cm-st">
+                <div class="cm-st-head">
+                  <span class="cm-hl-num">${escHtml(st.num || '')}</span>
+                  <strong>${escHtml(st.name || '')}</strong>
+                  ${st.skill ? `<code dir="ltr">${escHtml(st.skill)}</code>` : ''}
+                </div>
+                <p>${escHtml(st.how || '')}</p>
+                ${
+                  Array.isArray(st.principles) && st.principles.length
+                    ? `<ul class="cm-st-pr">${st.principles.map((x) => `<li>${escHtml(x)}</li>`).join('')}</ul>`
+                    : ''
+                }
+                ${st.output ? `<span class="cm-st-out">תוצר: <bdi dir="ltr">${escHtml(st.output)}</bdi></span>` : ''}
+              </li>`
+              )
+              .join('')}</ol>`
+          : '';
+      const rulesHtml =
+        Array.isArray(cs.rules) && cs.rules.length
+          ? `<ul class="cm-rules">${cs.rules.map((x) => `<li>${escHtml(x)}</li>`).join('')}</ul>`
+          : '';
+
       const blocks = [
         { label: 'הבעיה', text: cs.problem || proj.problem, accent: false, extra: '' },
         { label: 'מה בניתי', text: cs.built || proj.summary, accent: false, extra: highlightsHtml },
+        { label: 'איך זה עובד, שלב אחר שלב', text: '', accent: false, extra: stagesHtml },
+        { label: 'החוקים שכל השלבים מצייתים להם', text: '', accent: false, extra: rulesHtml },
         { label: 'התוצאה', text: cs.result || proj.result, accent: true, extra: '' },
         { label: 'הפרט המעניין', text: cs.detail, accent: false, extra: '' },
       ]
-        .filter((b) => b.text)
+        .filter((b) => b.text || b.extra)
         .map(
           (b) =>
-            `<div class="cm-block${b.accent ? ' accent-side' : ''}"><h4>${b.label}</h4><p>${escHtml(
-              b.text
-            )}</p>${b.extra}</div>`
+            `<div class="cm-block${b.accent ? ' accent-side' : ''}"><h4>${b.label}</h4>${
+              b.text ? `<p>${escHtml(b.text)}</p>` : ''
+            }${b.extra}</div>`
         )
         .join('');
 
