@@ -33,6 +33,7 @@
   - Never use stock photography, colorful icons, or loud gradients.
   - Never use `#587380` for light-mode muted text; always keep `#4F5E6E` (from `design-tokens.json` v4.1, >6:1 WCAG contrast).
 - **Research reports:** open only inside the landing-page modal (`/<slug>/` redirects to `/?post=<slug>`). Every chart is live (builds on view, hover/tap tooltips, hint line) through the shared runtime `src/js/report-live.js` (`window.RL`); see `.agents/skills/publish-research/live-charts.md`. Never copy the runtime into a report.
+- **Carousels:** imported unchanged from the research repo's `06_output/` with `src/scripts/import_carousel.py` (skill `publish-carousel`); never redesign or re-crop a carousel on the site.
 - **Motion & Accessibility:**
   - Motion is slow, quiet, and scroll-linked — never hides content permanently.
   - Respect `prefers-reduced-motion: reduce`: everything renders immediately with zero animation.
