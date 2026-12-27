@@ -538,7 +538,7 @@
       const url = post.report_url || `${post.slug}/`;
       const title = post.title || 'הדוח המלא';
       const proj = projectsData.find((p) => p.id === post.project_id);
-      const projName = proj ? proj.short_name || proj.title : 'ערך נקוב';
+      const projName = proj ? proj.short_name || proj.title : 'מחקר';
       const year = post.year || String(post.date || '').slice(0, 4);
       // Clean Hero-backed LinkedIn link (opens modal right over the full Hero landing page!)
       const shareUrl = `${location.origin}${location.pathname}?post=${encodeURIComponent(post.slug)}`;
