@@ -3064,3 +3064,74 @@ dialog.modal::backdrop {
     max-width: 68ch;
   }
 }
+
+/* ── Carousel without a box: the slide itself carries a thin frame, like the project videos ── */
+.vi.cr,
+:root[data-theme="light"] .vi.cr,
+.vi.cr:hover,
+:root[data-theme="light"] .vi.cr:hover,
+.modal-cr {
+  --sw: 352px; /* rendered slide width (4:5 at the max height below) */
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.modal-cr { --sw: 248px; }
+.cr ul,
+.modal-cr ul {
+  padding: 22px 0 46px; /* room for the slide shadow and the counter under it */
+}
+.cr li,
+.modal-cr li {
+  padding-inline: 0;
+}
+.cr-slide-btn,
+.modal-cr li > img {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.36), 0 0 60px -18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.cr-slide-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--border-strong));
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.36), 0 0 80px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+:root[data-theme="light"] .cr-slide-btn,
+:root[data-theme="light"] .modal-cr li > img {
+  box-shadow: 0 14px 36px rgb(11 22 34 / 0.14);
+}
+.cr-slide-btn img {
+  max-height: 440px;
+  border-radius: 13px;
+}
+.modal-cr img {
+  border-radius: 13px;
+}
+/* arrows sit right beside the slide, counter centred under it */
+.cr .cr-arrow,
+.modal-cr .cr-arrow {
+  top: calc(50% - 12px);
+}
+.cr .cr-arrow.cr-prev,
+.modal-cr .cr-arrow.cr-prev {
+  inset-inline-start: max(4px, calc(50% - var(--sw) / 2 - 56px));
+}
+.cr .cr-arrow.cr-next,
+.modal-cr .cr-arrow.cr-next {
+  inset-inline-end: max(4px, calc(50% - var(--sw) / 2 - 56px));
+}
+.cr .cr-pill,
+.modal-cr .cr-pill {
+  bottom: 6px;
+  inset-inline-end: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (max-width: 720px) {
+  .vi.cr { --sw: 272px; }
+  .modal-cr { --sw: 216px; }
+  .cr-slide-btn img { max-height: 340px; }
+  .cr .cr-arrow.cr-prev, .modal-cr .cr-arrow.cr-prev { inset-inline-start: max(2px, calc(50% - var(--sw) / 2 - 48px)); }
+  .cr .cr-arrow.cr-next, .modal-cr .cr-arrow.cr-next { inset-inline-end: max(2px, calc(50% - var(--sw) / 2 - 48px)); }
+}

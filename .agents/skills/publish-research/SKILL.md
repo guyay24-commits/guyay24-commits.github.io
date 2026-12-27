@@ -24,7 +24,9 @@ own chart-builder and content-designer skills), and never edit its files.
    - `visual_requests_vN.md` — per visual: family (`data_chart` / `mechanism_diagram` /
      `decision_card`), claim, source CSVs and fields in `02_data/`, key facts, mandatory
      caveat, source-and-date line.
-   - `linkedin_carousel_vN.md` — only if a carousel exists yet; otherwise keep the existing one.
+   - `linkedin_carousel_vN.md` — the carousel copy. The finished carousel itself is not built here:
+     when `06_output/carousel_manifest.json` exists and is owner-approved, import it unchanged with the
+     `publish-carousel` skill (`src/scripts/import_carousel.py`); otherwise keep the existing one.
 3. List `02_data/tables/` and open every CSV a visual request names. If a needed number is
    not in a CSV, take it only from the `02_data/analysis/` file and § that the request cites,
    and mark it `ANALYSIS` in `make_data.py`. If it is in neither: stop and tell the user.
