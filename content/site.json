@@ -1,11 +1,11 @@
 {
-  "site_url": "https://guyay24-commits.github.io",
+  "site_url": "https://www.guyayash.com",
   "author": "גיא עייש",
   "brand_handle": "guy.ayash",
   "series": "ערך נקוב",
   "title": "גיא עייש | כלכלה ושוקי הון",
   "description": "ניתוחים של הכלכלה ושוקי ההון בישראל ובארה״ב, והכלים שבניתי כדי לעשות אותם.",
-  "og_image": "https://guyay24-commits.github.io/share.png",
+  "og_image": "https://www.guyayash.com/share.png",
   "og_image_alt": "גיא עייש: כלכלה ושווקים, מה עומד מאחורי המספר",
   "linkedin_url": "https://www.linkedin.com/in/guy-ayash-456869340",
   "nav": {
@@ -233,6 +233,6 @@
   },
   "footer": {
     "disclaimer": "התוכן נועד ללימוד ולדיון, ואינו ייעוץ השקעות.",
-    "copyright": "© 2026 גיא עייש · guyay24-commits.github.io"
+    "copyright": "© 2026 גיא עייש · guyayash.com"
   }
 }
