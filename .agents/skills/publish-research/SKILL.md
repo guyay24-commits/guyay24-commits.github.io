@@ -8,7 +8,7 @@ description: >-
   02_data in the site's style, and publish it as a site report (modal + own page).
 ---
 
-# Publish Research ("שולחן מחקר" → האתר)
+# Publish Research (Macro Lab → האתר)
 
 The research repo (`guyay24-commits/research-posts-pipeline`) produces the words and the
 data; this site draws the charts and shows the report. The research repo is **read-only**

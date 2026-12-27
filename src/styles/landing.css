@@ -2603,6 +2603,121 @@ dialog.modal::backdrop {
   color: var(--text-2);
 }
 
+/* Case study: stage-by-stage pipeline + house rules */
+.cm-stages {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+
+.cm-st {
+  position: relative;
+  padding: 0 0 18px;
+  padding-inline-start: 22px;
+}
+
+.cm-st::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cm-st::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 20px;
+  bottom: 2px;
+  border-inline-start: 1px solid var(--border-strong);
+}
+
+.cm-st:last-child::after {
+  display: none;
+}
+
+.cm-st-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 4px;
+}
+
+.cm-st-head strong {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.cm-st-head code {
+  font-family: var(--code);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.cm-st > p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--text-2);
+}
+
+.cm-st-pr {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cm-st-pr li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 4px 9px;
+}
+
+.cm-st-out {
+  font-family: var(--code);
+  font-size: 11.5px;
+  color: var(--accent-ink);
+}
+
+.cm-rules {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.cm-rules li {
+  position: relative;
+  padding-inline-start: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.cm-rules li::before {
+  content: "›";
+  position: absolute;
+  inset-inline-start: 2px;
+  color: var(--accent);
+}
+
 /* Responsive Breakpoints (1060, 900, 860, 820, 720, 620, 430) */
 @media (max-width: 1060px) {
   .bot {
