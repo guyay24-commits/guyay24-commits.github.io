@@ -434,10 +434,11 @@ def build_landing(site: dict, projects: list[dict], posts: list[dict]) -> None:
         f"<div>"
         f'<h3>{esc(item["title"])}</h3>'
         f'<p>{esc(item["description"])}</p>'
-        f'<p class="ai-rule">{esc(item["rule"])}</p>'
-        f"</div>"
-        f'<a class="ai-link" href="{esc(item["link_href"])}">{esc(item["link_label"])} ↗</a>'
-        f"</li>"
+        + (f'<p class="ai-rule">{esc(item["rule"])}</p>' if item.get("rule") else "")
+        + f"</div>"
+        + (f'<a class="ai-link" href="{esc(item["link_href"])}">{esc(item["link_label"])} ↗</a>'
+           if item.get("link_href") else "")
+        + f"</li>"
         for item in site["ai"]["items"]
     )
 
