@@ -541,7 +541,7 @@
       const projName = proj ? proj.short_name || proj.title : 'מחקר';
       const year = post.year || String(post.date || '').slice(0, 4);
       // Clean Hero-backed LinkedIn link (opens modal right over the full Hero landing page!)
-      const shareUrl = `${location.origin}${location.pathname}?post=${encodeURIComponent(post.slug)}`;
+      const shareUrl = new URL(url, location.href).href; // /<slug>/ keeps the report preview on LinkedIn and opens this modal
       const slidesCount = Array.isArray(post.slides) ? post.slides.length : 0;
 
       try {
@@ -558,7 +558,6 @@
         rdTopActions.innerHTML = `
           <button type="button" class="modal-util-btn" id="rd-copy-link">העתקת קישור</button>
           ${pdfHtml}
-          <a class="modal-util-btn" href="${escHtml(url)}" target="_blank" rel="noopener">דף נפרד ↗</a>
         `;
         const copyShareBtn = document.getElementById('rd-copy-link');
         if (copyShareBtn) {
